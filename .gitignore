@@ -1,0 +1,24 @@
+# Ambiente virtual
+venv/
+
+# Python
+__pycache__/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados (não versionar - pesados / brutos)
+data/raw/
+data/interim/
+data/processed/
+
+# Modelos treinados
+models/
+
+# Artefatos binários
+*.pkl
+*.h5
+*.parquet
+
+# Sistema
+.DS_Store
