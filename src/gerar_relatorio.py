@@ -147,7 +147,8 @@ def caracterizar() -> pd.DataFrame:
                 row[f"{c}_NA%"] = round(100 * s.isna().mean(), 1)
                 row[f"{c}_std"] = float(s.std())
                 row[f"{c}_cv"] = coef_var(s.to_numpy())
-                row[f"{c}_frozen%"] = round(100 * (frozen_fraction(s) or np.nan), 1)
+                _fz = frozen_fraction(s)  # NÃO usar `or np.nan`: 0.0 é falsy e viraria NaN (bug)
+                row[f"{c}_frozen%"] = round(100 * _fz, 1) if pd.notna(_fz) else np.nan
             rows.append(row)
     return pd.DataFrame(rows)
 
@@ -782,6 +783,13 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
         "<b>travado</b> é quando ele anota sempre o mesmo número, feito relógio parado. "
         "Os dois enganam o computador, então precisamos achá-los agora.")}
   {blocks['frozen']}
+  {conc("<b>Correção (04/07):</b> o <b>P-PDG</b> (sensor de fundo) está morto/congelado em <b>~92% "
+        "das gravações NORMAIS reais</b> (reportado como 0 — trocar o medidor de fundo exige puxar a "
+        "coluna de produção, caríssimo, então fica desligado), mas <b>funciona nas de slugging</b> "
+        "(majoritariamente simuladas + WELL-00014, onde ele é ~1% congelado). ⚠️ <b>Armadilha de "
+        "vazamento:</b> se o modelo usar P-PDG, ele aprende 'P-PDG ≠ 0 → slugging' = a <i>procedência</i> "
+        "do dado (real × simulado), NÃO a física. P-PDG só é confiável nos poços em que está vivo. "
+        "As temperaturas e P-TPT congelam pouco; P-MON-CKP quase nada.")}
   <p>Estatística descritiva por sensor (média entre as instâncias de cada classe):</p>
   {_df_html(desc)}
 </div>
