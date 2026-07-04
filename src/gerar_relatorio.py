@@ -1075,6 +1075,29 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
         "visto e <b>reportar essa limitação explicitamente</b> na monografia. Reconhecer isso é ciência honesta.")}
 </div>
 
+<div class="card" id="observacoes">
+  <h2>P2.4 — Observações da exploração (gráfico a gráfico) → rotas para a Fase 2 (Limpeza)</h2>
+  <p>Registro <b>incremental</b> das conclusões tiradas olhando <b>cada gráfico</b>. Cada observação já
+  aponta a <b>rota de limpeza</b> correspondente, para não "limpar errado" e comprometer o resultado final.</p>
+  <ol>
+    <li><b>Buracos (NaN) — quais variáveis são usáveis:</b> na classe 0, <b>P-MON-CKP (~45%)</b> e
+        <b>T-JUS-CKP (~49%)</b> faltam muito; P-PDG ~23%; P-TPT e T-TPT ~10%. Na classe 3, quase nada.
+        <br>➡️ <i>Rota Fase 2:</i> interpolar apenas gaps curtos; descartar janelas com gap longo; não
+        depender de variável com falta alta no poço onde ela é rara.</li>
+    <li><b>🚨 P-PDG é armadilha de vazamento (frozen):</b> está <b>morto/congelado (=0) em ~92% das
+        gravações NORMAIS reais</b> (medidor de fundo desligado — troca exige puxar a coluna), mas
+        <b>vivo nas de slugging</b> (simuladas + WELL-00014, ~1% congelado). Usar P-PDG faz o modelo
+        aprender a distinguir <b>real × simulado</b>, não a física.
+        <br>➡️ <i>Rota Fase 2:</i> detectar congelado por desvio-padrão móvel ~0 e tratar P-PDG=0 como
+        <b>ausente</b> (NÃO interpolar como se fosse dado real); não usar P-PDG onde ele está morto
+        (ex.: WELL-00001). <b>Variáveis confiáveis nas duas classes:</b> P-TPT, P-MON-CKP, T-TPT, T-JUS-CKP.</li>
+  </ol>
+  {conc("Por que isso importa AGORA: entrar na limpeza sem estas rotas = <b>\"limpar errado\"</b> "
+        "(interpolar um sensor morto, ou manter o P-PDG e vazar a procedência do dado) → resultado "
+        "bonito no papel e <b>falso na prática</b>. Estas observações são o mapa da Fase 2. "
+        "<i>(Lista viva — cresce conforme exploramos os próximos gráficos.)</i>")}
+</div>
+
 <div class="card" style="background:linear-gradient(135deg,#1d3557,#2a9d8f);color:#fff">
   <h2 style="color:#fff;border-left-color:#fff">🧭 PARTE 3 — Direção e conclusões estratégicas · 04/07/2026</h2>
   <p style="opacity:.95;margin:0">Decisões e conclusões que fecharam o dia — <b>acrescentadas sem alterar as Partes 1 e 2</b>.</p>
