@@ -1,192 +1,203 @@
-# Severe Slugging Prognosis in Offshore Oil Wells
+# Prognóstico de Severe Slugging em Poços de Petróleo Offshore
 
-> Machine-learning **prognosis** (early anticipation) of **Severe Slugging** (severe intermittency)
-> in offshore, naturally flowing oil wells, using LSTM and XGBoost over Petrobras's **3W dataset**,
-> with SHAP for explainability.
+> **Prognóstico** (antecipação) de **Severe Slugging** (intermitência severa) em poços de petróleo
+> offshore por elevação natural, via aprendizado de máquina, usando **LSTM** e **XGBoost** sobre o
+> **3W dataset** da Petrobras, com **SHAP** para explicabilidade.
 
-Undergraduate thesis (TCC) by **Caio Leandro de Moraes** — UNESP, scholarship program **PRH-ANP/MCT no. 34**.
+Trabalho de Conclusão de Curso (TCC) de **Caio Leandro de Moraes** — Graduação em Engenharia Mecânica,
+UNESP/FEG Guaratinguetá · Programa **PRH-ANP/MCT nº 34** · Orientador: Prof. Dr. Daniel Julien Barros da
+Silva Sampaio.
+
+**Título do trabalho:** *Prognóstico de Anomalias em Poços de Petróleo: Uma Abordagem Comparativa entre
+Deep Learning e Gradient Boosting.*
 
 ---
 
-## Table of contents
+## Sumário
 
-- [Motivation](#motivation)
-- [What makes this work different](#what-makes-this-work-different)
-- [The problem in one picture](#the-problem-in-one-picture)
-- [Dataset (3W)](#dataset-3w)
-- [Methodology — the 8 phases](#methodology--the-8-phases)
-- [Models](#models)
-- [Evaluation](#evaluation)
-- [Project structure](#project-structure)
+- [Motivação](#motivação)
+- [O diferencial deste trabalho](#o-diferencial-deste-trabalho)
+- [O problema em uma imagem](#o-problema-em-uma-imagem)
+- [Base de dados (3W)](#base-de-dados-3w)
+- [Metodologia — as 8 fases](#metodologia--as-8-fases)
+- [Modelos](#modelos)
+- [Avaliação](#avaliação)
+- [Estrutura do projeto](#estrutura-do-projeto)
 - [Setup](#setup)
-- [Reproducibility](#reproducibility)
-- [Current status](#current-status)
-- [References](#references)
-- [License & data](#license--data)
-- [Acknowledgments](#acknowledgments)
+- [Reprodutibilidade](#reprodutibilidade)
+- [Estado atual](#estado-atual)
+- [Referências](#referências)
+- [Licença e dados](#licença-e-dados)
+- [Agradecimentos](#agradecimentos)
 
 ---
 
-## Motivation
+## Motivação
 
-Severe Slugging is a multiphase-flow hydraulic instability that alternates long periods of liquid
-production with violent, high-pressure gas/liquid ejections. It damages topside equipment, disrupts
-phase separation, lowers average production, and poses a safety risk. Petrobras classifies it as a
-high-impact anomaly in its 3W dataset (Vargas, 2019).
+O Severe Slugging é uma instabilidade hidráulica do escoamento multifásico que alterna longos períodos
+de produção de líquido com ejeções violentas de gás/líquido em alta pressão. Ele danifica equipamentos
+de topside, prejudica a separação de fases, reduz a produção média e representa risco de segurança. A
+Petrobras o classifica como uma anomalia de alto impacto no 3W dataset (Vargas, 2019).
 
-Detecting slugging *after* it starts is reactive — by then it is already causing harm. This project
-aims to **predict** it a few minutes ahead, giving operators enough **lead time** to react (e.g.,
-choke adjustment or auxiliary gas lift).
+Detectar o slugging *depois* que ele começa é reativo — nesse momento ele já está causando dano. Este
+projeto busca **prever** o evento alguns minutos antes, dando ao operador **tempo de antecedência**
+(*lead time*) suficiente para agir (ex.: ajuste da choke ou gas lift auxiliar).
 
-## What makes this work different
+## O diferencial deste trabalho
 
-Most 3W literature (Vargas, 2019; Fernandes Junior, 2022) treats each anomaly as a **static snapshot**
-— classifying the current state. This project instead applies a **sliding window** to turn detection
-into **prognosis**: given the recent sensor history `[t-L, t]`, predict whether slugging will occur in
-a future interval `[t, t+H]` with `H > 0`, and measure the achieved lead time.
+A maior parte da literatura do 3W (Vargas, 2019; Fernandes Junior, 2022) trata cada anomalia como uma
+**foto estática** — classificando o estado atual. Este projeto aplica uma **janela deslizante**
+(*sliding window*) para transformar detecção em **prognóstico**: dado o histórico recente dos sensores
+`[t-L, t]`, prevê-se se haverá slugging em um intervalo futuro `[t, t+H]` com `H > 0`, medindo-se o
+*lead time* alcançado.
 
-## The problem in one picture
+## O problema em uma imagem
 
 ```
-        past window (look-back L)          future horizon (H)
+        janela passada (look-back L)        horizonte futuro (H)
    |---------------------------------|-----------------------|
   t-L                                t                      t+H
-   \____________ model input _______/   \___ label: slugging? ___/
+   \_________ entrada do modelo _____/   \___ rótulo: slugging? ___/
 ```
 
-The label of the window `[t-L, t]` is: *"will there be Severe Slugging in `[t, t+H]`?"* — a binary
-target. This is prognosis (`H > 0`), not detection (`H = 0`).
+O rótulo da janela `[t-L, t]` é: *"haverá Severe Slugging em `[t, t+H]`?"* — alvo binário. Isso é
+prognóstico (`H > 0`), não detecção (`H = 0`).
 
-## Dataset (3W)
+## Base de dados (3W)
 
-- Source: [petrobras/3W](https://github.com/petrobras/3W) — public dataset of undesirable events in oil wells.
-- Cloned into `data/raw/3W/` (not versioned here — see `.gitignore`).
-- Each instance is a **multivariate time series** sampled at **1 Hz**, with pressure/temperature/flow
-  sensors (`P-PDG`, `P-TPT`, `T-TPT`, `P-MON-CKP`, `T-JUS-CKP`, `P-JUS-CKGL`, `T-JUS-CKGL`, `QGL`).
-- **Scope of this thesis:** only class **0 (Normal Operation)** and class **3 (Severe Intermittency)**;
-  transient label `103` marks the pre-slugging window where prognosis is learned.
+- Fonte: [petrobras/3W](https://github.com/petrobras/3W) — base pública de eventos indesejáveis em poços.
+- Clonada em `data/raw/3W/` (não versionada aqui — ver `.gitignore`).
+- Cada instância é uma **série temporal multivariada** amostrada a **1 Hz**, com sensores de
+  pressão/temperatura/vazão (`P-PDG`, `P-TPT`, `T-TPT`, `P-MON-CKP`, `T-JUS-CKP`, `P-JUS-CKGL`, `QGL`).
+- **Escopo deste TCC:** apenas a classe **0 (Operação Normal)** e a classe **3 (Intermitência Severa)**.
 
-| Class folder | Meaning | Used here |
+| Pasta da classe | Significado | Usada aqui |
 |:---:|---|:---:|
-| `0/` | Normal Operation | ✅ |
-| `3/` | Severe Intermittency (Severe Slugging) | ✅ |
-| `1,2,4–8/` | Other anomalies | ❌ |
+| `0/` | Operação Normal | ✅ |
+| `3/` | Intermitência Severa (Severe Slugging) | ✅ |
+| `1,2,4–8/` | Outras anomalias | ❌ |
 
-See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for the full variable table and label semantics.
+> **Observação metodológica:** na versão atual do 3W, os arquivos da classe 3 vêm rotulados apenas como
+> estado estável (`3`), sem o transiente `103`. Ou seja, não há a transição normal→slugging dentro do
+> mesmo arquivo, e o prognóstico é formulado **entre instâncias** (normais × slugging). Ver
+> [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md) para a tabela completa de variáveis e a semântica dos rótulos.
 
-## Methodology — the 8 phases
+## Metodologia — as 8 fases
 
-| Phase | Focus | Key deliverable |
+| Fase | Foco | Entregável principal |
 |:---:|---|---|
-| **0** | Environment setup | Reproducible project + dataset downloaded |
-| **1** | Exploratory Data Analysis (EDA) | Plots, quality inventory, class counts |
-| **2** | Cleaning | NaN/frozen handling, per-well normalization |
-| **3** | Temporal windowing (sliding window) | `X/y` train/test arrays split **by well** |
-| **4** | Baseline models | First F1 for LSTM & XGBoost |
-| **5** | Hyperparameter optimization | Best configs via Optuna + `GroupKFold` |
-| **6** | Evaluation & generalization | Metrics + **lead-time** analysis on unseen wells |
-| **7** | Explainability (SHAP) | Physical-operational coherence check |
+| **0** | Preparação do ambiente | Projeto reprodutível + dataset baixado |
+| **1** | Análise Exploratória (EDA) / Caracterização | Gráficos, inventário de qualidade, contagens |
+| **2** | Limpeza | Tratamento de NaN/congelados, normalização por poço |
+| **3** | Janelamento temporal (*sliding window*) | Arrays `X/y` de treino/teste divididos **por poço** |
+| **4** | Modelos baseline | Primeiro F1 para LSTM e XGBoost |
+| **5** | Otimização de hiperparâmetros | Melhores configs via Optuna + `GroupKFold` |
+| **6** | Avaliação e generalização | Métricas + análise de **lead time** em poços inéditos |
+| **7** | Explicabilidade (SHAP) | Checagem de coerência físico-operacional |
 
-Details in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+Detalhes em [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md).
 
-## Models
+## Modelos
 
-- **LSTM** (Recurrent Neural Network) — captures long-term temporal dependencies natively from the
-  raw `(look_back, n_features)` window.
-- **XGBoost** (Gradient Boosting) — operates on statistical features summarizing each window
-  (mean, std, min, max, slope, etc.).
+- **LSTM** (Rede Neural Recorrente) — captura dependências temporais de longo prazo diretamente da
+  janela bruta `(look_back, n_features)`.
+- **XGBoost** (Gradient Boosting) — opera sobre *features* estatísticas que resumem cada janela
+  (média, desvio, mín, máx, inclinação etc.).
 
-The scientific question: *for slugging prognosis, does the LSTM's long-term memory pay off its
-computational cost versus a well-engineered tabular XGBoost?*
+A pergunta científica: *para o prognóstico de slugging, a memória de longo prazo do LSTM compensa seu
+custo computacional frente a um XGBoost tabular bem construído?*
 
-## Evaluation
+## Avaliação
 
-This is an **imbalanced** binary problem, so **accuracy alone is never reported**. The mandatory set is:
+Problema binário **desbalanceado**, portanto **acurácia isolada nunca é reportada**. O conjunto
+obrigatório é:
 
-- **Precision, Recall, F1** (macro and per class) + **confusion matrix**
-- **Precision-Recall curve** (preferred over ROC under imbalance)
-- **Lead time** — for each true positive, how many seconds ahead the alarm fired (median, IQR, boxplot)
-- **Generalization** — measured on wells never seen in training or validation (`GroupKFold`)
+- **Precisão, Recall, F1** (macro e por classe) + **matriz de confusão**
+- **Curva Precision-Recall** (preferida ao ROC em desbalanceamento)
+- **Lead time** — para cada verdadeiro positivo, quantos segundos antes o alarme disparou (mediana, IQR, boxplot)
+- **Generalização** — medida em poços nunca vistos no treino/validação (`GroupKFold`)
 
-## Project structure
+## Estrutura do projeto
 
 ```
 algoritmo/
 ├── data/
-│   ├── raw/         # 3W dataset (cloned; git-ignored)
-│   ├── interim/     # cleaned intermediate data (git-ignored)
-│   └── processed/   # model-ready X/y arrays (git-ignored)
+│   ├── raw/         # 3W dataset (clonado; fora do versionamento)
+│   ├── interim/     # dados intermediários da limpeza (fora do versionamento)
+│   └── processed/   # arrays X/y prontos para modelagem (fora do versionamento)
 ├── notebooks/       # 01_exploracao → 05_xgboost
-├── src/             # reusable Python modules
-├── models/          # trained models + scaler.pkl (git-ignored)
-├── results/         # metrics, figures, SHAP outputs
-├── docs/            # methodology and reference material
-├── requirements.txt # pinned dependencies
+├── src/             # módulos Python reutilizáveis
+├── models/          # modelos treinados + scaler.pkl (fora do versionamento)
+├── results/         # métricas, figuras, relatórios, cronograma, saídas SHAP
+├── docs/            # metodologia e material de referência
+├── requirements.txt # dependências travadas
 └── README.md
 ```
 
-> **Note:** raw/interim/processed data and trained models are intentionally **not** committed
-> (they are large and reproducible). The `data/raw/3W/` dataset is obtained by cloning the
-> official Petrobras repository — see setup below.
+> **Nota:** dados (raw/interim/processed) e modelos treinados **não** são versionados (são grandes e
+> reproduzíveis). O 3W em `data/raw/3W/` é obtido clonando o repositório oficial da Petrobras — ver setup.
 
 ## Setup
 
-**Requirements:** Python 3.13, Git.
+**Requisitos:** Python 3.13, Git.
 
 ```powershell
-# 1. Clone this repository
-git clone <repo-url>
+# 1. Clonar este repositório
+git clone <url-do-repo>
 cd algoritmo
 
-# 2. Create and activate the virtual environment (Windows / PowerShell)
+# 2. Criar e ativar o ambiente virtual (Windows / PowerShell)
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-#   If PowerShell blocks activation, run once:
+#   Se o PowerShell bloquear a ativação, rode uma vez:
 #   Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
-# 3. Install dependencies
+# 3. Instalar as dependências
 pip install -r requirements.txt
 
-# 4. Download the 3W dataset into data/raw/ (shallow clone is enough)
+# 4. Baixar o 3W dataset em data/raw/ (shallow clone é suficiente)
 git clone --depth 1 https://github.com/petrobras/3W.git data/raw/3W
 ```
 
-On Linux/macOS, activate with `source venv/bin/activate` instead of the PowerShell command.
+No Linux/macOS, ative com `source venv/bin/activate` no lugar do comando do PowerShell.
 
-## Reproducibility
+## Reprodutibilidade
 
-- Dependencies are **pinned** in `requirements.txt` (scikit-learn updates are known to change results).
-- All random generators are **seeded** (`random`, `numpy`, `tensorflow`, and `random_state` for XGBoost).
-- Train/test splits are done **by well** (leave-some-wells-out) to prevent data leakage.
-- Each experiment is logged with its configuration in `results/`.
+- Dependências **travadas** em `requirements.txt` (atualizações do scikit-learn mudam resultados).
+- Todos os geradores aleatórios são **semeados** (`random`, `numpy`, `tensorflow` e `random_state` no XGBoost).
+- A divisão treino/teste é feita **por poço** (*leave-some-wells-out*) para evitar vazamento de dados.
+- Cada experimento é registrado com sua configuração em `results/`.
 
-## Current status
+## Estado atual
 
-**Phase 0 — Setup: complete.** Reproducible project scaffold, pinned environment, and the 3W dataset
-cloned locally.
+**Fase 0 — Preparação: concluída.** Estrutura reprodutível do projeto, ambiente travado e 3W dataset
+clonado localmente.
 
-**Phase 1 — EDA: in progress.** Inventory of classes 0 and 3, quality summary, and exploratory plots
-generated (`src/eda_utils.py`, `src/gerar_eda.py`, outputs in `results/eda/`). Behavioral analysis to
-be completed in `notebooks/01_exploracao.ipynb`.
+**Fase 1 — EDA / Caracterização: em andamento.** Inventário das classes 0 e 3, resumo de qualidade e
+gráficos exploratórios gerados (`src/eda_utils.py`, `src/gerar_eda.py`). Relatório aprofundado de
+**caracterização de amostra** em [`results/reports/relatorio_caracterizacao.html`](results/reports/relatorio_caracterizacao.html)
+(estatística descritiva, análise espectral/FFT, propagação entre sensores, real × simulado, seleção de
+variáveis). Painel de acompanhamento em [`results/cronograma.html`](results/cronograma.html). Falta a
+análise crítica no `notebooks/01_exploracao.ipynb` e a decisão do desenho do prognóstico.
 
-## References
+## Referências
 
-Key sources (full ABNT entries live in the thesis text):
+Fontes principais (entradas ABNT completas no texto do TCC):
 
 - **Vargas et al. (2019)** — *A realistic and public dataset with rare undesirable real events in oil wells.* J. Petroleum Science and Engineering, v. 181.
 - **Tariq et al. (2021)** — *A systematic review of data science and ML applications to the oil and gas industry.*
-- **Fernandes Junior (2022)** — retroactive classification on the 3W.
-- **Theyab (2018)** — mechanisms and mitigation of slugging.
+- **Fernandes Junior (2022)** — classificação retroativa no 3W.
+- **Theyab (2018)** — mecanismos e mitigação do slugging.
 - **Chen & Guestrin (2016)** — XGBoost. · **Goodfellow, Bengio & Courville (2016)** — Deep Learning. · **Lundberg & Lee (2017)** — SHAP.
 
-## License & data
+## Licença e dados
 
-- **Code:** for academic use as part of an undergraduate thesis. A formal open-source license may be
-  added after the defense.
-- **3W dataset:** © Petrobras, distributed under its own license at
-  [petrobras/3W](https://github.com/petrobras/3W). It is **not** redistributed in this repository; you
-  must obtain it from the official source.
+- **Código:** para uso acadêmico no âmbito de um TCC. Uma licença open-source formal poderá ser
+  adicionada após a defesa.
+- **3W dataset:** © Petrobras, distribuído sob licença própria em
+  [petrobras/3W](https://github.com/petrobras/3W). **Não** é redistribuído neste repositório; deve ser
+  obtido na fonte oficial.
 
-## Acknowledgments
+## Agradecimentos
 
-Developed with support from the **PRH-ANP/MCT no. 34** scholarship program, at UNESP.
+Desenvolvido com apoio do programa de bolsas **PRH-ANP/MCT nº 34**, na UNESP.
