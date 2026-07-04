@@ -44,6 +44,7 @@ PHASES = [
             ("Análise comportamental crítica no notebook (Caio)", "doing"),
             ("Decisão de descartes por qualidade", "todo"),
             ("Desenho do prognóstico (resolver rótulo 103)", "todo"),
+            ("Definir poço-foco (WELL-00014) e poço-controle (WELL-00001)", "todo"),
         ],
     },
     {
@@ -61,7 +62,7 @@ PHASES = [
         "sub": [
             ("Definir look-back / horizonte / passo", "todo"),
             ("Rótulo da janela (prognóstico, H>0)", "todo"),
-            ("Split treino/teste por poço", "todo"),
+            ("Validação: foco WELL-00014 + WELL-00001 (controle) + simuladas", "todo"),
             ("Fit do scaler só no treino + salvar", "todo"),
             ("Salvar X/y em data/processed", "todo"),
         ],
@@ -79,7 +80,7 @@ PHASES = [
         "sub": [
             ("Busca (Optuna) para LSTM", "todo"),
             ("Busca (Optuna) para XGBoost", "todo"),
-            ("Validação com GroupKFold (por poço)", "todo"),
+            ("Validação cruzada temporal (dentro do poço-foco)", "todo"),
         ],
     },
     {
@@ -87,7 +88,7 @@ PHASES = [
         "sub": [
             ("Métricas + curva Precision-Recall", "todo"),
             ("Análise de lead time (diferencial)", "todo"),
-            ("Teste em poços nunca vistos", "todo"),
+            ("Validação no WELL-00001 (controle) e nas simuladas", "todo"),
             ("Comparação com a literatura", "todo"),
         ],
     },
@@ -100,12 +101,23 @@ PHASES = [
         ],
     },
     {
-        "id": "8", "nome": "Escrita e Defesa", "prazo": "a iniciar",
+        "id": "8", "nome": "Persona do Poço Propenso & Generalização", "prazo": "a iniciar",
+        "sub": [
+            ("Extrair características do poço propenso (pressões, gradientes, ABER-CKP, variabilidade)", "todo"),
+            ("Contraste normal × slugging no WELL-00001 (validação da persona)", "todo"),
+            ("Montar o perfil/persona de risco (fingerprint transferível)", "todo"),
+            ("Gráficos ANTES × DEPOIS (assinatura visual do poço propenso)", "todo"),
+            ("Argumentar generalização da característica (coerência física + SHAP)", "todo"),
+        ],
+    },
+    {
+        "id": "9", "nome": "Escrita e Defesa", "prazo": "a iniciar",
         "sub": [
             ("Redação contínua (Cap. 1–5)", "todo"),
             ("Exame de qualificação", "todo"),
             ("Monografia final", "todo"),
             ("Defesa (slides + ensaio)", "todo"),
+            ("Trabalho futuro: proposta de bancada experimental de mitigação", "todo"),
             ("Entrega do relatório final", "todo"),
         ],
     },
