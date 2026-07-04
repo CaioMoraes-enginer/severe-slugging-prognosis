@@ -739,6 +739,32 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
   </table>
 </div>
 
+<div class="card" id="glossario-variacao">
+  <h2>📈 Extensão do glossário — como a variação de cada variável afeta a análise</h2>
+  <p>Não basta saber o que cada variável <i>é</i>; o que importa para o modelo é <b>como ela varia</b>.
+  A tabela liga a variação de cada variável ao seu efeito na detecção/prognóstico do slugging.</p>
+  <table class="tbl">
+    <tr><th>Variável / grupo</th><th>Como ela varia</th><th>Efeito na análise / no modelo</th></tr>
+    <tr><td><b>P-PDG</b> (fundo)</td><td>Oscila junto com a golfada; o fenômeno nasce aqui</td><td>Sinal primário do slugging; espera-se alto SHAP. Se travar/faltar, perde-se a origem física.</td></tr>
+    <tr><td><b>P-TPT</b> (leito marinho)</td><td>Oscila com defasagem em relação ao fundo</td><td>A defasagem P-PDG↔P-MON-CKP vira <i>feature</i> de propagação. Muito confiável (quase sem NaN).</td></tr>
+    <tr><td><b>P-MON-CKP</b> (superfície)</td><td>Oscila com maior amplitude visual</td><td>Onde o operador enxerga o slugging; ótima <i>feature</i>, mas falta bastante na classe 0 → tratar na limpeza.</td></tr>
+    <tr><td><b>T-TPT · T-JUS-CKP</b></td><td>Variam pouco e devagar</td><td>Contexto e validação secundária. Se dominarem o SHAP, desconfiar de vazamento ou artefato.</td></tr>
+    <tr><td><b>P-JUS-CKGL · QGL</b> (gas lift)</td><td>Quase constantes em poço surgente</td><td>Baixa relevância esperada. Se aparecerem fortes, investigar (pista espúria ligada ao poço).</td></tr>
+    <tr><td><b>ABER-CKP</b> (abertura da choke)</td><td>Muda quando o operador atua</td><td>É uma <b>ação humana</b>, não o fenômeno. Um transiente após manobra pode ser confundido com anomalia — usar como contexto para evitar falso positivo.</td></tr>
+    <tr><td><b>ESTADO-*</b> (válvulas)</td><td>Em geral constantes; mudam só em eventos</td><td>Uma troca de estado sinaliza manobra/evento (ex.: fechamento de DHSV = anomalia 2). Variância ~0 aqui é normal, não é "congelamento" ruim.</td></tr>
+    <tr><td><b>class · state</b> (rótulos)</td><td>—</td><td><b>Não</b> são variáveis de entrada. Usá-las como <i>feature</i> = vazamento de rótulo (proibido).</td></tr>
+  </table>
+
+  <h3>Regras gerais sobre a "variação"</h3>
+  <ul>
+    <li><b>Muita variação (desvio/variância alto) numa janela</b> = a assinatura do slugging. É o principal sinal que o modelo aprende.</li>
+    <li><b>Variação zero (congelado)</b> num sensor de pressão/temperatura = sensor travado, não é dado real → não interpolar como se fosse; detectar e tratar (Fase 2).</li>
+    <li><b>Escalas diferentes</b> entre variáveis (Pa vs. °C vs. %) → obrigam a normalização antes de modelar.</li>
+    <li><b>Variação entre poços</b>: cada poço opera numa faixa própria de pressão → normalizar <b>por poço</b> e dividir treino/teste <b>por poço</b> (senão o modelo decora o poço).</li>
+    <li><b>Variação por procedência</b>: instâncias simuladas variam de forma mais "limpa" que as reais → não deixar o simulado mascarar o comportamento real.</li>
+  </ul>
+</div>
+
 <div class="card">
   <h2>1. Quantos dados temos? (o tamanho da amostra)</h2>
   {blocks['contagem']}
