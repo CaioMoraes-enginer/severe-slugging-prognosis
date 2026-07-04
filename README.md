@@ -163,7 +163,11 @@ On Linux/macOS, activate with `source venv/bin/activate` instead of the PowerShe
 ## Current status
 
 **Phase 0 — Setup: complete.** Reproducible project scaffold, pinned environment, and the 3W dataset
-cloned locally. Next: **Phase 1 (EDA)**.
+cloned locally.
+
+**Phase 1 — EDA: in progress.** Inventory of classes 0 and 3, quality summary, and exploratory plots
+generated (`src/eda_utils.py`, `src/gerar_eda.py`, outputs in `results/eda/`). Behavioral analysis to
+be completed in `notebooks/01_exploracao.ipynb`.
 
 ## References
 
