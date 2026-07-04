@@ -40,7 +40,6 @@ PHASES = [
             ("Propagação entre sensores (fundo→superfície)", "done"),
             ("Real × Simulado", "done"),
             ("Seleção de variáveis (regra do benchmark)", "done"),
-            ("Fundamentação bibliográfica (Tariq, Ian, Vargas, Silva)", "done"),
             ("Relatório HTML de caracterização", "done"),
             ("Análise comportamental crítica no notebook (Caio)", "doing"),
             ("Decisão de descartes por qualidade", "todo"),
@@ -112,7 +111,7 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 1 — fechar a análise comportamental e decidir o desenho do prognóstico"
+FOCO_ATUAL = "Fase 1 — fechar a caracterização e decidir o desenho do prognóstico"
 META_IMEDIATA = "Concluir a Fase 1 e destravar a Fase 2 (Limpeza)"
 
 ST = {
