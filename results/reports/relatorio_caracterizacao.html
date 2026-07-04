@@ -28,7 +28,7 @@
 <header>
   <div class="tag">TCC · Fase 1 — Caracterização de Amostra</div>
   <h1>🌊 Prognóstico de Severe Slugging — Retrato dos Dados</h1>
-  <p>3W dataset (Petrobras) · Classes 0 (Normal) e 3 (Intermitência Severa) · gerado em 04/07/2026 12:35</p>
+  <p>3W dataset (Petrobras) · Classes 0 (Normal) e 3 (Intermitência Severa) · gerado em 04/07/2026 13:57</p>
 </header>
 <div class="wrap">
 
@@ -468,6 +468,9 @@
     <li><b>04/07/2026 (Parte 2)</b> — Discussão complementar (não destrutiva): adequação amostral e
         overfitting (janelas vs instâncias), causa da variação de duração (real vs simulado) e
         frequência de slugging por poço. Achado crítico: ~97% do slugging real vem do WELL-00014.</li>
+    <li><b>04/07/2026 (Parte 3)</b> — Direção e conclusões: pivô para estudo profundo de 1 poço +
+        persona generalizável; validade externa (limitação + defesa via SHAP/WELL-00001/simuladas);
+        3W 2.0.0 não amplia o slugging. Base de acompanhamento toda alinhada.</li>
     <li><b>Próximo</b> — Caio faz a análise comportamental no notebook <code>01_exploracao.ipynb</code>,
         decide descartes e definimos o desenho do prognóstico (resolver a questão do rótulo 103)
         antes da Fase 2/3.</li>
@@ -526,6 +529,46 @@
   <div class="kids" style="background:#eafaf1;border-color:#2a9d8f">📌 <b>Conclusão para a exploração dos dados:</b> Esta é a limitação de <b>validade externa</b> mais importante do trabalho: o modelo pode aprender a 'assinatura' do WELL-00014 em vez do fenômeno físico geral. Estratégias: (1) usar as 74 instâncias <b>simuladas</b> como diversidade e/ou pré-treino (fine-tune no real); (2) <i>data augmentation</i> físico (jitter, scaling, warping) só no treino; (3) testar em poço nunca visto e <b>reportar essa limitação explicitamente</b> na monografia. Reconhecer isso é ciência honesta.</div>
 </div>
 
+<div class="card" style="background:linear-gradient(135deg,#1d3557,#2a9d8f);color:#fff">
+  <h2 style="color:#fff;border-left-color:#fff">🧭 PARTE 3 — Direção e conclusões estratégicas · 04/07/2026</h2>
+  <p style="opacity:.95;margin:0">Decisões e conclusões que fecharam o dia — <b>acrescentadas sem alterar as Partes 1 e 2</b>.</p>
 </div>
-<footer>Relatório gerado automaticamente para o TCC de Caio Leandro de Moraes · PRH-ANP/MCT nº 34 · UNESP · Parte 1 + Parte 2</footer>
+
+<div class="card">
+  <h2>P3.1 — A virada de direção do projeto</h2>
+  <p>O achado de que ~97% do slugging real vem de <b>um poço</b> (WELL-00014) mudou a estratégia:
+  em vez de um estudo raso em vários poços, o trabalho vira um <b>estudo profundo de 1 poço</b> +
+  a destilação de uma <b>"persona" generalizável do poço propenso</b>.</p>
+  <div class="kids"><b>🧒 Explicando fácil:</b> Pensa assim: em vez de tentar (e falhar) provar que o modelo funciona em qualquer poço — o que 1 poço não deixa provar — a gente estuda MUITO bem esse poço e extrai o <b>retrato-falado</b> de um poço que golfa. Esse retrato serve de alerta pra qualquer outro poço.</div>
+  <p>Os <b>dois pilares</b> passam a ser: (1) o <b>algoritmo preditivo</b> (LSTM vs XGBoost + lead time)
+  e (2) a <b>persona</b> — fingerprint de risco (regime de pressão, gradientes, abertura de choke
+  <code>ABER-CKP</code>, variabilidade), com gráficos <b>antes × depois</b>.</p>
+  <div class="kids" style="background:#eafaf1;border-color:#2a9d8f">📌 <b>Conclusão para a exploração dos dados:</b> Simular casos (OLGA) e provar a mitigação ("zerar" o slugging) ficam <b>fora de escopo</b> — viram trabalho futuro (proposta de bancada). O foco é algoritmo + persona generalizável.</div>
+</div>
+
+<div class="card">
+  <h2>P3.2 — Validade externa: a limitação e como a defendemos</h2>
+  <div class="warn">
+    <b>🚨 Limitação central:</b> com essencialmente <b>1 poço real</b> com slugging, não dá para
+    <i>provar estatisticamente</i> que o modelo generaliza para qualquer poço novo. E isso <b>não</b> se
+    resolve trocando de dataset: o <b>3W 2.0.0 (2025)</b> dobrou para 42 poços, mas o Severe Slugging real
+    <b>continua em 32 instâncias</b> — o crescimento foi em outras classes. Não há dataset público real
+    alternativo com slugging rotulado. É uma restrição <b>de toda a área</b>, não do trabalho.
+  </div>
+  <div class="kids" style="background:#eafaf1;border-color:#2a9d8f">📌 <b>Conclusão para a exploração dos dados:</b> Como transformamos isso em força: (1) <b>SHAP</b> mostra que o modelo decide pela <b>física</b> (oscilação de pressão), não pela identidade do poço; (2) o <b>WELL-00001</b> (normal + 1 slugging) valida a persona dentro do mesmo poço; (3) as <b>simuladas</b> reforçam a diversidade; (4) a limitação é <b>declarada abertamente</b> + trabalho futuro. Limitação embasada = ciência honesta e defensável.</div>
+</div>
+
+<div class="card">
+  <h2>P3.3 — O que muda no passo a passo</h2>
+  <ul>
+    <li>Nova <b>Fase 8 — Persona do Poço Propenso &amp; Generalização</b> (o diferencial).</li>
+    <li>Validação reformulada: <b>WELL-00014 (foco) + WELL-00001 (controle) + simuladas</b> — sai o "teste em muitos poços inéditos".</li>
+    <li><b>Look-back em minutos–horas</b> (o slugging tem período de minutos; janela ref. ~5 h) — não segundos.</li>
+    <li>Entregável visual: <b>gráficos antes × depois</b> da assinatura do poço propenso.</li>
+  </ul>
+  <div class="kids" style="background:#eafaf1;border-color:#2a9d8f">📌 <b>Conclusão para a exploração dos dados:</b> O passo a passo vivo está em <code>results/cronograma.html</code> (10 fases) e na skill <code>metodologia_fases.md</code>. Toda a base de acompanhamento foi alinhada a esta direção em 04/07/2026.</div>
+</div>
+
+</div>
+<footer>Relatório gerado automaticamente para o TCC de Caio Leandro de Moraes · PRH-ANP/MCT nº 34 · UNESP · Parte 1 + Parte 2 + Parte 3</footer>
 </body></html>
