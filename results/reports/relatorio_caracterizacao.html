@@ -28,7 +28,7 @@
 <header>
   <div class="tag">TCC · Fase 1 — Caracterização de Amostra</div>
   <h1>🌊 Prognóstico de Severe Slugging — Retrato dos Dados</h1>
-  <p>3W dataset (Petrobras) · Classes 0 (Normal) e 3 (Intermitência Severa) · gerado em 04/07/2026 12:19</p>
+  <p>3W dataset (Petrobras) · Classes 0 (Normal) e 3 (Intermitência Severa) · gerado em 04/07/2026 12:27</p>
 </header>
 <div class="wrap">
 
@@ -46,6 +46,62 @@
     <div class="stat"><div class="n">41 min</div><div class="l">ritmo típico da golfada</div></div>
     <div class="stat"><div class="n">226 s</div><div class="l">atraso fundo→superfície</div></div>
   </div>
+</div>
+
+<div class="card" id="glossario">
+  <h2>📖 Legenda — variáveis e siglas (leia antes de tudo)</h2>
+  <p>Um dicionário rápido do que cada sensor e cada sigla significam, para ninguém travar num termo.</p>
+
+  <h3>Variáveis principais (sensores usados na análise)</h3>
+  <table class="tbl">
+    <tr><th>Variável</th><th>O que mede</th><th>Onde fica</th><th>Unid.</th><th>Relevância p/ slugging</th></tr>
+    <tr><td><b>P-PDG</b></td><td>Pressão do fluido no PDG</td><td>Fundo do poço</td><td>Pa</td><td>alta</td></tr>
+    <tr><td><b>P-TPT</b></td><td>Pressão do fluido no TPT</td><td>Leito marinho (ANM)</td><td>Pa</td><td>alta</td></tr>
+    <tr><td><b>T-TPT</b></td><td>Temperatura do fluido no TPT</td><td>Leito marinho</td><td>°C</td><td>média</td></tr>
+    <tr><td><b>P-MON-CKP</b></td><td>Pressão a montante da choke de produção</td><td>Superfície</td><td>Pa</td><td>alta</td></tr>
+    <tr><td><b>T-JUS-CKP</b></td><td>Temperatura a jusante da choke de produção</td><td>Superfície</td><td>°C</td><td>média</td></tr>
+    <tr><td>P-JUS-CKGL</td><td>Pressão a jusante da choke de gas lift</td><td>Linha de gas lift</td><td>Pa</td><td>baixa</td></tr>
+    <tr><td>QGL</td><td>Vazão de gas lift</td><td>Linha de gas lift</td><td>m³/s</td><td>baixa</td></tr>
+  </table>
+
+  <h3>Demais colunas presentes no 3W (schema atual — 29 colunas no total)</h3>
+  <table class="tbl">
+    <tr><th>Coluna(s)</th><th>Descrição</th></tr>
+    <tr><td>T-PDG</td><td>Temperatura do fluido no PDG (fundo do poço)</td></tr>
+    <tr><td>P-ANULAR</td><td>Pressão no espaço anular do poço</td></tr>
+    <tr><td>ABER-CKP · ABER-CKGL</td><td>Abertura (%) da choke de produção · da choke de gas lift</td></tr>
+    <tr><td>P-JUS-CKP · P-MON-CKGL</td><td>Pressão a jusante da choke de produção · a montante da choke de gas lift</td></tr>
+    <tr><td>P-MON-SDV-P · P-JUS-BS · PT-P</td><td>Pressões em pontos da linha: montante da SDV de produção · jusante da <i>booster station</i> · transdutor de pressão da produção</td></tr>
+    <tr><td>T-MON-CKP</td><td>Temperatura a montante da choke de produção</td></tr>
+    <tr><td>QBS</td><td>Vazão na <i>booster station</i></td></tr>
+    <tr><td>ESTADO-DHSV, -SDV-P, -SDV-GL, -XO, -PXO, -M1, -M2, -W1, -W2</td><td>Estados (aberto/fechado) de válvulas e equipamentos da árvore de natal/manifold (segurança de fundo, bloqueio, <i>crossover</i>, <i>master</i> e <i>wing</i>)</td></tr>
+    <tr><td><b>class</b></td><td>Rótulo do estado: <b>0</b> normal · <b>1–8</b> anomalia estável · <b>101–108</b> transiente</td></tr>
+    <tr><td><b>state</b></td><td>Rótulo auxiliar do estado da observação</td></tr>
+  </table>
+
+  <h3>Siglas e termos técnicos</h3>
+  <table class="tbl">
+    <tr><th>Sigla / termo</th><th>Significado</th></tr>
+    <tr><td>PDG</td><td><i>Permanent Downhole Gauge</i> — medidor permanente no fundo do poço</td></tr>
+    <tr><td>TPT</td><td><i>Temperature & Pressure Transducer</i> — no leito marinho, dentro da ANM</td></tr>
+    <tr><td>ANM</td><td>Árvore de Natal Molhada — conjunto de válvulas no leito marinho</td></tr>
+    <tr><td>CKP · CKGL</td><td>Choke (válvula de controle) de Produção · de Gas Lift</td></tr>
+    <tr><td>DHSV</td><td><i>Downhole Safety Valve</i> — válvula de segurança de fundo</td></tr>
+    <tr><td>SDV</td><td><i>Shutdown Valve</i> — válvula de bloqueio</td></tr>
+    <tr><td>MON · JUS</td><td>a montante (antes) · a jusante (depois) de um ponto</td></tr>
+    <tr><td>BSW</td><td><i>Basic Sediments and Water</i> — fração de água+sedimentos no líquido</td></tr>
+    <tr><td>gas lift</td><td>elevação artificial por injeção de gás</td></tr>
+    <tr><td>riser · flowline</td><td>trecho vertical · horizontal da tubulação submarina</td></tr>
+    <tr><td>Severe Slugging</td><td>Intermitência Severa — golfadas periódicas de gás/líquido</td></tr>
+    <tr><td>sliding window · look-back (L) · horizonte (H)</td><td>janela deslizante · histórico que o modelo vê · quanto à frente ele prevê</td></tr>
+    <tr><td>lead time</td><td>tempo de antecedência entre o alarme e o evento</td></tr>
+    <tr><td>LSTM · XGBoost</td><td>modelos: rede neural recorrente · <i>gradient boosting</i></td></tr>
+    <tr><td>SHAP</td><td><i>SHapley Additive exPlanations</i> — explicabilidade do modelo</td></tr>
+    <tr><td>FFT</td><td>Transformada Rápida de Fourier — descobre o ritmo/frequência do sinal</td></tr>
+    <tr><td>CV</td><td>Coeficiente de Variação (desvio-padrão ÷ média)</td></tr>
+    <tr><td>NaN</td><td><i>Not a Number</i> — dado faltante</td></tr>
+    <tr><td>Precisão · Recall · F1</td><td>métricas de desempenho para classes desbalanceadas</td></tr>
+  </table>
 </div>
 
 <div class="card">
