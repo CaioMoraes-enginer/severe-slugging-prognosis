@@ -1,0 +1,260 @@
+"""
+Painel de CRONOGRAMA / CONTROLE do TCC (Severe Slugging) — gera um HTML em
+results/cronograma.html com as fases, subetapas, status e o "onde estamos".
+
+Data-driven: para atualizar, edite a lista PHASES (status: 'done' | 'doing' |
+'todo') e rode:  python src/gerar_cronograma.py
+
+Regra do projeto: sempre que finalizarmos uma análise profunda, atualizar este
+painel E a memória (tcc-progress-log).
+"""
+from __future__ import annotations
+
+from datetime import datetime
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+OUT = PROJECT_ROOT / "results" / "cronograma.html"
+
+# --------------------------------------------------------------------------- #
+# Modelo de dados: fases e subetapas. status ∈ {done, doing, todo}
+# --------------------------------------------------------------------------- #
+PHASES = [
+    {
+        "id": "0", "nome": "Preparação", "prazo": "concluída",
+        "sub": [
+            ("Estrutura de pastas do projeto", "done"),
+            ("Ambiente virtual (venv) + dependências", "done"),
+            ("requirements.txt travado", "done"),
+            ("Git + repositório privado no GitHub", "done"),
+            ("Clonar o 3W dataset (data/raw)", "done"),
+        ],
+    },
+    {
+        "id": "1", "nome": "EDA / Caracterização de Amostra", "prazo": "em andamento",
+        "sub": [
+            ("Inventário (contagem, origem, poços, duração)", "done"),
+            ("Qualidade: NaN e congelamento (29 variáveis)", "done"),
+            ("Assinatura do slugging (variabilidade, amplitude)", "done"),
+            ("Ritmo por FFT / autocorrelação / espectro", "done"),
+            ("Propagação entre sensores (fundo→superfície)", "done"),
+            ("Real × Simulado", "done"),
+            ("Seleção de variáveis (regra do benchmark)", "done"),
+            ("Fundamentação bibliográfica (Tariq, Ian, Vargas, Silva)", "done"),
+            ("Relatório HTML de caracterização", "done"),
+            ("Análise comportamental crítica no notebook (Caio)", "doing"),
+            ("Decisão de descartes por qualidade", "todo"),
+            ("Desenho do prognóstico (resolver rótulo 103)", "todo"),
+        ],
+    },
+    {
+        "id": "2", "nome": "Limpeza", "prazo": "a iniciar",
+        "sub": [
+            ("Filtrar classes 0 e 3", "todo"),
+            ("Tratar NaN (interpolação / remoção)", "todo"),
+            ("Detectar e tratar valores congelados", "todo"),
+            ("Normalização por poço (StandardScaler)", "todo"),
+            ("Salvar dados limpos em data/interim", "todo"),
+        ],
+    },
+    {
+        "id": "3", "nome": "Janelamento (sliding window)", "prazo": "a iniciar",
+        "sub": [
+            ("Definir look-back / horizonte / passo", "todo"),
+            ("Rótulo da janela (prognóstico, H>0)", "todo"),
+            ("Split treino/teste por poço", "todo"),
+            ("Fit do scaler só no treino + salvar", "todo"),
+            ("Salvar X/y em data/processed", "todo"),
+        ],
+    },
+    {
+        "id": "4", "nome": "Modelos Baseline", "prazo": "a iniciar",
+        "sub": [
+            ("LSTM baseline", "todo"),
+            ("XGBoost baseline (features estatísticas)", "todo"),
+            ("Registrar F1/precisão/recall em results", "todo"),
+        ],
+    },
+    {
+        "id": "5", "nome": "Otimização de Hiperparâmetros", "prazo": "a iniciar",
+        "sub": [
+            ("Busca (Optuna) para LSTM", "todo"),
+            ("Busca (Optuna) para XGBoost", "todo"),
+            ("Validação com GroupKFold (por poço)", "todo"),
+        ],
+    },
+    {
+        "id": "6", "nome": "Avaliação e Generalização", "prazo": "a iniciar",
+        "sub": [
+            ("Métricas + curva Precision-Recall", "todo"),
+            ("Análise de lead time (diferencial)", "todo"),
+            ("Teste em poços nunca vistos", "todo"),
+            ("Comparação com a literatura", "todo"),
+        ],
+    },
+    {
+        "id": "7", "nome": "Explicabilidade (SHAP)", "prazo": "a iniciar",
+        "sub": [
+            ("SHAP do melhor modelo", "todo"),
+            ("Checar coerência físico-operacional", "todo"),
+            ("Figuras + discussão para o Cap. 4", "todo"),
+        ],
+    },
+    {
+        "id": "8", "nome": "Escrita e Defesa", "prazo": "a iniciar",
+        "sub": [
+            ("Redação contínua (Cap. 1–5)", "todo"),
+            ("Exame de qualificação", "todo"),
+            ("Monografia final", "todo"),
+            ("Defesa (slides + ensaio)", "todo"),
+            ("Entrega do relatório final", "todo"),
+        ],
+    },
+]
+
+FOCO_ATUAL = "Fase 1 — fechar a análise comportamental e decidir o desenho do prognóstico"
+META_IMEDIATA = "Concluir a Fase 1 e destravar a Fase 2 (Limpeza)"
+
+ST = {
+    "done": ("✓", "#2a9d8f", "Concluído"),
+    "doing": ("▶", "#e9a72c", "Em andamento"),
+    "todo": ("○", "#adb5bd", "A fazer"),
+}
+
+
+def _pct(sub):
+    if not sub:
+        return 0
+    return round(100 * sum(1 for _, s in sub if s == "done") / len(sub))
+
+
+def _phase_status(sub):
+    if all(s == "done" for _, s in sub):
+        return "done"
+    if any(s in ("done", "doing") for _, s in sub):
+        return "doing"
+    return "todo"
+
+
+def build_html():
+    now = datetime.now().strftime("%d/%m/%Y %H:%M")
+    total = sum(len(p["sub"]) for p in PHASES)
+    feitas = sum(1 for p in PHASES for _, s in p["sub"] if s == "done")
+    overall = round(100 * feitas / total)
+
+    # trilha (roadmap strip)
+    trilha = []
+    for p in PHASES:
+        st = _phase_status(p["sub"])
+        cor = ST[st][1]
+        atual = " atual" if st == "doing" else ""
+        trilha.append(
+            f'<div class="node{atual}"><div class="dot" style="background:{cor}">{p["id"]}</div>'
+            f'<div class="nlbl">{p["nome"].split(" ")[0] if len(p["nome"])>16 else p["nome"]}</div></div>'
+        )
+    trilha_html = '<div class="trilha">' + '<div class="line"></div>'.join(trilha) + "</div>"
+
+    # cards de fase
+    cards = []
+    for p in PHASES:
+        st = _phase_status(p["sub"])
+        pct = _pct(p["sub"])
+        ico, cor, lbl = ST[st]
+        subitems = "".join(
+            f'<li class="s-{s}"><span class="mk" style="color:{ST[s][1]}">{ST[s][0]}</span> {txt}</li>'
+            for txt, s in p["sub"]
+        )
+        cards.append(f"""
+        <div class="card {st}">
+          <div class="chead">
+            <div class="badge" style="background:{cor}">{ico}</div>
+            <div class="ctitle"><b>Fase {p['id']} — {p['nome']}</b>
+              <span class="prazo">{p['prazo']}</span></div>
+            <div class="cpct">{pct}%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:{pct}%;background:{cor}"></div></div>
+          <ul class="subs">{subitems}</ul>
+        </div>""")
+    cards_html = "\n".join(cards)
+
+    css = """
+    *{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#f4f6fa;color:#233}
+    header{background:linear-gradient(135deg,#1d3557,#2a9d8f);color:#fff;padding:36px 20px;text-align:center}
+    header h1{margin:0;font-size:1.7rem} header p{opacity:.9;margin:.3rem 0 0;font-size:.95rem}
+    .wrap{max-width:1000px;margin:0 auto;padding:22px}
+    .panel{background:#fff;border-radius:14px;padding:20px 24px;margin:18px 0;box-shadow:0 3px 14px rgba(0,0,0,.06)}
+    .ov{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .ov .big{font-size:2.6rem;font-weight:800;color:#2a9d8f}
+    .ovbar{flex:1;min-width:220px} .ovbar .bar{height:16px}
+    .foco{background:#fff7ed;border-left:5px solid #e9a72c;padding:12px 16px;border-radius:10px;margin-top:12px}
+    .meta{background:#eafaf1;border-left:5px solid #2a9d8f;padding:12px 16px;border-radius:10px;margin-top:10px}
+    .trilha{display:flex;align-items:flex-start;justify-content:space-between;margin:6px 0;overflow-x:auto;gap:2px}
+    .trilha .line{flex:1;height:3px;background:#dde3ea;margin-top:19px;min-width:10px}
+    .node{display:flex;flex-direction:column;align-items:center;min-width:60px}
+    .node .dot{width:40px;height:40px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .node .nlbl{font-size:.66rem;text-align:center;margin-top:4px;color:#555;max-width:74px}
+    .node.atual .dot{box-shadow:0 0 0 4px rgba(233,167,44,.35)}
+    .node.atual .nlbl{font-weight:700;color:#222}
+    .bar{height:9px;background:#e9edf2;border-radius:6px;overflow:hidden;margin:8px 0}
+    .bar .fill{height:100%;border-radius:6px}
+    .card{background:#fff;border:1px solid #eef1f5;border-radius:12px;padding:14px 18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+    .card.done{opacity:.86}
+    .chead{display:flex;align-items:center;gap:12px}
+    .badge{width:30px;height:30px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+    .ctitle{flex:1} .ctitle .prazo{display:inline-block;margin-left:8px;font-size:.72rem;color:#fff;background:#8895a7;border-radius:20px;padding:1px 9px;vertical-align:middle}
+    .cpct{font-weight:800;color:#334}
+    ul.subs{list-style:none;padding:0;margin:8px 0 0;columns:2;column-gap:26px}
+    ul.subs li{font-size:.88rem;padding:3px 0;break-inside:avoid}
+    ul.subs li .mk{font-weight:800;margin-right:5px}
+    li.s-done{color:#7a8590;text-decoration:line-through}
+    .legend{font-size:.82rem;color:#666;margin-top:6px}
+    .legend b{margin:0 4px}
+    footer{text-align:center;color:#888;padding:26px;font-size:.82rem}
+    @media(max-width:640px){ul.subs{columns:1}}
+    """
+
+    return f"""<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cronograma — TCC Severe Slugging</title><style>{css}</style></head><body>
+<header>
+  <h1>🗺️ Cronograma & Controle — TCC Severe Slugging</h1>
+  <p>Prognóstico de Intermitência Severa · Caio Leandro de Moraes · atualizado em {now}</p>
+</header>
+<div class="wrap">
+
+  <div class="panel">
+    <div class="ov">
+      <div class="big">{overall}%</div>
+      <div class="ovbar">
+        <div><b>Progresso geral</b> — {feitas} de {total} subetapas concluídas</div>
+        <div class="bar"><div class="fill" style="width:{overall}%;background:#2a9d8f"></div></div>
+        <div class="legend">Legenda: <b style="color:#2a9d8f">✓ concluído</b> ·
+          <b style="color:#e9a72c">▶ em andamento</b> · <b style="color:#adb5bd">○ a fazer</b></div>
+      </div>
+    </div>
+    <div class="foco">🎯 <b>Onde estamos (foco atual):</b> {FOCO_ATUAL}</div>
+    <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> {META_IMEDIATA}</div>
+  </div>
+
+  <div class="panel">
+    <b>Trilha das fases</b>
+    {trilha_html}
+  </div>
+
+  {cards_html}
+
+</div>
+<footer>Painel gerado por <code>src/gerar_cronograma.py</code> · atualizar a cada análise profunda concluída · PRH-ANP/MCT nº 34 · UNESP</footer>
+</body></html>"""
+
+
+def main():
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(build_html(), encoding="utf-8")
+    total = sum(len(p["sub"]) for p in PHASES)
+    feitas = sum(1 for p in PHASES for _, s in p["sub"] if s == "done")
+    print(f"OK -> {OUT}  ({feitas}/{total} subetapas = {round(100*feitas/total)}%)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,165 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cronograma — TCC Severe Slugging</title><style>
+    *{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#f4f6fa;color:#233}
+    header{background:linear-gradient(135deg,#1d3557,#2a9d8f);color:#fff;padding:36px 20px;text-align:center}
+    header h1{margin:0;font-size:1.7rem} header p{opacity:.9;margin:.3rem 0 0;font-size:.95rem}
+    .wrap{max-width:1000px;margin:0 auto;padding:22px}
+    .panel{background:#fff;border-radius:14px;padding:20px 24px;margin:18px 0;box-shadow:0 3px 14px rgba(0,0,0,.06)}
+    .ov{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .ov .big{font-size:2.6rem;font-weight:800;color:#2a9d8f}
+    .ovbar{flex:1;min-width:220px} .ovbar .bar{height:16px}
+    .foco{background:#fff7ed;border-left:5px solid #e9a72c;padding:12px 16px;border-radius:10px;margin-top:12px}
+    .meta{background:#eafaf1;border-left:5px solid #2a9d8f;padding:12px 16px;border-radius:10px;margin-top:10px}
+    .trilha{display:flex;align-items:flex-start;justify-content:space-between;margin:6px 0;overflow-x:auto;gap:2px}
+    .trilha .line{flex:1;height:3px;background:#dde3ea;margin-top:19px;min-width:10px}
+    .node{display:flex;flex-direction:column;align-items:center;min-width:60px}
+    .node .dot{width:40px;height:40px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .node .nlbl{font-size:.66rem;text-align:center;margin-top:4px;color:#555;max-width:74px}
+    .node.atual .dot{box-shadow:0 0 0 4px rgba(233,167,44,.35)}
+    .node.atual .nlbl{font-weight:700;color:#222}
+    .bar{height:9px;background:#e9edf2;border-radius:6px;overflow:hidden;margin:8px 0}
+    .bar .fill{height:100%;border-radius:6px}
+    .card{background:#fff;border:1px solid #eef1f5;border-radius:12px;padding:14px 18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+    .card.done{opacity:.86}
+    .chead{display:flex;align-items:center;gap:12px}
+    .badge{width:30px;height:30px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+    .ctitle{flex:1} .ctitle .prazo{display:inline-block;margin-left:8px;font-size:.72rem;color:#fff;background:#8895a7;border-radius:20px;padding:1px 9px;vertical-align:middle}
+    .cpct{font-weight:800;color:#334}
+    ul.subs{list-style:none;padding:0;margin:8px 0 0;columns:2;column-gap:26px}
+    ul.subs li{font-size:.88rem;padding:3px 0;break-inside:avoid}
+    ul.subs li .mk{font-weight:800;margin-right:5px}
+    li.s-done{color:#7a8590;text-decoration:line-through}
+    .legend{font-size:.82rem;color:#666;margin-top:6px}
+    .legend b{margin:0 4px}
+    footer{text-align:center;color:#888;padding:26px;font-size:.82rem}
+    @media(max-width:640px){ul.subs{columns:1}}
+    </style></head><body>
+<header>
+  <h1>🗺️ Cronograma & Controle — TCC Severe Slugging</h1>
+  <p>Prognóstico de Intermitência Severa · Caio Leandro de Moraes · atualizado em 03/07/2026 23:47</p>
+</header>
+<div class="wrap">
+
+  <div class="panel">
+    <div class="ov">
+      <div class="big">31%</div>
+      <div class="ovbar">
+        <div><b>Progresso geral</b> — 14 de 45 subetapas concluídas</div>
+        <div class="bar"><div class="fill" style="width:31%;background:#2a9d8f"></div></div>
+        <div class="legend">Legenda: <b style="color:#2a9d8f">✓ concluído</b> ·
+          <b style="color:#e9a72c">▶ em andamento</b> · <b style="color:#adb5bd">○ a fazer</b></div>
+      </div>
+    </div>
+    <div class="foco">🎯 <b>Onde estamos (foco atual):</b> Fase 1 — fechar a análise comportamental e decidir o desenho do prognóstico</div>
+    <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> Concluir a Fase 1 e destravar a Fase 2 (Limpeza)</div>
+  </div>
+
+  <div class="panel">
+    <b>Trilha das fases</b>
+    <div class="trilha"><div class="node"><div class="dot" style="background:#2a9d8f">0</div><div class="nlbl">Preparação</div></div><div class="line"></div><div class="node atual"><div class="dot" style="background:#e9a72c">1</div><div class="nlbl">EDA</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">2</div><div class="nlbl">Limpeza</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">3</div><div class="nlbl">Janelamento</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">4</div><div class="nlbl">Modelos Baseline</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">5</div><div class="nlbl">Otimização</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">6</div><div class="nlbl">Avaliação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">7</div><div class="nlbl">Explicabilidade</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">8</div><div class="nlbl">Escrita e Defesa</div></div></div>
+  </div>
+
+  
+        <div class="card done">
+          <div class="chead">
+            <div class="badge" style="background:#2a9d8f">✓</div>
+            <div class="ctitle"><b>Fase 0 — Preparação</b>
+              <span class="prazo">concluída</span></div>
+            <div class="cpct">100%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:100%;background:#2a9d8f"></div></div>
+          <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Estrutura de pastas do projeto</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Ambiente virtual (venv) + dependências</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> requirements.txt travado</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Git + repositório privado no GitHub</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Clonar o 3W dataset (data/raw)</li></ul>
+        </div>
+
+        <div class="card doing">
+          <div class="chead">
+            <div class="badge" style="background:#e9a72c">▶</div>
+            <div class="ctitle"><b>Fase 1 — EDA / Caracterização de Amostra</b>
+              <span class="prazo">em andamento</span></div>
+            <div class="cpct">75%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:75%;background:#e9a72c"></div></div>
+          <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Inventário (contagem, origem, poços, duração)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Qualidade: NaN e congelamento (29 variáveis)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Assinatura do slugging (variabilidade, amplitude)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Ritmo por FFT / autocorrelação / espectro</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Propagação entre sensores (fundo→superfície)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Real × Simulado</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Seleção de variáveis (regra do benchmark)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Fundamentação bibliográfica (Tariq, Ian, Vargas, Silva)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Relatório HTML de caracterização</li><li class="s-doing"><span class="mk" style="color:#e9a72c">▶</span> Análise comportamental crítica no notebook (Caio)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Decisão de descartes por qualidade</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Desenho do prognóstico (resolver rótulo 103)</li></ul>
+        </div>
+
+        <div class="card todo">
+          <div class="chead">
+            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="ctitle"><b>Fase 2 — Limpeza</b>
+              <span class="prazo">a iniciar</span></div>
+            <div class="cpct">0%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
+          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Filtrar classes 0 e 3</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Tratar NaN (interpolação / remoção)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Detectar e tratar valores congelados</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Normalização por poço (StandardScaler)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Salvar dados limpos em data/interim</li></ul>
+        </div>
+
+        <div class="card todo">
+          <div class="chead">
+            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="ctitle"><b>Fase 3 — Janelamento (sliding window)</b>
+              <span class="prazo">a iniciar</span></div>
+            <div class="cpct">0%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
+          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Definir look-back / horizonte / passo</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Rótulo da janela (prognóstico, H>0)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Split treino/teste por poço</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Fit do scaler só no treino + salvar</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Salvar X/y em data/processed</li></ul>
+        </div>
+
+        <div class="card todo">
+          <div class="chead">
+            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="ctitle"><b>Fase 4 — Modelos Baseline</b>
+              <span class="prazo">a iniciar</span></div>
+            <div class="cpct">0%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
+          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> LSTM baseline</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> XGBoost baseline (features estatísticas)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Registrar F1/precisão/recall em results</li></ul>
+        </div>
+
+        <div class="card todo">
+          <div class="chead">
+            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="ctitle"><b>Fase 5 — Otimização de Hiperparâmetros</b>
+              <span class="prazo">a iniciar</span></div>
+            <div class="cpct">0%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
+          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Busca (Optuna) para LSTM</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Busca (Optuna) para XGBoost</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Validação com GroupKFold (por poço)</li></ul>
+        </div>
+
+        <div class="card todo">
+          <div class="chead">
+            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="ctitle"><b>Fase 6 — Avaliação e Generalização</b>
+              <span class="prazo">a iniciar</span></div>
+            <div class="cpct">0%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
+          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Métricas + curva Precision-Recall</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Análise de lead time (diferencial)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Teste em poços nunca vistos</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Comparação com a literatura</li></ul>
+        </div>
+
+        <div class="card todo">
+          <div class="chead">
+            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="ctitle"><b>Fase 7 — Explicabilidade (SHAP)</b>
+              <span class="prazo">a iniciar</span></div>
+            <div class="cpct">0%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
+          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> SHAP do melhor modelo</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Checar coerência físico-operacional</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Figuras + discussão para o Cap. 4</li></ul>
+        </div>
+
+        <div class="card todo">
+          <div class="chead">
+            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="ctitle"><b>Fase 8 — Escrita e Defesa</b>
+              <span class="prazo">a iniciar</span></div>
+            <div class="cpct">0%</div>
+          </div>
+          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
+          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Redação contínua (Cap. 1–5)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Exame de qualificação</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Monografia final</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Defesa (slides + ensaio)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Entrega do relatório final</li></ul>
+        </div>
+
+</div>
+<footer>Painel gerado por <code>src/gerar_cronograma.py</code> · atualizar a cada análise profunda concluída · PRH-ANP/MCT nº 34 · UNESP</footer>
+</body></html>
