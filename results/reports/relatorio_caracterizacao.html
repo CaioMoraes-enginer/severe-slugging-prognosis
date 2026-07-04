@@ -28,7 +28,7 @@
 <header>
   <div class="tag">TCC · Fase 1 — Caracterização de Amostra</div>
   <h1>🌊 Prognóstico de Severe Slugging — Retrato dos Dados</h1>
-  <p>3W dataset (Petrobras) · Classes 0 (Normal) e 3 (Intermitência Severa) · gerado em 03/07/2026 22:57</p>
+  <p>3W dataset (Petrobras) · Classes 0 (Normal) e 3 (Intermitência Severa) · gerado em 03/07/2026 23:15</p>
 </header>
 <div class="wrap">
 
@@ -275,6 +275,55 @@
     <i>prognóstico</i> na Fase 3 — precisamos prever o <b>onset</b> comparando instâncias inteiras,
     e não a virada dentro de um arquivo. É a decisão mais importante a resolver antes de janelar.
   </div>
+</div>
+
+<div class="card">
+  <h2>9. O que a literatura já nos ensina (bases: Tariq e TCC do Ian/Prof. Daniel)</h2>
+  <p>Antes de inventar do zero, olhamos quem já trilhou esse caminho. As duas <b>bases</b>
+  do trabalho são a revisão de <b>Tariq et al. (2021)</b> (machine learning na indústria de
+  petróleo) e o <b>TCC do Ian/Prof. Daniel (2024)</b>, que usou o <b>mesmo</b> banco 3W.</p>
+  <div class="kids"><b>🧒 Explicando fácil:</b> Pense na revisão de literatura como perguntar para quem já jogou o jogo: 'quais fases são difíceis? onde eu morro?'. Tariq conta os erros comuns de ML (decorar demais, não generalizar, viés) e o TCC do Ian mostra o placar que precisamos superar.</div>
+  <h3>Placar de referência — F1 para comparar no Cap. 4</h3>
+  <table class="tbl">
+    <tr><th>Trabalho</th><th>Método</th><th>Tarefa</th><th>F1 (referência)</th></tr>
+    <tr><td>Vargas (2019)</td><td>Isolation Forest</td><td>detecção (benchmark)</td><td>0,727</td></tr>
+    <tr><td>Fernandes Junior (2022)</td><td>Isolation Forest</td><td>detecção</td><td>0,701</td></tr>
+    <tr><td>Rolim/Daniel (2024)</td><td>Isolation Forest</td><td>detecção</td><td>0,697</td></tr>
+    <tr><td>Rolim/Daniel (2024)</td><td>One Class SVM-RBF</td><td>detecção</td><td>0,546</td></tr>
+    <tr><td>— (referência trivial)</td><td>Dummy</td><td>—</td><td>0,500</td></tr>
+    <tr><td>Silva et al. (2024)</td><td>LOF</td><td>detecção (9 anomalias, 3W 2.0)</td><td>0,951 (média)</td></tr>
+  </table>
+  <div class="kids"><b>🧒 Explicando fácil:</b> Cuidado: esses números são de <b>detecção</b> (olhar o agora), e o nosso trabalho é <b>prognóstico</b> (adivinhar o futuro). São jogos diferentes! Por isso não dá pra comparar F1 de forma crua — vamos reportar o nosso F1 <i>e</i> o tempo de antecedência (lead time), que é o nosso diferencial.</div>
+  <h3>A grande confirmação da literatura 🎯</h3>
+  <p>O TCC do Ian <b>descartou as anomalias 3 e 4</b> do benchmark exatamente porque elas
+  "só possuem período estável de anomalia" (não têm um período normal dentro do arquivo).
+  Isso <b>confirma</b> o nosso alerta metodológico: a classe 3 (slugging) não tem a virada
+  normal→golfada dentro do mesmo arquivo. Não é um bug do nosso lado — é uma característica
+  conhecida do dataset, e é justamente aí que mora o nosso diferencial de <i>prognóstico</i>.</p>
+  <p>De Tariq levamos três lições diretas: (1) <b>generalização é o calcanhar de Aquiles</b>
+  — modelo treinado num poço pode falhar em outro (reforça nosso split por poço); (2)
+  <b>interpretabilidade importa</b> (é o nosso SHAP na Fase 7); (3) <b>overfitting</b> se combate
+  com <i>early stopping</i> e validação honesta.</p>
+</div>
+
+<div class="card">
+  <h2>10. Progresso das análises desta etapa (log)</h2>
+  <ul>
+    <li><b>03/07/2026</b> — Inventário completo das 700 instâncias (classes 0 e 3): contagem por
+        origem, duração, poços distintos.</li>
+    <li><b>03/07/2026</b> — Qualidade: mapeados NaN e congelamento por sensor; classe 3 quase
+        sem buracos, classe 0 com falhas relevantes em P-MON-CKP e T-JUS-CKP.</li>
+    <li><b>03/07/2026</b> — Caracterização do slugging: assinatura de variabilidade, período
+        dominante (~41 min via FFT), amplitude, espectro e autocorrelação.</li>
+    <li><b>03/07/2026</b> — Propagação entre sensores (fundo→superfície, ~226 s) e
+        simulação do detector por janela de 5 min (separa Normal de Slugging).</li>
+    <li><b>03/07/2026</b> — Fundamentação bibliográfica: lidos Tariq (2021), TCC do Ian/Daniel
+        (2024), Vargas (2019) e Silva et al. (2024); extraídos baselines e a confirmação do
+        descarte da classe 3 no benchmark.</li>
+    <li><b>Próximo</b> — Caio faz a análise comportamental no notebook <code>01_exploracao.ipynb</code>,
+        decide descartes e definimos o desenho do prognóstico (resolver a questão do rótulo 103)
+        antes da Fase 2/3.</li>
+  </ul>
 </div>
 
 </div>
