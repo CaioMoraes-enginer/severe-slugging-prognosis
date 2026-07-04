@@ -563,6 +563,42 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
     n103 = int((carac["rot_103"] > 0).sum())
     keep_top_html = ", ".join(f"<b>{v}</b> ({p:.0f}%)" for v, p in stats["keep_top"])
 
+    # ---- Parte 2 (complementos incrementais) ----
+    def _jan(n, L=900, S=30):
+        return max(0, (int(n) - L) // S + 1)
+    w0 = int(carac[carac.classe == 0]["n_amostras"].apply(_jan).sum())
+    w3 = int(carac[carac.classe == 3]["n_amostras"].apply(_jan).sum())
+    ratio = w0 / w3 if w3 else float("nan")
+    pos_pct = 100 * w3 / (w0 + w3) if (w0 + w3) else 0
+
+    dur = (carac.groupby(["classe", "origem"])["duracao_h"]
+           .agg(["count", "median", "min", "max"]).round(1).reset_index())
+    dur_rows = ""
+    for _, r in dur.iterrows():
+        dur_rows += (f'<tr><td>{int(r["classe"])}</td><td>{r["origem"]}</td>'
+                     f'<td>{int(r["count"])}</td><td>{r["median"]:.1f}</td>'
+                     f'<td>{r["min"]:.1f}</td><td>{r["max"]:.1f}</td></tr>')
+
+    real = carac[carac.origem == "REAL"]
+    piv = real.pivot_table(index="poco", columns="classe", values="arquivo",
+                           aggfunc="count", fill_value=0).rename(columns={0: "n0", 3: "n3"})
+    for c in ("n0", "n3"):
+        if c not in piv.columns:
+            piv[c] = 0
+    piv["tot"] = piv["n0"] + piv["n3"]
+    piv["pct"] = (100 * piv["n3"] / piv["tot"]).round(0)
+    _hs = real[real.classe == 3].groupby("poco")["duracao_h"].sum()
+    piv["hs"] = [round(float(_hs.get(p, 0.0)), 1) for p in piv.index]
+    piv = piv.sort_values("n3", ascending=False)
+    poco_rows = ""
+    for p, r in piv.iterrows():
+        hi = ' style="background:#fff3cd;font-weight:600"' if r["n3"] > 0 else ""
+        poco_rows += (f'<tr{hi}><td>{p}</td><td>{int(r["n0"])}</td><td>{int(r["n3"])}</td>'
+                      f'<td>{int(r["tot"])}</td><td>{r["pct"]:.0f}%</td><td>{r["hs"]:.1f}</td></tr>')
+    wel_top = piv.index[0]
+    _tot_h = float(real[real.classe == 3]["duracao_h"].sum())
+    wel_top_pct = 100 * float(piv.iloc[0]["hs"]) / _tot_h if _tot_h else 0
+
     # tabelas
     desc_rows = []
     for cls in eu.CLASSES:
@@ -871,14 +907,83 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
     <li><b>03/07/2026</b> — Aprofundamento pós-bibliografia: período real×simulado, qualidade
         completa das 29 variáveis (comparada ao Ian), regra de seleção de variáveis do benchmark,
         checagem da banda da FFT e do detector em 180 vs 300 s. Conclusões consolidadas (seção 14).</li>
+    <li><b>04/07/2026 (Parte 2)</b> — Discussão complementar (não destrutiva): adequação amostral e
+        overfitting (janelas vs instâncias), causa da variação de duração (real vs simulado) e
+        frequência de slugging por poço. Achado crítico: ~97% do slugging real vem do WELL-00014.</li>
     <li><b>Próximo</b> — Caio faz a análise comportamental no notebook <code>01_exploracao.ipynb</code>,
         decide descartes e definimos o desenho do prognóstico (resolver a questão do rótulo 103)
         antes da Fase 2/3.</li>
   </ul>
 </div>
 
+<div class="card" style="background:linear-gradient(135deg,#1d3557,#e76f51);color:#fff">
+  <h2 style="color:#fff;border-left-color:#fff">🧩 PARTE 2 — Discussão complementar · 04/07/2026</h2>
+  <p style="opacity:.95;margin:0">Perguntas levantadas durante a análise e as respostas, <b>adicionadas
+  sem alterar a Parte 1</b>. Este relatório é incremental: nada é apagado, só se acrescenta.</p>
 </div>
-<footer>Relatório gerado automaticamente para o TCC de Caio Leandro de Moraes · PRH-ANP/MCT nº 34 · UNESP</footer>
+
+<div class="card">
+  <h2>P2.1 — Temos poucas amostras? O modelo vai ficar com "buraco" no treino?</h2>
+  <p>O gráfico de contagem mostra <b>instâncias</b> (arquivos), mas cada instância é uma série de várias
+  horas a 1 Hz. Ao aplicar a janela deslizante, cada instância vira <b>milhares</b> de amostras de treino:</p>
+  <table class="tbl">
+    <tr><th>Classe</th><th>Instâncias</th><th>Janelas de treino (L=15&nbsp;min, passo&nbsp;30&nbsp;s)</th></tr>
+    <tr><td>0 — Normal</td><td>{n0}</td><td>~{w0:,}</td></tr>
+    <tr><td>3 — Slugging</td><td>{n3}</td><td>~{w3:,}</td></tr>
+  </table>
+  {conc(f"Há <b>~{w3:,} janelas de slugging</b> e o desbalanceamento é <b>LEVE</b> (~{ratio:.1f}:1, "
+        f"{pos_pct:.0f}% de positivos). Não existe 'buraco' de volume no treino. O desafio real é a "
+        f"<b>diversidade de poços</b> (ver P2.3), não a quantidade de amostras.")}
+  {kids("Overfitting é decorar em vez de aprender. Para evitar: dividir por poço, <i>early stopping</i>, "
+        "<i>dropout</i>, sementes fixas e rodar várias vezes (média ± desvio). E atenção: o <b>ruído / "
+        "desvio-padrão dos sensores é REAL</b> e faz parte do fenômeno — ele deve ser mostrado, nunca "
+        "suavizado só para 'enfeitar' o gráfico.")}
+</div>
+
+<div class="card">
+  <h2>P2.2 — Por que a duração das gravações varia assim? E como isso afeta o modelo?</h2>
+  <table class="tbl">
+    <tr><th>Classe</th><th>Origem</th><th>Nº</th><th>Duração mediana (h)</th><th>mín</th><th>máx</th></tr>
+    {dur_rows}
+  </table>
+  <p>Os "dois montes" do histograma de duração têm origem clara:</p>
+  <ul>
+    <li><b>~6 h (monte da esquerda):</b> instâncias <b>REAIS</b> (normal e slugging). São recortes
+        operacionais padronizados — a extração do 3W pega um período normal + o período da anomalia,
+        resultando em janelas de poucas horas.</li>
+    <li><b>~17 h (monte da direita):</b> instâncias <b>SIMULADAS</b> (OLGA). O simulador roda por um
+        horizonte maior e mais uniforme, gerando séries longas.</li>
+    <li><b>Cauda até ~40 h:</b> poucas gravações reais de operação normal mais longas.</li>
+  </ul>
+  {conc("A duração <b>não</b> é uma propriedade física do slugging — ela reflete a <b>procedência</b> do "
+        "dado (recorte real vs. simulação). Isso afeta o modelo de dois modos: (1) instâncias longas geram "
+        "mais janelas, então poucas simulações podem <b>dominar</b> o conjunto positivo (viés para o "
+        "comportamento simulado); (2) janelas da mesma instância são <b>autocorrelacionadas</b> — não são "
+        "amostras independentes, o que infla a contagem e favorece overfitting. Mitigação: limitar/pesar "
+        "janelas por instância e por poço, e reportar a variância entre execuções.")}
+</div>
+
+<div class="card">
+  <h2>P2.3 — Quais poços têm mais Severe Slugging? (dados reais)</h2>
+  <table class="tbl">
+    <tr><th>Poço</th><th>Inst. normais</th><th>Inst. slugging</th><th>Total</th><th>% slugging</th><th>Horas de slugging</th></tr>
+    {poco_rows}
+  </table>
+  <div class="warn">
+    <b>🚨 Achado crítico:</b> praticamente <b>todo o slugging real vem de UM único poço ({wel_top})</b> —
+    cerca de <b>{wel_top_pct:.0f}%</b> das horas de slugging real. O WELL-00001 tem apenas 1 instância e os
+    demais poços não têm slugging. Para efeito de <i>generalização</i>, é quase como ter <b>1 poço real</b>
+    com o fenômeno.
+  </div>
+  {conc("Esta é a limitação de <b>validade externa</b> mais importante do trabalho: o modelo pode aprender "
+        "a 'assinatura' do WELL-00014 em vez do fenômeno físico geral. Estratégias: (1) usar as 74 "
+        "instâncias <b>simuladas</b> como diversidade e/ou pré-treino (fine-tune no real); (2) "
+        "<i>data augmentation</i> físico (jitter, scaling, warping) só no treino; (3) testar em poço nunca "
+        "visto e <b>reportar essa limitação explicitamente</b> na monografia. Reconhecer isso é ciência honesta.")}
+</div>
+
+</div>
+<footer>Relatório gerado automaticamente para o TCC de Caio Leandro de Moraes · PRH-ANP/MCT nº 34 · UNESP · Parte 1 + Parte 2</footer>
 </body></html>"""
     return html
 
