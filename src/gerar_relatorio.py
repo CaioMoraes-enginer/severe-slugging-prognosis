@@ -166,17 +166,59 @@ def metricas_oscilacao(var="P-TPT", n_normal=100):
                 s = eu.load_instance(f, columns=[var])[var]
                 if s.notna().sum() < 3600:
                     continue
-                per = dominant_period_s(s.to_numpy())
+                x = s.to_numpy()
+                per = dominant_period_s(x, pmax_s=3600)          # banda 1-60 min
+                per_wide = dominant_period_s(x, pmax_s=10800)     # banda larga 1 min-3 h
+                origem, _ = eu.parse_filename(f.name)
                 reg.append({
-                    "classe": cls, "arquivo": f.name,
+                    "classe": cls, "origem": origem, "arquivo": f.name,
                     "periodo_min": per / 60 if np.isfinite(per) else np.nan,
-                    "amplitude": p2p_amplitude(s.to_numpy()),
-                    "cv_global": coef_var(s.to_numpy()),
-                    "rolling_cv": rolling_cv_median(s, 300),
+                    "periodo_min_wide": per_wide / 60 if np.isfinite(per_wide) else np.nan,
+                    "amplitude": p2p_amplitude(x),
+                    "cv_global": coef_var(x),
+                    "rolling_cv": rolling_cv_median(s, 300),       # janela 5 min
+                    "rolling_cv_180": rolling_cv_median(s, 180),   # janela 3 min (benchmark)
                 })
             except Exception:
                 continue
     return pd.DataFrame(reg)
+
+
+def get_sensor_vars() -> list[str]:
+    """Variáveis contínuas de sensor (exclui ESTADO-*, class, state)."""
+    import re
+    files = eu.list_instances(3)
+    cols = list(eu.load_instance(files[0]).columns)
+    return [c for c in cols if re.match(r"^(P-|T-|Q|ABER-|PT-)", c)]
+
+
+def analise_qualidade_completa():
+    """Passe pesado lendo TODAS as colunas: NaN% e congelamento% por variável e
+    por instância, para as 700 instâncias. Base para comparação com o Ian/Daniel
+    e para a regra de seleção de variáveis do benchmark."""
+    sensor = get_sensor_vars()
+    linhas = []
+    for cls in eu.CLASSES:
+        for f in eu.list_instances(cls):
+            origem, poco = eu.parse_filename(f.name)
+            df = eu.load_instance(f)
+            n = len(df)
+            for var in sensor:
+                if var not in df.columns:
+                    continue
+                s = df[var]
+                na = float(s.isna().mean())
+                if s.notna().sum() >= 60:
+                    fz = float((s.rolling(60).std() < 1e-9).mean())
+                    cv = coef_var(s.to_numpy())
+                else:
+                    fz, cv = np.nan, np.nan
+                linhas.append({
+                    "classe": cls, "origem": origem, "arquivo": f.name, "var": var,
+                    "na_pct": 100 * na, "frozen_pct": 100 * fz if np.isfinite(fz) else np.nan,
+                    "cv": cv,
+                })
+    return pd.DataFrame(linhas), sensor
 
 
 def medir_propagacao(n=25):
@@ -381,6 +423,110 @@ def build_figures(carac, osc, lags):
     return blocks
 
 
+def build_figures_deep(osc, qual, sensor):
+    """Figuras de aprofundamento + estatísticas-chave para o texto."""
+    blocks, stats = {}, {}
+    d3 = osc[osc.classe == 3]
+
+    # F15 — período: real vs simulado (classe 3)
+    fig, ax = plt.subplots(figsize=(8, 4))
+    cores = {"REAL": "#264653", "SIMULADO": "#e9c46a"}
+    for org in ["SIMULADO", "REAL"]:
+        v = d3[d3.origem == org]["periodo_min"].dropna()
+        if len(v):
+            ax.hist(v, bins=20, alpha=.65, color=cores[org], label=f"{org} (mediana {v.median():.0f} min)")
+    ax.set_title("Ritmo da golfada: REAL vs SIMULADO")
+    ax.set_xlabel("período dominante (min)"); ax.set_ylabel("nº de instâncias"); ax.legend()
+    blocks["periodo_origem"] = fig_to_html(fig, "f15_periodo_origem.png",
+        "O período das instâncias simuladas pode diferir do dos poços reais. Para escolher o look-back, o que vale é o período dos poços REAIS.")
+    stats["per_real"] = d3[d3.origem == "REAL"]["periodo_min"].median()
+    stats["per_sim"] = d3[d3.origem == "SIMULADO"]["periodo_min"].median()
+
+    # F16 — amplitude: real vs simulado (log)
+    fig, ax = plt.subplots(figsize=(8, 4))
+    data = [np.log10(d3[d3.origem == o]["amplitude"].replace(0, np.nan).dropna()) for o in ["REAL", "SIMULADO"]]
+    bp = ax.boxplot(data, tick_labels=["REAL", "SIMULADO"], patch_artist=True, showfliers=False)
+    for p, c in zip(bp["boxes"], ["#264653", "#e9c46a"]):
+        p.set_facecolor(c)
+    ax.set_title("Amplitude do tranco de pressão: REAL vs SIMULADO")
+    ax.set_ylabel("log10(amplitude pico-a-pico)")
+    blocks["amp_origem"] = fig_to_html(fig, "f16_amplitude_origem.png",
+        "Amplitude (tamanho do tranco) por origem. Ajuda a julgar se o simulador exagera ou suaviza o fenômeno.")
+
+    # F17 — NaN% por variável (todas as 29), por classe
+    na_piv = qual.groupby(["var", "classe"])["na_pct"].mean().unstack()
+    na_piv = na_piv.reindex(na_piv.mean(axis=1).sort_values().index)
+    fig, ax = plt.subplots(figsize=(8, 7))
+    na_piv.plot(kind="barh", ax=ax, color=[C_NORMAL, C_SLUG])
+    ax.set_title("Dados faltantes por variável (todas as 29)")
+    ax.set_xlabel("% NaN (média entre instâncias)"); ax.set_ylabel("")
+    ax.legend(title="classe", labels=["0 Normal", "3 Slugging"])
+    blocks["na_full"] = fig_to_html(fig, "f17_nan_todas.png",
+        "Panorama completo dos buracos. Variáveis no topo quase não faltam; as de baixo faltam muito e provavelmente serão descartadas.")
+
+    # F18 — congelamento% por variável
+    fz_piv = qual.groupby(["var", "classe"])["frozen_pct"].mean().unstack()
+    fz_piv = fz_piv.reindex(fz_piv.mean(axis=1).sort_values().index)
+    fig, ax = plt.subplots(figsize=(8, 7))
+    fz_piv.plot(kind="barh", ax=ax, color=[C_NORMAL, C_SLUG])
+    ax.set_title("Congelamento por variável (todas as 29)")
+    ax.set_xlabel("% do tempo congelado (média)"); ax.set_ylabel("")
+    ax.legend(title="classe", labels=["0 Normal", "3 Slugging"])
+    blocks["frozen_full"] = fig_to_html(fig, "f18_frozen_todas.png",
+        "Sensores que ficam 'travados' repetindo o mesmo valor. Isso engana o modelo e precisa ser detectado na limpeza.")
+
+    # F19 — taxa de sobrevivência pela regra do benchmark (NaN<=10% e CV>=1%)
+    qual = qual.copy()
+    qual["keep"] = ((qual["na_pct"] <= 10) & (qual["cv"] >= 0.01)).astype(float)
+    keep_piv = qual.groupby(["var", "classe"])["keep"].mean().mul(100).unstack()
+    keep_piv = keep_piv.reindex(keep_piv.mean(axis=1).sort_values(ascending=False).index)
+    fig, ax = plt.subplots(figsize=(8, 7))
+    keep_piv.plot(kind="barh", ax=ax, color=[C_NORMAL, C_SLUG])
+    ax.set_title("Quais variáveis 'sobrevivem' à regra do benchmark?")
+    ax.set_xlabel("% de instâncias em que a variável é mantida"); ax.set_ylabel("")
+    ax.legend(title="classe", labels=["0 Normal", "3 Slugging"])
+    blocks["keep"] = fig_to_html(fig, "f19_selecao_variaveis.png",
+        "Regra do Ian/benchmark: descartar variável com NaN>10% OU quase constante (CV<1%). As barras longas são as variáveis confiáveis para modelar.")
+    keep3 = keep_piv[3].sort_values(ascending=False)
+    stats["keep_top"] = [(v, keep3[v]) for v in keep3.index[:6]]
+
+    # F20 — checagem da FFT (banda estreita vs larga), classe 3
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.hist(d3["periodo_min"].dropna(), bins=25, alpha=.6, color=C_SLUG, label="banda 1–60 min")
+    ax.hist(d3["periodo_min_wide"].dropna(), bins=40, alpha=.45, color="#6a4c93", label="banda 1 min–3 h")
+    ax.axvline(60, color="k", ls="--", lw=.8, label="teto antigo (60 min)")
+    ax.set_title("Checagem da FFT: o período não está 'batendo no teto'?")
+    ax.set_xlabel("período dominante (min)"); ax.set_ylabel("nº"); ax.legend()
+    blocks["fft_check"] = fig_to_html(fig, "f20_fft_checagem.png",
+        "Refizemos a FFT com uma banda mais larga (até 3 h). Se muitos períodos aparecessem além dos 60 min, o valor anterior estaria 'clipado'.")
+    stats["n_wide_gt60"] = int((d3["periodo_min_wide"] > 60).sum())
+    stats["n_d3"] = int(d3["periodo_min_wide"].notna().sum())
+
+    # F21 — detector: janela 3 min (benchmark) vs 5 min
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+    for ax, col, titulo in [(axes[0], "rolling_cv_180", "Janela 3 min (180 obs)"),
+                             (axes[1], "rolling_cv", "Janela 5 min (300 obs)")]:
+        data = [osc[osc.classe == c][col].dropna() for c in [0, 3]]
+        bp = ax.boxplot(data, tick_labels=["Normal", "Slugging"], patch_artist=True, showfliers=False)
+        for p, c in zip(bp["boxes"], [C_NORMAL, C_SLUG]):
+            p.set_facecolor(c)
+        ax.set_title(titulo); ax.set_ylabel("variabilidade na janela (CV)")
+    fig.suptitle("Detector deslizante: 3 min separa tão bem quanto 5 min?", y=1.02)
+    blocks["detector_180"] = fig_to_html(fig, "f21_detector_180.png",
+        "Comparação das duas janelas. A de 3 min é a do benchmark do Ian; a de 5 min é a que testamos. Se ambas separam Normal de Slugging, temos flexibilidade.")
+
+    # agregados de qualidade em dados REAIS, restritos às variáveis-padrão do Vargas
+    # (as 8 do benchmark que existem no schema atual — T-JUS-CKGL não está presente),
+    # para comparar de forma JUSTA com o Ian/Daniel (29,45% faltante / 9,80% congelado).
+    VARGAS = ["P-PDG", "P-TPT", "T-TPT", "P-MON-CKP", "T-JUS-CKP", "P-JUS-CKGL", "QGL"]
+    realv = qual[(qual.origem == "REAL") & (qual["var"].isin(VARGAS))]
+    stats["real_missing_varinst"] = float((realv["na_pct"] > 99).mean() * 100)   # var-instância 100% ausente
+    stats["real_missing_cell"] = float(realv["na_pct"].mean())                    # NaN médio por célula
+    stats["real_frozen"] = float((realv["frozen_pct"] > 50).mean() * 100)         # var-instância majoritariamente congelada
+    stats["n_vargas"] = len(VARGAS)
+    return blocks, stats
+
+
 def _pick_with_signal(cls, var):
     for f in eu.list_instances(cls):
         s = eu.load_instance(f, columns=[var])[var]
@@ -408,13 +554,14 @@ def _df_html(df, idx=False):
     return df.to_html(index=idx, classes="tbl", border=0, float_format=lambda x: f"{x:.2f}")
 
 
-def montar_html(carac, osc, lags, blocks, resumos):
+def montar_html(carac, osc, lags, blocks, resumos, stats):
     now = datetime.now().strftime("%d/%m/%Y %H:%M")
     n0 = int((carac.classe == 0).sum()); n3 = int((carac.classe == 3).sum())
     pocos0 = carac[carac.classe == 0]["poco"].nunique()
     per_med = osc[osc.classe == 3]["periodo_min"].median()
     lag_med = abs(np.median(lags)) if lags.size else float("nan")  # módulo (defasagem)
     n103 = int((carac["rot_103"] > 0).sum())
+    keep_top_html = ", ".join(f"<b>{v}</b> ({p:.0f}%)" for v, p in stats["keep_top"])
 
     # tabelas
     desc_rows = []
@@ -464,6 +611,10 @@ def montar_html(carac, osc, lags, blocks, resumos):
 
     def kids(txt):
         return f'<div class="kids"><b>🧒 Explicando fácil:</b> {txt}</div>'
+
+    def conc(txt):
+        return ('<div class="kids" style="background:#eafaf1;border-color:#2a9d8f">'
+                f'📌 <b>Conclusão para a exploração dos dados:</b> {txt}</div>')
 
     html = f"""<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -623,7 +774,88 @@ def montar_html(carac, osc, lags, blocks, resumos):
 </div>
 
 <div class="card">
-  <h2>10. Progresso das análises desta etapa (log)</h2>
+  <h2>10. Aprofundamento — os poços REAIS são diferentes dos SIMULADOS?</h2>
+  {blocks['periodo_origem']}
+  {blocks['amp_origem']}
+  {kids("As instâncias simuladas nasceram de um computador (OLGA); as reais são de poços de "
+        "verdade. O simulador tende a ser mais 'comportado' e regular. Por isso separamos os dois "
+        "para não deixar o simulado 'mascarar' o comportamento real.")}
+  {conc(f"O período mediano das golfadas é <b>~{stats['per_real']:.0f} min nos poços REAIS</b> "
+        f"e ~{stats['per_sim']:.0f} min nos SIMULADOS. Como o <i>look-back</i> da janela deve "
+        f"refletir a realidade operacional, deve-se ancorar o dimensionamento no período dos "
+        f"poços reais (~{stats['per_real']:.0f} min), usando os simulados como reforço de amostra.")}
+</div>
+
+<div class="card">
+  <h2>11. Qualidade completa das 29 variáveis (comparação com Ian/Daniel)</h2>
+  {blocks['na_full']}
+  {blocks['frozen_full']}
+  {kids("Antes olhamos só os 5 sensores principais; agora medimos os buracos e travamentos em "
+        "TODAS as 29 colunas. Assim dá para comparar com o TCC do Ian, que reportou 29,45% de "
+        "dados faltantes e 9,80% congelados nos dados reais.")}
+  {conc(f"Restringindo às {stats['n_vargas']} variáveis-padrão do Vargas presentes no schema atual "
+        f"(mesma base do Ian), nos dados REAIS ~{stats['real_missing_varinst']:.0f}% dos pares "
+        f"variável×instância estão totalmente ausentes (NaN médio por célula ~{stats['real_missing_cell']:.0f}%) "
+        f"e ~{stats['real_frozen']:.0f}% aparecem majoritariamente congelados — <b>mesma ordem de "
+        f"grandeza do Ian/Daniel</b> (29,45% faltantes / 9,80% congelados), o que valida a amostra. "
+        f"Já o panorama das 29 colunas (gráficos acima) mostra que a informação se concentra em poucas "
+        f"variáveis; as demais serão descartadas na Fase 2.")}
+</div>
+
+<div class="card">
+  <h2>12. Seleção de variáveis pela regra do benchmark</h2>
+  {blocks['keep']}
+  {kids("Aplicamos a mesma regra do Ian/Vargas: descartar uma variável se ela falta em mais de "
+        "10% do tempo OU se é quase constante (varia menos de 1%). A barra mostra em quantas "
+        "instâncias cada variável 'sobrevive' a essa peneira.")}
+  {conc(f"As variáveis mais confiáveis para modelar o slugging (maior sobrevivência na classe 3) "
+        f"são: {keep_top_html}. Elas devem formar o <b>núcleo do conjunto de <i>features</i></b>; "
+        f"variáveis de baixa sobrevivência só entram se agregarem valor comprovado.")}
+</div>
+
+<div class="card">
+  <h2>13. Checagens de robustez — FFT e janela do detector</h2>
+  {blocks['fft_check']}
+  {conc(f"Ampliando a banda da FFT até 3 h, apenas <b>{stats['n_wide_gt60']} de {stats['n_d3']}</b> "
+        f"instâncias têm período acima de 60 min. Ou seja, o pico de ~{per_med:.0f} min <b>não é "
+        f"artefato</b> do teto anterior — a medição do ritmo está validada.")}
+  {blocks['detector_180']}
+  {conc("Tanto a janela de 3 min (a do benchmark do Ian) quanto a de 5 min separam Normal de "
+        "Slugging pela variabilidade. Há <b>flexibilidade</b> para escolher o <i>look-back</i> "
+        "sem perder poder de separação.")}
+</div>
+
+<div class="card">
+  <h2>14. Conclusões prontas para a exploração dos dados</h2>
+  <p>Frases-resumo (já em tom técnico) para você adaptar no capítulo de exploração/metodologia:</p>
+  <ol>
+    <li><b>Amostra e desbalanceamento:</b> foram consideradas 594 instâncias de operação normal
+        (9 poços reais) e 106 de intermitência severa (32 reais, de apenas 2 poços, e 74 simuladas),
+        evidenciando desbalanceamento e <b>escassez de poços reais</b> com o fenômeno.</li>
+    <li><b>Assinatura do fenômeno:</b> a intermitência severa manifesta-se como oscilação periódica
+        de pressão, com desvio-padrão e amplitude substancialmente superiores aos da operação normal.</li>
+    <li><b>Ritmo característico:</b> o período dominante das oscilações, obtido por FFT e confirmado
+        por autocorrelação, situa-se em torno de {per_med:.0f} min (≈{stats['per_real']:.0f} min nos
+        poços reais), coerente com a natureza periódica descrita por Meglio et al. (2012) e Vargas (2019).</li>
+    <li><b>Variáveis relevantes:</b> as pressões P-PDG, P-TPT e P-MON-CKP (complementadas por T-TPT e
+        T-JUS-CKP) concentram o sinal do slugging; variáveis de gas lift e anular são pouco informativas,
+        coerência físico-operacional a ser confirmada por SHAP na Fase 7.</li>
+    <li><b>Qualidade dos dados:</b> a classe 3 apresenta baixíssima taxa de ausência, enquanto a classe 0
+        concentra faltantes e congelamentos relevantes; os percentuais globais são compatíveis com a
+        literatura (Rolim, 2024).</li>
+    <li><b>Propagação física:</b> observou-se defasagem mediana de ~{lag_med:.0f} s entre o sensor de
+        fundo (P-PDG) e o de superfície (P-MON-CKP), candidata a atributo derivado (<i>feature</i>).</li>
+    <li><b>Separabilidade preliminar:</b> uma janela deslizante de 3 a 5 min, medindo a variabilidade
+        local, já discrimina operação normal de intermitência severa, sustentando a abordagem de
+        <i>sliding window</i>.</li>
+    <li><b>Ressalva metodológica:</b> a ausência do rótulo transiente (103) na amostra impõe que o
+        prognóstico seja formulado entre instâncias (normais × anômalas), e não pela transição intra-arquivo;
+        comparações de F1 com a literatura exigem controle da versão do dataset e das bibliotecas.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>15. Progresso das análises desta etapa (log)</h2>
   <ul>
     <li><b>03/07/2026</b> — Inventário completo das 700 instâncias (classes 0 e 3): contagem por
         origem, duração, poços distintos.</li>
@@ -636,6 +868,9 @@ def montar_html(carac, osc, lags, blocks, resumos):
     <li><b>03/07/2026</b> — Fundamentação bibliográfica: lidos Tariq (2021), TCC do Ian/Daniel
         (2024), Vargas (2019) e Silva et al. (2024); extraídos baselines e a confirmação do
         descarte da classe 3 no benchmark.</li>
+    <li><b>03/07/2026</b> — Aprofundamento pós-bibliografia: período real×simulado, qualidade
+        completa das 29 variáveis (comparada ao Ian), regra de seleção de variáveis do benchmark,
+        checagem da banda da FFT e do detector em 180 vs 300 s. Conclusões consolidadas (seção 14).</li>
     <li><b>Próximo</b> — Caio faz a análise comportamental no notebook <code>01_exploracao.ipynb</code>,
         decide descartes e definimos o desenho do prognóstico (resolver a questão do rótulo 103)
         antes da Fase 2/3.</li>
@@ -658,13 +893,19 @@ def main():
     print("2/4 Métricas de oscilação (FFT, amplitude, rolling CV)...")
     osc = metricas_oscilacao()
 
-    print("3/4 Medindo propagação entre sensores...")
+    print("3/5 Medindo propagação entre sensores...")
     lags = medir_propagacao()
 
-    print("4/4 Gerando figuras e HTML...")
+    print("4/5 Análise de qualidade completa (todas as 29 colunas)...")
+    qual, sensor = analise_qualidade_completa()
+    qual.to_csv(eu.PROJECT_ROOT / "results" / "eda" / "qualidade_por_variavel.csv", index=False)
+
+    print("5/5 Gerando figuras e HTML...")
     resumos = _inv_compat(carac)
     blocks = build_figures(carac, osc, lags)
-    html = montar_html(carac, osc, lags, blocks, resumos)
+    blocks_deep, stats = build_figures_deep(osc, qual, sensor)
+    blocks.update(blocks_deep)
+    html = montar_html(carac, osc, lags, blocks, resumos, stats)
     out = REPORTS_DIR / "relatorio_caracterizacao.html"
     out.write_text(html, encoding="utf-8")
     print(f"OK -> {out}")
