@@ -292,16 +292,19 @@ def build_figures(carac, osc, lags):
         "Às vezes o sensor 'trava' e repete o mesmo número (como um relógio parado). Isso é diferente de um buraco e precisa ser tratado na limpeza.")
 
     # F5 std boxplot (variabilidade) - a assinatura do slugging
-    fig, axes = plt.subplots(1, 3, figsize=(11, 4))
-    for ax, var in zip(axes, eu.PRESSURE_VARS):
-        data = [carac[(carac.classe == c)][f"{var}_std"].dropna() for c in [0, 3]]
+    # P-PDG foi REMOVIDO: está morto (=0) em ~92% dos poços normais reais → std=0,
+    # e como o eixo é log, os zeros somem (log(0)=-inf) e a caixa de Normal fica vazia/enganosa.
+    fig5_vars = ["P-TPT", "P-MON-CKP"]  # pressões confiáveis (vivas nas 2 classes)
+    fig, axes = plt.subplots(1, len(fig5_vars), figsize=(8, 4.2))
+    for ax, var in zip(np.atleast_1d(axes), fig5_vars):
+        data = [carac[carac.classe == c][f"{var}_std"].replace(0, np.nan).dropna() for c in [0, 3]]
         bp = ax.boxplot(data, tick_labels=["Normal", "Slugging"], patch_artist=True, showfliers=False)
         for patch, cor in zip(bp["boxes"], [C_NORMAL, C_SLUG]):
             patch.set_facecolor(cor)
         ax.set_yscale("log"); ax.set_title(var); ax.set_ylabel("desvio-padrão (log)")
-    fig.suptitle("A 'assinatura' do slugging: a pressão balança MUITO mais", y=1.02)
+    fig.suptitle("A 'assinatura' do slugging: a variabilidade das pressões salta (P-PDG removido — morto em Normal)", y=1.02)
     blocks["std"] = fig_to_html(fig, "f05_std.png",
-        "Desvio-padrão = o quanto a pressão sobe e desce. No slugging ele é muito maior — a marca registrada da golfada.")
+        "Desvio-padrão = o quanto o sinal sobe e desce. Nas pressões confiáveis (P-TPT e P-MON-CKP), o slugging balança MUITO mais que a operação normal — a marca registrada da golfada. O P-PDG foi removido porque está morto (=0) nos poços normais reais e o eixo log apagaria esses zeros (era a caixa 'vazia' de Normal).")
 
     # F6 distribuicao de valores normal vs slugging (P-TPT)
     fig, ax = plt.subplots(figsize=(8, 4))
@@ -1091,6 +1094,14 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
         <br>➡️ <i>Rota Fase 2:</i> detectar congelado por desvio-padrão móvel ~0 e tratar P-PDG=0 como
         <b>ausente</b> (NÃO interpolar como se fosse dado real); não usar P-PDG onde ele está morto
         (ex.: WELL-00001). <b>Variáveis confiáveis nas duas classes:</b> P-TPT, P-MON-CKP, T-TPT, T-JUS-CKP.</li>
+    <li><b>Assinatura = variabilidade, não nível (e P-PDG fora das comparações):</b> no histograma de
+        P-TPT os valores de Normal e Slugging <b>se sobrepõem</b> (o nível não separa as classes) — quem
+        separa é a <b>variabilidade</b> (desvio-padrão). Além disso, o gráfico da "assinatura" (seção 3)
+        foi <b>corrigido: removemos o P-PDG</b>, porque ele está morto (=0) em Normal e, no eixo log, o
+        zero some (produzia a caixa "vazia" de Normal). Os picos discretos da classe 0 no histograma são
+        <b>quantização/congelamento</b> dos sensores reais; a classe 3 é lisa por ser majoritariamente simulada.
+        <br>➡️ <i>Rota Fase 2/8:</i> features de <b>variação</b> (std, amplitude, gradientes), não de nível
+        absoluto; nunca comparar variável em Normal-real vs Slugging-simulado sem tratar a procedência.</li>
   </ol>
   {conc("Por que isso importa AGORA: entrar na limpeza sem estas rotas = <b>\"limpar errado\"</b> "
         "(interpolar um sensor morto, ou manter o P-PDG e vazar a procedência do dado) → resultado "
