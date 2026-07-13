@@ -28,7 +28,7 @@
 <header>
   <div class="tag">TCC · Fase 1 — Caracterização de Amostra</div>
   <h1>🌊 Prognóstico de Severe Slugging — Retrato dos Dados</h1>
-  <p>3W dataset (Petrobras) · Classes 0 (Normal) e 3 (Intermitência Severa) · gerado em 11/07/2026 19:04</p>
+  <p>3W dataset (Petrobras) · Classes 0 (Normal) e 3 (Intermitência Severa) · gerado em 13/07/2026 20:54</p>
 </header>
 <div class="wrap">
 
@@ -554,6 +554,18 @@
         <b>quantização/congelamento</b> dos sensores reais; a classe 3 é lisa por ser majoritariamente simulada.
         <br>➡️ <i>Rota Fase 2/8:</i> features de <b>variação</b> (std, amplitude, gradientes), não de nível
         absoluto; nunca comparar variável em Normal-real vs Slugging-simulado sem tratar a procedência.</li>
+    <li><b>Ritmo da golfada ~41 min → dimensiona o look-back:</b> o período dominante mediano do slugging
+        é <b>~41 min</b> (banda da FFT validada — não é artefato de teto, ver seção 13). Confirma que o
+        look-back deve ser de <b>dezenas de minutos</b>, não segundos (15–60 s é cego ao fenômeno).
+        ⚠️ Mistura real + simulado: período real (~45 min) ≠ simulado (~40 min) → ancorar no <b>real</b>.
+        <br>➡️ <i>Rota Fase 3:</i> testar look-back ~15 / 30 / 60 min (cobrir ≥ 1 ciclo); horizonte H &gt; 0.</li>
+    <li><b>Amplitude do "tranco" separa quase perfeitamente — mas é bandeira amarela:</b> a amplitude
+        pico-a-pico do P-TPT no slugging é <b>~10–100× maior</b> que no Normal (classe 3 ~10^6,5 vs classe 0
+        ~10^4–10^5,5). Feature fortíssima e coerente (Bøe). PORÉM a separação quase total é <b>suspeita</b>:
+        parte é o confound real (estável) × simulado (oscilante) — os picos discretos da classe 0 são
+        <b>quantização de sensor real</b>.
+        <br>➡️ <i>Rota Fase 8:</i> usar amplitude/variação como feature da persona, mas <b>validar no
+        WELL-00001</b> (dentro do mesmo poço) para garantir que separa por física, não por procedência.</li>
   </ol>
   <div class="kids" style="background:#eafaf1;border-color:#2a9d8f">📌 <b>Conclusão para a exploração dos dados:</b> Por que isso importa AGORA: entrar na limpeza sem estas rotas = <b>"limpar errado"</b> (interpolar um sensor morto, ou manter o P-PDG e vazar a procedência do dado) → resultado bonito no papel e <b>falso na prática</b>. Estas observações são o mapa da Fase 2. <i>(Lista viva — cresce conforme exploramos os próximos gráficos.)</i></div>
 </div>

@@ -1102,6 +1102,18 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
         <b>quantização/congelamento</b> dos sensores reais; a classe 3 é lisa por ser majoritariamente simulada.
         <br>➡️ <i>Rota Fase 2/8:</i> features de <b>variação</b> (std, amplitude, gradientes), não de nível
         absoluto; nunca comparar variável em Normal-real vs Slugging-simulado sem tratar a procedência.</li>
+    <li><b>Ritmo da golfada ~41 min → dimensiona o look-back:</b> o período dominante mediano do slugging
+        é <b>~41 min</b> (banda da FFT validada — não é artefato de teto, ver seção 13). Confirma que o
+        look-back deve ser de <b>dezenas de minutos</b>, não segundos (15–60 s é cego ao fenômeno).
+        ⚠️ Mistura real + simulado: período real (~45 min) ≠ simulado (~40 min) → ancorar no <b>real</b>.
+        <br>➡️ <i>Rota Fase 3:</i> testar look-back ~15 / 30 / 60 min (cobrir ≥ 1 ciclo); horizonte H &gt; 0.</li>
+    <li><b>Amplitude do "tranco" separa quase perfeitamente — mas é bandeira amarela:</b> a amplitude
+        pico-a-pico do P-TPT no slugging é <b>~10–100× maior</b> que no Normal (classe 3 ~10^6,5 vs classe 0
+        ~10^4–10^5,5). Feature fortíssima e coerente (Bøe). PORÉM a separação quase total é <b>suspeita</b>:
+        parte é o confound real (estável) × simulado (oscilante) — os picos discretos da classe 0 são
+        <b>quantização de sensor real</b>.
+        <br>➡️ <i>Rota Fase 8:</i> usar amplitude/variação como feature da persona, mas <b>validar no
+        WELL-00001</b> (dentro do mesmo poço) para garantir que separa por física, não por procedência.</li>
   </ol>
   {conc("Por que isso importa AGORA: entrar na limpeza sem estas rotas = <b>\"limpar errado\"</b> "
         "(interpolar um sensor morto, ou manter o P-PDG e vazar a procedência do dado) → resultado "
