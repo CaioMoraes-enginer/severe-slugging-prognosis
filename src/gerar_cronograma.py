@@ -41,14 +41,15 @@ PHASES = [
             ("Real × Simulado", "done"),
             ("Seleção de variáveis (regra do benchmark)", "done"),
             ("Relatório HTML de caracterização", "done"),
-            ("Análise comportamental crítica no notebook (Caio)", "doing"),
-            ("Decisão de descartes por qualidade", "todo"),
-            ("Desenho do prognóstico (resolver rótulo 103)", "todo"),
-            ("Definir poço-foco (WELL-00014) e poço-controle (WELL-00001)", "todo"),
+            ("Análise comportamental crítica (gráfico a gráfico, P2.4)", "done"),
+            ("Decisão de descartes por qualidade (rota da limpeza)", "done"),
+            ("Desenho do prognóstico (rótulo 103 → entre instâncias)", "done"),
+            ("Definir poço-foco (WELL-00014) e poço-controle (WELL-00001)", "done"),
+            ("Corrigir 4 figuras sinalizadas (f09, f11, f12, f13)", "todo"),
         ],
     },
     {
-        "id": "2", "nome": "Limpeza", "prazo": "a iniciar",
+        "id": "2", "nome": "Limpeza", "prazo": "próxima sessão",
         "sub": [
             ("Filtrar classes 0 e 3", "todo"),
             ("Tratar NaN (interpolação / remoção)", "todo"),
@@ -123,8 +124,8 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 1 — fechar a caracterização e decidir o desenho do prognóstico"
-META_IMEDIATA = "Concluir a Fase 1 e destravar a Fase 2 (Limpeza)"
+FOCO_ATUAL = "Fase 2 — Limpeza (rota fechada em 04/07; ver memória/P2.4). Antes: corrigir 4 figuras (f09, f11, f12, f13)"
+META_IMEDIATA = "Rodar 02_limpeza.ipynb na rota acordada e gerar data/interim/limpo + sumário de limpeza"
 
 ST = {
     "done": ("✓", "#2a9d8f", "Concluído"),
