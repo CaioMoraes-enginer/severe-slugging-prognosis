@@ -45,17 +45,17 @@ PHASES = [
             ("Decisão de descartes por qualidade (rota da limpeza)", "done"),
             ("Desenho do prognóstico (rótulo 103 → entre instâncias)", "done"),
             ("Definir poço-foco (WELL-00014) e poço-controle (WELL-00001)", "done"),
-            ("Corrigir 4 figuras sinalizadas (f09, f11, f12, f13)", "todo"),
+            ("Corrigir 4 figuras sinalizadas (f09, f11, f12, f13)", "done"),
         ],
     },
     {
-        "id": "2", "nome": "Limpeza", "prazo": "próxima sessão",
+        "id": "2", "nome": "Limpeza", "prazo": "concluída",
         "sub": [
-            ("Filtrar classes 0 e 3", "todo"),
-            ("Tratar NaN (interpolação / remoção)", "todo"),
-            ("Detectar e tratar valores congelados", "todo"),
-            ("Normalização por poço (StandardScaler)", "todo"),
-            ("Salvar dados limpos em data/interim", "todo"),
+            ("Escopo: WELL-00014 + WELL-00001 + simuladas (classes 0/3)", "done"),
+            ("P-PDG=0/congelados → ausente; NaN só gaps curtos (<30s)", "done"),
+            ("Disponibilidade por instância (var >50% ausente = fora)", "done"),
+            ("Salvar limpo em data/interim/limpo + sumário CSV", "done"),
+            ("(normalização movida p/ Fase 3 — train-only)", "done"),
         ],
     },
     {
@@ -124,8 +124,8 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 2 — Limpeza (rota fechada em 04/07; ver memória/P2.4). Antes: corrigir 4 figuras (f09, f11, f12, f13)"
-META_IMEDIATA = "Rodar 02_limpeza.ipynb na rota acordada e gerar data/interim/limpo + sumário de limpeza"
+FOCO_ATUAL = "Fase 3 — Janelamento (sliding window). Limpeza concluída (199 instâncias em data/interim/limpo)"
+META_IMEDIATA = "Definir look-back (~15/30/60 min) e horizonte H>0; montar X/y (split WELL-00014 foco + WELL-00001 controle + simuladas)"
 
 ST = {
     "done": ("✓", "#2a9d8f", "Concluído"),

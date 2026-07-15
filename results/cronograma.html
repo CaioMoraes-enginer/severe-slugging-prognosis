@@ -37,27 +37,27 @@
     </style></head><body>
 <header>
   <h1>🗺️ Cronograma & Controle — TCC Severe Slugging</h1>
-  <p>Prognóstico de Intermitência Severa · Caio Leandro de Moraes · atualizado em 13/07/2026 21:37</p>
+  <p>Prognóstico de Intermitência Severa · Caio Leandro de Moraes · atualizado em 14/07/2026 21:07</p>
 </header>
 <div class="wrap">
 
   <div class="panel">
     <div class="ov">
-      <div class="big">33%</div>
+      <div class="big">44%</div>
       <div class="ovbar">
-        <div><b>Progresso geral</b> — 17 de 52 subetapas concluídas</div>
-        <div class="bar"><div class="fill" style="width:33%;background:#2a9d8f"></div></div>
+        <div><b>Progresso geral</b> — 23 de 52 subetapas concluídas</div>
+        <div class="bar"><div class="fill" style="width:44%;background:#2a9d8f"></div></div>
         <div class="legend">Legenda: <b style="color:#2a9d8f">✓ concluído</b> ·
           <b style="color:#e9a72c">▶ em andamento</b> · <b style="color:#adb5bd">○ a fazer</b></div>
       </div>
     </div>
-    <div class="foco">🎯 <b>Onde estamos (foco atual):</b> Fase 2 — Limpeza (rota fechada em 04/07; ver memória/P2.4). Antes: corrigir 4 figuras (f09, f11, f12, f13)</div>
-    <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> Rodar 02_limpeza.ipynb na rota acordada e gerar data/interim/limpo + sumário de limpeza</div>
+    <div class="foco">🎯 <b>Onde estamos (foco atual):</b> Fase 3 — Janelamento (sliding window). Limpeza concluída (199 instâncias em data/interim/limpo)</div>
+    <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> Definir look-back (~15/30/60 min) e horizonte H>0; montar X/y (split WELL-00014 foco + WELL-00001 controle + simuladas)</div>
   </div>
 
   <div class="panel">
     <b>Trilha das fases</b>
-    <div class="trilha"><div class="node"><div class="dot" style="background:#2a9d8f">0</div><div class="nlbl">Preparação</div></div><div class="line"></div><div class="node atual"><div class="dot" style="background:#e9a72c">1</div><div class="nlbl">EDA</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">2</div><div class="nlbl">Limpeza</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">3</div><div class="nlbl">Janelamento</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">4</div><div class="nlbl">Modelos Baseline</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">5</div><div class="nlbl">Otimização</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">6</div><div class="nlbl">Avaliação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">7</div><div class="nlbl">Explicabilidade</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">8</div><div class="nlbl">Persona</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">9</div><div class="nlbl">Escrita e Defesa</div></div></div>
+    <div class="trilha"><div class="node"><div class="dot" style="background:#2a9d8f">0</div><div class="nlbl">Preparação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">1</div><div class="nlbl">EDA</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">2</div><div class="nlbl">Limpeza</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">3</div><div class="nlbl">Janelamento</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">4</div><div class="nlbl">Modelos Baseline</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">5</div><div class="nlbl">Otimização</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">6</div><div class="nlbl">Avaliação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">7</div><div class="nlbl">Explicabilidade</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">8</div><div class="nlbl">Persona</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">9</div><div class="nlbl">Escrita e Defesa</div></div></div>
   </div>
 
   
@@ -72,26 +72,26 @@
           <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Estrutura de pastas do projeto</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Ambiente virtual (venv) + dependências</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> requirements.txt travado</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Git + repositório privado no GitHub</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Clonar o 3W dataset (data/raw)</li></ul>
         </div>
 
-        <div class="card doing">
+        <div class="card done">
           <div class="chead">
-            <div class="badge" style="background:#e9a72c">▶</div>
+            <div class="badge" style="background:#2a9d8f">✓</div>
             <div class="ctitle"><b>Fase 1 — EDA / Caracterização de Amostra</b>
               <span class="prazo">em andamento</span></div>
-            <div class="cpct">92%</div>
+            <div class="cpct">100%</div>
           </div>
-          <div class="bar"><div class="fill" style="width:92%;background:#e9a72c"></div></div>
-          <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Inventário (contagem, origem, poços, duração)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Qualidade: NaN e congelamento (29 variáveis)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Assinatura do slugging (variabilidade, amplitude)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Ritmo por FFT / autocorrelação / espectro</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Propagação entre sensores (fundo→superfície)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Real × Simulado</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Seleção de variáveis (regra do benchmark)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Relatório HTML de caracterização</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Análise comportamental crítica (gráfico a gráfico, P2.4)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Decisão de descartes por qualidade (rota da limpeza)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Desenho do prognóstico (rótulo 103 → entre instâncias)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Definir poço-foco (WELL-00014) e poço-controle (WELL-00001)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Corrigir 4 figuras sinalizadas (f09, f11, f12, f13)</li></ul>
+          <div class="bar"><div class="fill" style="width:100%;background:#2a9d8f"></div></div>
+          <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Inventário (contagem, origem, poços, duração)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Qualidade: NaN e congelamento (29 variáveis)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Assinatura do slugging (variabilidade, amplitude)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Ritmo por FFT / autocorrelação / espectro</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Propagação entre sensores (fundo→superfície)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Real × Simulado</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Seleção de variáveis (regra do benchmark)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Relatório HTML de caracterização</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Análise comportamental crítica (gráfico a gráfico, P2.4)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Decisão de descartes por qualidade (rota da limpeza)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Desenho do prognóstico (rótulo 103 → entre instâncias)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Definir poço-foco (WELL-00014) e poço-controle (WELL-00001)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Corrigir 4 figuras sinalizadas (f09, f11, f12, f13)</li></ul>
         </div>
 
-        <div class="card todo">
+        <div class="card done">
           <div class="chead">
-            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="badge" style="background:#2a9d8f">✓</div>
             <div class="ctitle"><b>Fase 2 — Limpeza</b>
-              <span class="prazo">próxima sessão</span></div>
-            <div class="cpct">0%</div>
+              <span class="prazo">concluída</span></div>
+            <div class="cpct">100%</div>
           </div>
-          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
-          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Filtrar classes 0 e 3</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Tratar NaN (interpolação / remoção)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Detectar e tratar valores congelados</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Normalização por poço (StandardScaler)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Salvar dados limpos em data/interim</li></ul>
+          <div class="bar"><div class="fill" style="width:100%;background:#2a9d8f"></div></div>
+          <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Escopo: WELL-00014 + WELL-00001 + simuladas (classes 0/3)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> P-PDG=0/congelados → ausente; NaN só gaps curtos (<30s)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Disponibilidade por instância (var >50% ausente = fora)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Salvar limpo em data/interim/limpo + sumário CSV</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> (normalização movida p/ Fase 3 — train-only)</li></ul>
         </div>
 
         <div class="card todo">

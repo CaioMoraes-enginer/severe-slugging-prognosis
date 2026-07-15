@@ -353,12 +353,13 @@ def build_figures(carac, osc, lags):
         s = s - s.mean()
         freqs = np.fft.rfftfreq(len(s), d=1.0)
         power = np.abs(np.fft.rfft(s)) ** 2
-        m = (freqs > 1/3600) & (freqs < 1/30)
-        ax.semilogy(freqs[m] * 3600, power[m] / power[m].max(), color=cor, label=lab, lw=1)
-    ax.set_title("Espectro: o slugging tem um 'pico' de ritmo; o normal não")
+        m = (freqs > 1/3600) & (freqs < 10/3600)   # zoom 0-10 ciclos/h (onde mora a golfada)
+        ax.semilogy(freqs[m] * 3600, power[m] / power[m].max(), color=cor, label=lab, lw=1.3)
+    ax.set_xlim(0, 10)
+    ax.set_title("Espectro (zoom 0–10 ciclos/h): o slugging tem um pico de ritmo; o normal não")
     ax.set_xlabel("ciclos por hora"); ax.set_ylabel("potência (norm., log)"); ax.legend()
     blocks["espectro"] = fig_to_html(fig, "f09_espectro.png",
-        "É como ouvir uma música: o slugging tem uma 'nota' clara (o pico) que se repete; o poço normal é só um chiado sem ritmo.")
+        "Ampliado na faixa onde a golfada vive (~1–2 ciclos/h = período de ~30–60 min): o slugging mostra um PICO nítido; o normal é chiado sem pico. (Corrigido — antes o eixo ia até 120 ciclos/h e o pico do slugging sumia, dando a falsa impressão de que o Normal tinha mais potência.)")
 
     # F10 autocorrelacao
     fig, ax = plt.subplots(figsize=(8, 4))
@@ -377,27 +378,29 @@ def build_figures(carac, osc, lags):
     blocks["autocorr"] = fig_to_html(fig, "f10_autocorr.png",
         "A curva sobe e desce em intervalos iguais — prova matemática de que a golfada é ritmada (periódica).")
 
-    # F11 simulação do detector (rolling CV)
-    fig, ax = plt.subplots(figsize=(8, 4))
-    for cls, cor in [(0, C_NORMAL), (3, C_SLUG)]:
-        v = osc[osc.classe == cls]["rolling_cv"].dropna()
-        if len(v):
-            ax.hist(v, bins=25, alpha=.6, color=cor, label=f"classe {cls}")
-    ax.set_title("Simulando o 'detector': janela de 5 min separa bem os dois?")
-    ax.set_xlabel("variabilidade na janela de 5 min (CV)"); ax.set_ylabel("nº"); ax.legend()
-    blocks["detector"] = fig_to_html(fig, "f11_detector.png",
-        "Colocamos uma 'janelinha' de 5 minutos deslizando sobre o sinal e medimos o quanto ele treme. O slugging treme muito mais — um ótimo sinal para o modelo aprender.")
-
-    # F12 propagacao
+    # F11 simulação do detector (rolling CV) — boxplot log (no histograma o Normal, muito baixo, sumia)
     fig, ax = plt.subplots(figsize=(7, 4))
-    if lags.size:
-        ax.hist(lags, bins=15, color="#8338ec")
-        ax.axvline(np.median(lags), color="k", ls="--", label=f"mediana = {np.median(lags):.0f} s")
+    data = [osc[osc.classe == c]["rolling_cv"].replace(0, np.nan).dropna() for c in [0, 3]]
+    bp = ax.boxplot(data, tick_labels=["Normal", "Slugging"], patch_artist=True, showfliers=False)
+    for patch, cor in zip(bp["boxes"], [C_NORMAL, C_SLUG]):
+        patch.set_facecolor(cor)
+    ax.set_yscale("log")
+    ax.set_title("Simulando o 'detector': variabilidade na janela de 5 min (CV)")
+    ax.set_ylabel("CV na janela de 5 min (log)")
+    blocks["detector"] = fig_to_html(fig, "f11_detector.png",
+        "Uma 'janelinha' de 5 min desliza pelo sinal medindo o quanto ele treme (coeficiente de variação). O slugging treme cerca de uma ordem de grandeza mais que o Normal — ótimo sinal para o modelo. (Corrigido para boxplot em log: no histograma anterior o Normal, muito baixo, colapsava no primeiro bin e ficava invisível.)")
+
+    # F12 propagacao — MAGNITUDE da defasagem; sinal periódico => ambígua módulo o período
+    fig, ax = plt.subplots(figsize=(7, 4))
+    alags = np.abs(lags) if lags.size else lags
+    if alags.size:
+        ax.hist(alags, bins=15, color="#8338ec")
+        ax.axvline(np.median(alags), color="k", ls="--", label=f"mediana |defasagem| = {np.median(alags):.0f} s")
         ax.legend()
-    ax.set_title("Propagação: quanto tempo a onda leva do fundo até a superfície")
-    ax.set_xlabel("defasagem P-PDG → P-MON-CKP (s)"); ax.set_ylabel("nº de instâncias")
+    ax.set_title("Defasagem entre P-PDG e P-MON-CKP (magnitude)")
+    ax.set_xlabel("|defasagem| P-PDG ↔ P-MON-CKP (s)"); ax.set_ylabel("nº de instâncias")
     blocks["propagacao"] = fig_to_html(fig, "f12_propagacao.png",
-        "A golfada nasce no fundo (P-PDG) e chega depois na superfície (P-MON-CKP), como o trovão que vem depois do relâmpago. Medimos esse atraso.")
+        "Há uma defasagem consistente (~200 s) entre o sensor de fundo (P-PDG) e o de superfície (P-MON-CKP) — coerente com a onda de pressão viajando pelo poço, candidata a <i>feature</i>. ⚠️ Corrigido: como o sinal é PERIÓDICO (~40 min), a correlação cruzada só dá a defasagem <b>módulo o período</b>; por isso mostramos a MAGNITUDE, sem afirmar o sentido (fundo→superfície) só com este gráfico.")
 
     # F13 correlacao
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
@@ -406,9 +409,9 @@ def build_figures(carac, osc, lags):
         sns.heatmap(M, annot=True, fmt=".2f", cmap="coolwarm", center=0, vmin=-1, vmax=1,
                     ax=ax, cbar=False, annot_kws={"size": 7})
         ax.set_title(titulo)
-    fig.suptitle("Os sensores 'andam juntos'? (correlação)", y=1.03)
+    fig.suptitle("Os sensores 'andam juntos'? (correlação média POR INSTÂNCIA)", y=1.03)
     blocks["correlacao"] = fig_to_html(fig, "f13_correlacao.png",
-        "No slugging as pressões ficam muito mais 'de mãos dadas' (correlação alta) porque todas balançam no mesmo ritmo da golfada.")
+        "Correlação calculada DENTRO de cada instância (ao longo do tempo) e depois promediada por classe — não mais concatenando poços. Corrigido: a versão anterior juntava amostras de 15 poços, medindo covariação de NÍVEL entre poços (correlação 'ecológica'), o que enganava. Agora mostra como as variáveis se movem juntas no tempo, em cada regime.")
 
     # F14 crescendo (envelope) numa instancia simulada
     fig, ax = plt.subplots(figsize=(9, 4))
@@ -539,16 +542,22 @@ def _pick_with_signal(cls, var):
     return eu.list_instances(cls)[0]
 
 
-def _corr_matrix(cls, n=15):
+def _corr_matrix(cls, n=25):
+    """Correlação temporal MÉDIA entre variáveis: calculada DENTRO de cada
+    instância e depois promediada por classe. Evita a 'correlação ecológica'
+    de concatenar amostras de vários poços (que mede covariação de nível
+    entre poços, não a dinâmica temporal dentro de cada instância)."""
     files = eu.list_instances(cls)
     pick = list(RNG.choice(files, size=min(n, len(files)), replace=False))
-    parts = []
+    mats = []
     for f in pick:
-        df = eu.load_instance(f, columns=eu.CORE_VARS)
-        if len(df):
-            parts.append(df.sample(min(1500, len(df)), random_state=1))
-    allv = pd.concat(parts)
-    return allv.corr()
+        c = eu.load_instance(f, columns=eu.CORE_VARS).corr()
+        if np.isfinite(c.to_numpy()).sum() > len(eu.CORE_VARS):  # há correlações válidas
+            mats.append(c)
+    if not mats:
+        return pd.DataFrame(np.eye(len(eu.CORE_VARS)), index=eu.CORE_VARS, columns=eu.CORE_VARS)
+    media = pd.concat(mats).groupby(level=0).mean()
+    return media.reindex(index=eu.CORE_VARS, columns=eu.CORE_VARS)
 
 
 # --------------------------------------------------------------------------- #
@@ -1114,6 +1123,15 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
         <b>quantização de sensor real</b>.
         <br>➡️ <i>Rota Fase 8:</i> usar amplitude/variação como feature da persona, mas <b>validar no
         WELL-00001</b> (dentro do mesmo poço) para garantir que separa por física, não por procedência.</li>
+    <li><b>Auditoria dos 21 gráficos — 4 corrigidos:</b> <b>f09</b> (espectro): zoom 0–10 ciclos/h — o pico
+        do slugging estava sumindo no eixo até 120 c/h. <b>f11</b> (detector): virou boxplot log — o Normal
+        colapsava invisível no histograma. <b>f12</b> (propagação): agora mostra a <b>magnitude</b> da
+        defasagem (~200 s) com ressalva — em sinal periódico a correlação cruzada é ambígua módulo o
+        período, então não se afirma o sentido. <b>f13</b> (correlação): agora <b>por instância</b> (não
+        concatenando poços) — evita a correlação ecológica que enganava. Aprovados sem mudança: f10, f14,
+        f15, f16, f20, f21.
+        <br>➡️ <i>Lição:</i> em EDA, desconfiar de eixo que esconde o sinal, de lag em sinal periódico e de
+        correlação concatenando grupos.</li>
   </ol>
   {conc("Por que isso importa AGORA: entrar na limpeza sem estas rotas = <b>\"limpar errado\"</b> "
         "(interpolar um sensor morto, ou manter o P-PDG e vazar a procedência do dado) → resultado "
