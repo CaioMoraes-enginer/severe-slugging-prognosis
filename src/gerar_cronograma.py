@@ -31,7 +31,7 @@ PHASES = [
         ],
     },
     {
-        "id": "1", "nome": "EDA / Caracterização de Amostra", "prazo": "em andamento",
+        "id": "1", "nome": "EDA / Caracterização de Amostra", "prazo": "concluída",
         "sub": [
             ("Inventário (contagem, origem, poços, duração)", "done"),
             ("Qualidade: NaN e congelamento (29 variáveis)", "done"),
@@ -59,13 +59,15 @@ PHASES = [
         ],
     },
     {
-        "id": "3", "nome": "Janelamento (sliding window)", "prazo": "a iniciar",
+        "id": "3", "nome": "Janelamento (sliding window)", "prazo": "concluída",
         "sub": [
-            ("Definir look-back / horizonte / passo", "todo"),
-            ("Rótulo da janela (prognóstico, H>0)", "todo"),
-            ("Validação: foco WELL-00014 + WELL-00001 (controle) + simuladas", "todo"),
-            ("Fit do scaler só no treino + salvar", "todo"),
-            ("Salvar X/y em data/processed", "todo"),
+            ("Look-back 30 min (1800) + stride 60 s definidos", "done"),
+            ("Rótulo por instância (sem 103 → entre instâncias)", "done"),
+            ("Features núcleo: P-MON-CKP + P-TPT + T-JUS-CKP", "done"),
+            ("Split honesto real-no-teste (val/test 100% real; sim → treino)", "done"),
+            ("Arrays SEM escala (scaler adiado p/ Fase 4, train-only)", "done"),
+            ("Salvar X/y + manifesto em data/processed", "done"),
+            ("Ablações registradas: normalização 3-braços + 2×3 features", "done"),
         ],
     },
     {
@@ -124,8 +126,8 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 3 — Janelamento (sliding window). Limpeza concluída (199 instâncias em data/interim/limpo)"
-META_IMEDIATA = "Definir look-back (~15/30/60 min) e horizonte H>0; montar X/y (split WELL-00014 foco + WELL-00001 controle + simuladas)"
+FOCO_ATUAL = "Fase 3 (Janelamento) CONCLUÍDA — arrays em data/processed (treino 79.021 / val 2.918 / teste 2.873; val+teste 100% real). Próximo: Fase 4 (baseline), em pausa a pedido."
+META_IMEDIATA = "Fase 4 — instalar TensorFlow+XGBoost; LSTM × XGBoost × baseline; rodar ablações (normalização 3-braços + 2×3 features); F1 + PR-AUC em várias sementes."
 
 ST = {
     "done": ("✓", "#2a9d8f", "Concluído"),

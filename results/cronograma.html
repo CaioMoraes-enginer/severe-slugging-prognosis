@@ -37,27 +37,27 @@
     </style></head><body>
 <header>
   <h1>🗺️ Cronograma & Controle — TCC Severe Slugging</h1>
-  <p>Prognóstico de Intermitência Severa · Caio Leandro de Moraes · atualizado em 14/07/2026 21:07</p>
+  <p>Prognóstico de Intermitência Severa · Caio Leandro de Moraes · atualizado em 18/07/2026 00:17</p>
 </header>
 <div class="wrap">
 
   <div class="panel">
     <div class="ov">
-      <div class="big">44%</div>
+      <div class="big">56%</div>
       <div class="ovbar">
-        <div><b>Progresso geral</b> — 23 de 52 subetapas concluídas</div>
-        <div class="bar"><div class="fill" style="width:44%;background:#2a9d8f"></div></div>
+        <div><b>Progresso geral</b> — 30 de 54 subetapas concluídas</div>
+        <div class="bar"><div class="fill" style="width:56%;background:#2a9d8f"></div></div>
         <div class="legend">Legenda: <b style="color:#2a9d8f">✓ concluído</b> ·
           <b style="color:#e9a72c">▶ em andamento</b> · <b style="color:#adb5bd">○ a fazer</b></div>
       </div>
     </div>
-    <div class="foco">🎯 <b>Onde estamos (foco atual):</b> Fase 3 — Janelamento (sliding window). Limpeza concluída (199 instâncias em data/interim/limpo)</div>
-    <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> Definir look-back (~15/30/60 min) e horizonte H>0; montar X/y (split WELL-00014 foco + WELL-00001 controle + simuladas)</div>
+    <div class="foco">🎯 <b>Onde estamos (foco atual):</b> Fase 3 (Janelamento) CONCLUÍDA — arrays em data/processed (treino 79.021 / val 2.918 / teste 2.873; val+teste 100% real). Próximo: Fase 4 (baseline), em pausa a pedido.</div>
+    <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> Fase 4 — instalar TensorFlow+XGBoost; LSTM × XGBoost × baseline; rodar ablações (normalização 3-braços + 2×3 features); F1 + PR-AUC em várias sementes.</div>
   </div>
 
   <div class="panel">
     <b>Trilha das fases</b>
-    <div class="trilha"><div class="node"><div class="dot" style="background:#2a9d8f">0</div><div class="nlbl">Preparação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">1</div><div class="nlbl">EDA</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">2</div><div class="nlbl">Limpeza</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">3</div><div class="nlbl">Janelamento</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">4</div><div class="nlbl">Modelos Baseline</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">5</div><div class="nlbl">Otimização</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">6</div><div class="nlbl">Avaliação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">7</div><div class="nlbl">Explicabilidade</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">8</div><div class="nlbl">Persona</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">9</div><div class="nlbl">Escrita e Defesa</div></div></div>
+    <div class="trilha"><div class="node"><div class="dot" style="background:#2a9d8f">0</div><div class="nlbl">Preparação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">1</div><div class="nlbl">EDA</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">2</div><div class="nlbl">Limpeza</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">3</div><div class="nlbl">Janelamento</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">4</div><div class="nlbl">Modelos Baseline</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">5</div><div class="nlbl">Otimização</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">6</div><div class="nlbl">Avaliação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">7</div><div class="nlbl">Explicabilidade</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">8</div><div class="nlbl">Persona</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">9</div><div class="nlbl">Escrita e Defesa</div></div></div>
   </div>
 
   
@@ -76,7 +76,7 @@
           <div class="chead">
             <div class="badge" style="background:#2a9d8f">✓</div>
             <div class="ctitle"><b>Fase 1 — EDA / Caracterização de Amostra</b>
-              <span class="prazo">em andamento</span></div>
+              <span class="prazo">concluída</span></div>
             <div class="cpct">100%</div>
           </div>
           <div class="bar"><div class="fill" style="width:100%;background:#2a9d8f"></div></div>
@@ -94,15 +94,15 @@
           <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Escopo: WELL-00014 + WELL-00001 + simuladas (classes 0/3)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> P-PDG=0/congelados → ausente; NaN só gaps curtos (<30s)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Disponibilidade por instância (var >50% ausente = fora)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Salvar limpo em data/interim/limpo + sumário CSV</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> (normalização movida p/ Fase 3 — train-only)</li></ul>
         </div>
 
-        <div class="card todo">
+        <div class="card done">
           <div class="chead">
-            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="badge" style="background:#2a9d8f">✓</div>
             <div class="ctitle"><b>Fase 3 — Janelamento (sliding window)</b>
-              <span class="prazo">a iniciar</span></div>
-            <div class="cpct">0%</div>
+              <span class="prazo">concluída</span></div>
+            <div class="cpct">100%</div>
           </div>
-          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
-          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Definir look-back / horizonte / passo</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Rótulo da janela (prognóstico, H>0)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Validação: foco WELL-00014 + WELL-00001 (controle) + simuladas</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Fit do scaler só no treino + salvar</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Salvar X/y em data/processed</li></ul>
+          <div class="bar"><div class="fill" style="width:100%;background:#2a9d8f"></div></div>
+          <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Look-back 30 min (1800) + stride 60 s definidos</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Rótulo por instância (sem 103 → entre instâncias)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Features núcleo: P-MON-CKP + P-TPT + T-JUS-CKP</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Split honesto real-no-teste (val/test 100% real; sim → treino)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Arrays SEM escala (scaler adiado p/ Fase 4, train-only)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Salvar X/y + manifesto em data/processed</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Ablações registradas: normalização 3-braços + 2×3 features</li></ul>
         </div>
 
         <div class="card todo">
