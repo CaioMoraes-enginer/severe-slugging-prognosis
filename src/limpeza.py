@@ -49,6 +49,23 @@ def frozen_mask(s: pd.Series, run: int = FROZEN_RUN) -> pd.Series:
     return (tamanho >= run) & s.notna()
 
 
+def interp_short_gaps(s: pd.Series, limit: int = INTERP_LIMIT) -> pd.Series:
+    """Interpola no tempo APENAS gaps cujo comprimento TOTAL <= `limit`.
+    Gaps longos (e trechos congelados já mascarados) permanecem inteiramente NaN.
+
+    Nota: `Series.interpolate(limit=n)` do pandas preenche os PRIMEIROS n pontos
+    de QUALQUER buraco (inclusive longos), o que fabricaria ~30 s de dado na borda
+    de gaps longos/congelados. Aqui interpolamos tudo e restauramos NaN onde o
+    run de NaN original é maior que `limit` — implementando a regra do dossiê
+    ('só gaps curtos são interpolados; congelados nunca são interpolados')."""
+    na = s.isna()
+    cheio = s.interpolate(method="time", limit_area="inside")
+    grp = (na != na.shift()).cumsum()
+    runlen = na.groupby(grp).transform("size")
+    long_gap = na & (runlen > limit)
+    return cheio.mask(long_gap)
+
+
 def limpar_instancia(f):
     origem, poco = eu.parse_filename(f.name)
     df = eu.load_instance(f)
@@ -73,8 +90,8 @@ def limpar_instancia(f):
         fz = frozen_mask(s)
         frozen_pct = 100 * fz.mean()
         s = s.mask(fz)
-        # 4) interpola só gaps curtos
-        s = s.interpolate(method="time", limit=INTERP_LIMIT, limit_area="inside")
+        # 4) interpola SÓ gaps curtos (gap inteiro <= 30 s); longos/congelados ficam NaN
+        s = interp_short_gaps(s)
         na_final = 100 * s.isna().mean()
         out[c] = s
         reg[f"{c}_na0"] = round(na0, 1)
