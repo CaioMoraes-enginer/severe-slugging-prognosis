@@ -1,203 +1,151 @@
-# Prognóstico de Severe Slugging em Poços de Petróleo Offshore
+# Severe Slugging Prognosis
 
-> **Prognóstico** (antecipação) de **Severe Slugging** (intermitência severa) em poços de petróleo
-> offshore por elevação natural, via aprendizado de máquina, usando **LSTM** e **XGBoost** sobre o
-> **3W dataset** da Petrobras, com **SHAP** para explicabilidade.
+<div align="center">
 
-Trabalho de Conclusão de Curso (TCC) de **Caio Leandro de Moraes** — Graduação em Engenharia Mecânica,
-UNESP/FEG Guaratinguetá · Programa **PRH-ANP/MCT nº 34** · Orientador: Prof. Dr. Daniel Julien Barros da
-Silva Sampaio.
+**Machine learning aplicado a series temporais de pocos offshore**
 
-**Título do trabalho:** *Prognóstico de Anomalias em Poços de Petróleo: Uma Abordagem Comparativa entre
-Deep Learning e Gradient Boosting.*
+LSTM + XGBoost + SHAP sobre o dataset publico 3W da Petrobras
 
----
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Dataset](https://img.shields.io/badge/Dataset-3W-0B7285)](https://github.com/petrobras/3W)
+[![Status](https://img.shields.io/badge/status-fase_3_concluida-E9C46A)](#estado-do-projeto)
+[![License](https://img.shields.io/badge/code-MIT-176B4D)](LICENSE)
 
-## Sumário
+</div>
 
-- [Motivação](#motivação)
-- [O diferencial deste trabalho](#o-diferencial-deste-trabalho)
-- [O problema em uma imagem](#o-problema-em-uma-imagem)
-- [Base de dados (3W)](#base-de-dados-3w)
-- [Metodologia — as 8 fases](#metodologia--as-8-fases)
-- [Modelos](#modelos)
-- [Avaliação](#avaliação)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Setup](#setup)
-- [Reprodutibilidade](#reprodutibilidade)
-- [Estado atual](#estado-atual)
-- [Referências](#referências)
-- [Licença e dados](#licença-e-dados)
-- [Agradecimentos](#agradecimentos)
+## Visao geral
 
----
+Este repositorio acompanha meu Trabalho de Conclusao de Curso em Engenharia Mecanica na UNESP/FEG,
+desenvolvido no PRH-ANP/MCT nº 34 sob orientacao do Prof. Dr. Daniel Julien Barros da Silva Sampaio.
 
-## Motivação
+O objetivo e estudar a assinatura temporal da **intermitencia severa (Severe Slugging)** e comparar
+LSTM e XGBoost em um pipeline reprodutivel, com explicabilidade por SHAP e validacao que separa dados
+reais e simulados.
 
-O Severe Slugging é uma instabilidade hidráulica do escoamento multifásico que alterna longos períodos
-de produção de líquido com ejeções violentas de gás/líquido em alta pressão. Ele danifica equipamentos
-de topside, prejudica a separação de fases, reduz a produção média e representa risco de segurança. A
-Petrobras o classifica como uma anomalia de alto impacto no 3W dataset (Vargas, 2019).
+> **Nota de rigor:** a versao atual do 3W nao possui o rotulo transiente `103` nas 700 instancias
+> inspecionadas. Portanto, o pipeline executado ate aqui classifica janelas de instancias normais versus
+> instancias de slugging. A medicao de onset e lead time real permanece uma etapa futura e nao e
+> apresentada como resultado concluido.
 
-Detectar o slugging *depois* que ele começa é reativo — nesse momento ele já está causando dano. Este
-projeto busca **prever** o evento alguns minutos antes, dando ao operador **tempo de antecedência**
-(*lead time*) suficiente para agir (ex.: ajuste da choke ou gas lift auxiliar).
+## Resultados ja obtidos
 
-## O diferencial deste trabalho
+| Achado | Resultado |
+|---|---:|
+| Periodo dominante do slugging | aproximadamente **41 min** |
+| Instancias apos limpeza | **199** |
+| Slugging real concentrado no WELL-00014 | aproximadamente **97%** |
+| Look-back executado | **30 min** |
+| Stride executado | **60 s** |
+| Features do baseline | `P-MON-CKP`, `P-TPT`, `T-JUS-CKP` |
+| Janelas de treino | **79.021** |
+| Janelas de validacao | **2.918**, 100% reais |
+| Janelas de teste | **2.873**, 100% reais |
 
-A maior parte da literatura do 3W (Vargas, 2019; Fernandes Junior, 2022) trata cada anomalia como uma
-**foto estática** — classificando o estado atual. Este projeto aplica uma **janela deslizante**
-(*sliding window*) para transformar detecção em **prognóstico**: dado o histórico recente dos sensores
-`[t-L, t]`, prevê-se se haverá slugging em um intervalo futuro `[t, t+H]` com `H > 0`, medindo-se o
-*lead time* alcançado.
+### Assinatura fisica
 
-## O problema em uma imagem
+![Comparacao entre operacao normal e severe slugging](results/eda/figuras/04_normal_vs_slugging.png)
 
-```
-        janela passada (look-back L)        horizonte futuro (H)
-   |---------------------------------|-----------------------|
-  t-L                                t                      t+H
-   \_________ entrada do modelo _____/   \___ rótulo: slugging? ___/
-```
+A analise exploratoria mostrou que a **variabilidade e a amplitude das pressoes**, e nao apenas seus
+niveis absolutos, sao os principais sinais de separacao. A analise espectral encontrou periodicidade
+coerente com o fenomeno fisico.
 
-O rótulo da janela `[t-L, t]` é: *"haverá Severe Slugging em `[t, t+H]`?"* — alvo binário. Isso é
-prognóstico (`H > 0`), não detecção (`H = 0`).
+![Espectro do sinal de slugging](results/reports/figs/f09_espectro.png)
 
-## Base de dados (3W)
+O relatorio exploratorio completo esta em
+[`results/reports/relatorio_caracterizacao.html`](results/reports/relatorio_caracterizacao.html).
 
-- Fonte: [petrobras/3W](https://github.com/petrobras/3W) — base pública de eventos indesejáveis em poços.
-- Clonada em `data/raw/3W/` (não versionada aqui — ver `.gitignore`).
-- Cada instância é uma **série temporal multivariada** amostrada a **1 Hz**, com sensores de
-  pressão/temperatura/vazão (`P-PDG`, `P-TPT`, `T-TPT`, `P-MON-CKP`, `T-JUS-CKP`, `P-JUS-CKGL`, `QGL`).
-- **Escopo deste TCC:** apenas a classe **0 (Operação Normal)** e a classe **3 (Intermitência Severa)**.
+## Decisoes metodologicas
 
-| Pasta da classe | Significado | Usada aqui |
-|:---:|---|:---:|
-| `0/` | Operação Normal | ✅ |
-| `3/` | Intermitência Severa (Severe Slugging) | ✅ |
-| `1,2,4–8/` | Outras anomalias | ❌ |
+- Classes analisadas: `0` (operacao normal) e `3` (intermitencia severa).
+- Poco de estudo: `WELL-00014`; `WELL-00001` funciona como controle.
+- Split realizado por instancia. Janelas vizinhas nunca atravessam treino, validacao e teste.
+- Validacao e teste usam somente dados reais; simulacoes OLGA entram apenas no treino.
+- Arrays sao salvos sem escala. O scaler sera ajustado exclusivamente no treino na Fase 4.
+- `P-PDG` e `ABER-CKP` nao entram como features cruas porque sua disponibilidade denuncia a classe.
+- Acuracia isolada nao sera usada; as metricas centrais sao F1, precision, recall e PR-AUC.
 
-> **Observação metodológica:** na versão atual do 3W, os arquivos da classe 3 vêm rotulados apenas como
-> estado estável (`3`), sem o transiente `103`. Ou seja, não há a transição normal→slugging dentro do
-> mesmo arquivo, e o prognóstico é formulado **entre instâncias** (normais × slugging). Ver
-> [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md) para a tabela completa de variáveis e a semântica dos rótulos.
+Mais detalhes: [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md).
 
-## Metodologia — as 8 fases
+## Pipeline
 
-| Fase | Foco | Entregável principal |
-|:---:|---|---|
-| **0** | Preparação do ambiente | Projeto reprodutível + dataset baixado |
-| **1** | Análise Exploratória (EDA) / Caracterização | Gráficos, inventário de qualidade, contagens |
-| **2** | Limpeza | Tratamento de NaN/congelados, normalização por poço |
-| **3** | Janelamento temporal (*sliding window*) | Arrays `X/y` de treino/teste divididos **por poço** |
-| **4** | Modelos baseline | Primeiro F1 para LSTM e XGBoost |
-| **5** | Otimização de hiperparâmetros | Melhores configs via Optuna + `GroupKFold` |
-| **6** | Avaliação e generalização | Métricas + análise de **lead time** em poços inéditos |
-| **7** | Explicabilidade (SHAP) | Checagem de coerência físico-operacional |
-
-Detalhes em [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md).
-
-## Modelos
-
-- **LSTM** (Rede Neural Recorrente) — captura dependências temporais de longo prazo diretamente da
-  janela bruta `(look_back, n_features)`.
-- **XGBoost** (Gradient Boosting) — opera sobre *features* estatísticas que resumem cada janela
-  (média, desvio, mín, máx, inclinação etc.).
-
-A pergunta científica: *para o prognóstico de slugging, a memória de longo prazo do LSTM compensa seu
-custo computacional frente a um XGBoost tabular bem construído?*
-
-## Avaliação
-
-Problema binário **desbalanceado**, portanto **acurácia isolada nunca é reportada**. O conjunto
-obrigatório é:
-
-- **Precisão, Recall, F1** (macro e por classe) + **matriz de confusão**
-- **Curva Precision-Recall** (preferida ao ROC em desbalanceamento)
-- **Lead time** — para cada verdadeiro positivo, quantos segundos antes o alarme disparou (mediana, IQR, boxplot)
-- **Generalização** — medida em poços nunca vistos no treino/validação (`GroupKFold`)
-
-## Estrutura do projeto
-
-```
-algoritmo/
-├── data/
-│   ├── raw/         # 3W dataset (clonado; fora do versionamento)
-│   ├── interim/     # dados intermediários da limpeza (fora do versionamento)
-│   └── processed/   # arrays X/y prontos para modelagem (fora do versionamento)
-├── notebooks/       # 01_exploracao → 05_xgboost
-├── src/             # módulos Python reutilizáveis
-├── models/          # modelos treinados + scaler.pkl (fora do versionamento)
-├── results/         # métricas, figuras, relatórios, cronograma, saídas SHAP
-├── docs/            # metodologia e material de referência
-├── requirements.txt # dependências travadas
-└── README.md
+```mermaid
+flowchart LR
+    A[3W: classes 0 e 3] --> B[EDA e auditoria]
+    B --> C[Limpeza por instancia]
+    C --> D[Janelas de 30 min]
+    D --> E[Split real no teste]
+    E --> F[LSTM e XGBoost]
+    F --> G[Avaliacao e SHAP]
 ```
 
-> **Nota:** dados (raw/interim/processed) e modelos treinados **não** são versionados (são grandes e
-> reproduzíveis). O 3W em `data/raw/3W/` é obtido clonando o repositório oficial da Petrobras — ver setup.
+## Estrutura
 
-## Setup
+```text
+.
+|-- data/                 # dados locais ignorados pelo Git
+|-- docs/                 # metodologia publica
+|-- notebooks/            # exploracao e limpeza
+|-- results/              # figuras, tabelas e relatorio HTML
+|-- src/
+|   |-- eda_utils.py
+|   |-- gerar_eda.py
+|   |-- gerar_relatorio.py
+|   |-- limpeza.py
+|   `-- janelamento.py
+|-- requirements.txt
+`-- README.md
+```
 
-**Requisitos:** Python 3.13, Git.
+## Reproducao
+
+Requisitos: Git e Python 3.13.
 
 ```powershell
-# 1. Clonar este repositório
-git clone <url-do-repo>
-cd algoritmo
-
-# 2. Criar e ativar o ambiente virtual (Windows / PowerShell)
+git clone https://github.com/CaioMoraes-enginer/severe-slugging-prognosis.git
+cd severe-slugging-prognosis
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-#   Se o PowerShell bloquear a ativação, rode uma vez:
-#   Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-
-# 3. Instalar as dependências
 pip install -r requirements.txt
-
-# 4. Baixar o 3W dataset em data/raw/ (shallow clone é suficiente)
 git clone --depth 1 https://github.com/petrobras/3W.git data/raw/3W
+python src/gerar_eda.py
+python src/limpeza.py
+python src/janelamento.py
 ```
 
-No Linux/macOS, ative com `source venv/bin/activate` no lugar do comando do PowerShell.
+Os dados brutos, intermediarios, arrays processados e modelos nao sao versionados devido ao tamanho.
 
-## Reprodutibilidade
+## Estado do projeto
 
-- Dependências **travadas** em `requirements.txt` (atualizações do scikit-learn mudam resultados).
-- Todos os geradores aleatórios são **semeados** (`random`, `numpy`, `tensorflow` e `random_state` no XGBoost).
-- A divisão treino/teste é feita **por poço** (*leave-some-wells-out*) para evitar vazamento de dados.
-- Cada experimento é registrado com sua configuração em `results/`.
+- [x] Fase 0: ambiente e reproducibilidade
+- [x] Fase 1: EDA e caracterizacao
+- [x] Fase 2: limpeza auditada
+- [x] Fase 3: janelamento e split
+- [ ] Fase 4: baselines LSTM, XGBoost e dummy
+- [ ] Fase 5: otimizacao e ablacoes
+- [ ] Fase 6: avaliacao e estudo de lead time
+- [ ] Fase 7: explicabilidade com SHAP
+- [ ] Fase 8: persona do poco propenso e discussao de generalizacao
 
-## Estado atual
+## Limitacoes conhecidas
 
-**Fase 0 — Preparação: concluída.** Estrutura reprodutível do projeto, ambiente travado e 3W dataset
-clonado localmente.
+- Cerca de 97% do slugging real vem de um unico poco, limitando validade externa.
+- O conjunto nao contem a transicao `103`; classificacao de janelas nao deve ser confundida com prova
+  de prognostico de onset.
+- Aproximadamente 87% das janelas de slugging disponiveis para treino sao simuladas.
+- Disponibilidade de sensores e correlacionada com a classe, criando risco de vazamento de proveniencia.
 
-**Fase 1 — EDA / Caracterização: em andamento.** Inventário das classes 0 e 3, resumo de qualidade e
-gráficos exploratórios gerados (`src/eda_utils.py`, `src/gerar_eda.py`). Relatório aprofundado de
-**caracterização de amostra** em [`results/reports/relatorio_caracterizacao.html`](results/reports/relatorio_caracterizacao.html)
-(estatística descritiva, análise espectral/FFT, propagação entre sensores, real × simulado, seleção de
-variáveis). Painel de acompanhamento em [`results/cronograma.html`](results/cronograma.html). Falta a
-análise crítica no `notebooks/01_exploracao.ipynb` e a decisão do desenho do prognóstico.
+Essas limitacoes fazem parte do desenho experimental e serao reportadas junto com os resultados.
 
-## Referências
+## Dados, autoria e licenca
 
-Fontes principais (entradas ABNT completas no texto do TCC):
+O codigo deste repositorio esta sob a [licenca MIT](LICENSE). Figuras e texto cientifico devem ser citados
+com atribuicao ao autor. O dataset 3W pertence aos respectivos autores e deve ser obtido diretamente no
+[repositorio oficial da Petrobras](https://github.com/petrobras/3W); ele nao e redistribuido aqui.
 
-- **Vargas et al. (2019)** — *A realistic and public dataset with rare undesirable real events in oil wells.* J. Petroleum Science and Engineering, v. 181.
-- **Tariq et al. (2021)** — *A systematic review of data science and ML applications to the oil and gas industry.*
-- **Fernandes Junior (2022)** — classificação retroativa no 3W.
-- **Theyab (2018)** — mecanismos e mitigação do slugging.
-- **Chen & Guestrin (2016)** — XGBoost. · **Goodfellow, Bengio & Courville (2016)** — Deep Learning. · **Lundberg & Lee (2017)** — SHAP.
+## Autor
 
-## Licença e dados
+**Caio Leandro de Moraes**
 
-- **Código:** para uso acadêmico no âmbito de um TCC. Uma licença open-source formal poderá ser
-  adicionada após a defesa.
-- **3W dataset:** © Petrobras, distribuído sob licença própria em
-  [petrobras/3W](https://github.com/petrobras/3W). **Não** é redistribuído neste repositório; deve ser
-  obtido na fonte oficial.
+Engenharia Mecanica, UNESP/FEG
 
-## Agradecimentos
-
-Desenvolvido com apoio do programa de bolsas **PRH-ANP/MCT nº 34**, na UNESP.
+[LinkedIn](https://www.linkedin.com/in/caio-moraes-5687-/)

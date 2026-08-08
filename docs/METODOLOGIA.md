@@ -1,108 +1,76 @@
-# Metodologia e Referência do Dataset
+# Metodologia
 
-Este documento detalha a metodologia e o 3W dataset do TCC *Prognóstico de Severe Slugging em Poços de
-Petróleo Offshore*. É autocontido, de modo que o repositório possa ser entendido sem material externo.
+## Pergunta experimental atual
 
----
+Quais padroes temporais diferenciam operacao normal de Severe Slugging no 3W e como LSTM e XGBoost se
+comparam quando a avaliacao final usa somente instancias reais?
 
-## 1. O fenômeno físico: Severe Slugging
+O objetivo de longo prazo e antecipar a anomalia. Entretanto, nenhuma das 700 instancias inspecionadas
+possui o rotulo transiente `103`. Por isso, a etapa executada usa rotulo por instancia (`0` ou `3`).
 
-O Severe Slugging (intermitência severa) é uma instabilidade hidráulica do escoamento multifásico. O
-líquido se acumula na base do riser submarino e bloqueia a passagem do gás; o gás se comprime atrás do
-bloqueio até que sua pressão vença a coluna hidrostática de líquido, produzindo uma ejeção violenta e de
-alta pressão. O ciclo é **periódico** e **auto-sustentado**.
+## Escopo dos dados
 
-**Assinatura nos sensores:** oscilação periódica em todas as variáveis de pressão, com defasagem de fase
-entre sensores em pontos diferentes (fundo do poço → leito marinho → superfície).
+- 3W 2.0.0, amostragem de 1 Hz.
+- Classe 0: operacao normal.
+- Classe 3: Severe Slugging.
+- Escopo limpo: 93 instancias normais reais, 32 instancias reais de slugging e 74 simuladas.
+- WELL-00014: poco foco. WELL-00001: controle.
 
-**Consequências:** fadiga de equipamentos, prejuízo à separação de fases, queda da produção média e risco
-de segurança.
+## Limpeza
 
----
+1. Cada instancia permanece separada.
+2. `P-PDG = 0` e tratado como sensor inativo, nao como pressao real.
+3. Runs congelados com pelo menos 60 s sao convertidos para ausente.
+4. Apenas gaps internos com comprimento total de ate 30 s sao interpolados.
+5. Gaps longos e trechos congelados permanecem ausentes.
+6. Nenhuma normalizacao e aplicada antes do split.
 
-## 2. O 3W dataset
+A implementacao foi auditada em 17/07/2026. Uma versao inicial de `pandas.interpolate(limit=30)`
+preenchia bordas de gaps longos; a correcao foi reexecutada nas 199 instancias e resultou em zero pontos
+fabricados.
 
-Base pública de Vargas (2019), mantida pela Petrobras em
-[github.com/petrobras/3W](https://github.com/petrobras/3W). Séries temporais multivariadas amostradas a
-**1 Hz**, de instâncias reais, simuladas (OLGA) e desenhadas à mão.
+## Selecao de features
 
-### 2.1 Variáveis (colunas dos parquets)
+O baseline utiliza `P-MON-CKP`, `P-TPT` e `T-JUS-CKP`. `T-TPT` sera avaliada por ablacao. `P-PDG` e
+`ABER-CKP` foram excluidas porque a propria disponibilidade dessas variaveis e fortemente correlacionada
+com a classe, o que permitiria ao modelo aprender proveniencia em vez da fisica do fenomeno.
 
-| Variável | Descrição | Unidade | Relevância p/ slugging |
-|----------|-----------|:-------:|:----------------------:|
-| `P-PDG` | Pressão no Permanent Downhole Gauge (fundo do poço) | Pa | **alta** |
-| `P-TPT` | Pressão no Temperature/Pressure Transducer (leito marinho) | Pa | **alta** |
-| `T-TPT` | Temperatura no TPT | °C | média |
-| `P-MON-CKP` | Pressão a montante da choke de produção (superfície) | Pa | **alta** |
-| `T-JUS-CKP` | Temperatura a jusante da choke de produção | °C | média |
-| `P-JUS-CKGL` | Pressão a jusante da choke de gas lift | Pa | baixa |
-| `QGL` | Vazão de gas lift | m³/s | baixa |
-| `class` | Rótulo do estado da observação | — | alvo |
+## Janelamento executado
 
-Como os poços operam por elevação natural (sem gas lift ativo), espera-se que as variáveis de gas lift
-tenham baixa importância — hipótese que o SHAP vai testar na Fase 7.
+- Look-back: 1.800 amostras, equivalentes a 30 min.
+- Stride: 60 s.
+- Rotulo: classe da instancia.
+- Seed: 42.
+- Formato: `float32`, sem escala e sem NaN.
 
-> **Nota sobre o schema atual:** a versão baixada do 3W traz 29 colunas (não as 10 do artigo original) e
-> não contém `T-JUS-CKGL`. As variáveis mais confiáveis para o slugging (quase sem NaN na classe 3) são
-> `P-PDG`, `P-TPT`, `P-MON-CKP`, `T-TPT` e `T-JUS-CKP`.
+| Split | Janelas | Positivas | Origem |
+|---|---:|---:|---|
+| Treino | 79.021 | 93,6% | real + simulado |
+| Validacao | 2.918 | 53,8% | 100% real |
+| Teste | 2.873 | 43,4% | 100% real |
 
-### 2.2 Semântica dos rótulos (coluna `class`)
+Todos os simulados e a unica instancia de slugging do WELL-00001 ficam no treino. Validacao e teste usam
+instancias distintas do WELL-00014 e WELL-00001.
 
-- `0` — Operação Normal
-- `101–108` — período **transiente** da anomalia *k*
-- `1–8` — período **estável** da anomalia *k*
+## Ablacoes pre-registradas para a Fase 4
 
-Para este TCC: `0` (normal), `103` (transiente de slugging) e `3` (slugging estável). A janela de
-confirmação de referência para o slugging é de **~5 horas** (Vargas, 2019), o que orienta a escolha do
-tamanho do *look-back*.
+- Normalizacao global ajustada no treino.
+- Normalizacao por instancia.
+- Normalizacao por poco, registrada como hipotese possivelmente inadequada pela estrutura dos dados.
+- Duas features (`P-MON-CKP`, `T-JUS-CKP`) versus tres features (`+ P-TPT`).
 
-> **Observação metodológica importante:** na versão atual do 3W, as instâncias da classe 3 estão rotuladas
-> apenas como estável (`3`) — o transiente `103` não aparece nesta amostra. Ou seja, não há transição
-> normal→slugging dentro do mesmo arquivo, e o prognóstico é formulado **entre instâncias inteiras**
-> (normais × slugging), e não pela virada intra-arquivo. Essa é a decisão de desenho central da Fase 3.
+## Avaliacao planejada
 
----
+- Dummy baseline, XGBoost e LSTM.
+- Precision, recall, F1 e PR-AUC.
+- Multiplas sementes e variabilidade entre execucoes.
+- SHAP somente depois de selecionar e validar o melhor modelo.
+- Lead time apenas quando houver definicao e dado que sustentem a medida sem antecipacao artificial.
 
-## 3. Roteiro das 8 fases
+## Regras anti-vazamento
 
-| Fase | Objetivo | Entregável |
-|:---:|---|---|
-| **0 — Preparação** | Projeto reprodutível antes de tocar no dado | Estrutura de pastas, `venv`, `requirements.txt` travado, 3W clonado |
-| **1 — EDA** | Entender o dado | Gráficos da oscilação, inventário de qualidade (NaN/congelados), contagem de classes e poços |
-| **2 — Limpeza** | Séries limpas e normalizadas | Tratamento de NaN e congelados, `StandardScaler` por poço, coluna `poco_id` |
-| **3 — Janelamento** | Transformar séries em pares (janela → rótulo futuro) | Arrays `X/y`, divididos **por poço**, scaler salvo |
-| **4 — Baseline** | Primeira referência de desempenho | F1/precisão/recall para LSTM e XGBoost |
-| **5 — Otimização** | Melhor config por modelo | Busca com Optuna + `GroupKFold` |
-| **6 — Avaliação** | Desempenho real em poços inéditos | Métricas, curva PR, boxplot de **lead time** |
-| **7 — SHAP** | Validar a coerência física | Summary/dependence/force plots + discussão |
-
-### 3.1 Janela deslizante (Fase 3, a ideia central)
-
-- **Look-back (L):** segundos de histórico que o modelo enxerga.
-- **Horizonte (H):** segundos à frente que ele prevê (**deve ser > 0** para prognóstico).
-- **Passo (S):** avanço entre janelas consecutivas.
-
-Rótulo da janela: *ocorre slugging (rótulo 3 ou 103) em `[t, t+H]`?*
-
-Parâmetros a varrer: `L ∈ {300, 900, 1800, 3600} s`, `H ∈ {60, 300, 600} s`, `S ∈ {30, 60} s`.
-
----
-
-## 4. Regras anti-vazamento (inegociáveis)
-
-1. **Dividir por poço**, nunca aleatoriamente — o mesmo poço não pode aparecer no treino e no teste.
-2. **Ajustar o scaler só no treino**, depois `transform` no teste.
-3. **Somente features causais** — sem `rolling(center=True)`, sem espiar `[t, t+H]`.
-4. **Horizonte `H > 0`** — caso contrário é detecção, não prognóstico.
-5. **Semear tudo** e travar as versões das bibliotecas para reprodutibilidade.
-
-Ver as referências das skills do TCC para o checklist completo de "armadilhas comuns".
-
----
-
-## 5. Protocolo de avaliação
-
-Classificação binária desbalanceada → reportar **Precisão, Recall, F1, matriz de confusão, curva PR** e a
-distribuição de **lead time** específica do trabalho. Comparar com a literatura (Vargas 2019; Fernandes
-Junior 2022) somente após normalizar a versão do dataset, as versões das bibliotecas e o subconjunto de
-classes.
+- Nunca dividir janelas da mesma instancia entre conjuntos.
+- Ajustar transformacoes somente no treino.
+- Nunca usar `class` ou `state` como feature.
+- Nao usar a presenca de sensores como atalho de classe.
+- Comparar literatura apenas informando versao do 3W, bibliotecas e diferencas de tarefa.
