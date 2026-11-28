@@ -155,7 +155,7 @@ ONDE_ESTAMOS = {
         "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Caio conferir a bibliografia (itens 🔎 e o ESL ⚠️) e passar para o references.bib do Overleaf.",
+        "1. Caio conferir a bibliografia (só artigos revisados por pares e livros, com DOI; itens ⬜) e passar para o references.bib do Overleaf.",
         "2. Extrair 15 features por janela (média, desvio-padrão, mínimo, máximo e amplitude × 3 sensores).",
         "3. Baseline dummy (piso de comparação).",
         "4. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real.",
