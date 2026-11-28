@@ -129,7 +129,54 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO: notebooks/04_baseline.ipynb já carrega as janelas (treino 79.021 / val 2.918 / teste 2.873). Em paralelo (fora do núcleo): resumo, pôster e apresentação do CIC 2026 entregues; texto do TCC no Overleaf (Latex UNESP)."
-META_IMEDIATA = "Fase 4: extrair as 15 features por janela, rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
+META_IMEDIATA = "Fase 4: levantar a bibliografia aberta da metodologia; depois extrair as 15 features por janela, rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
+
+# Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
+# Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
+ONDE_ESTAMOS = {
+    "Fase atual": [
+        "Fase 4 (Modelos Baseline) em andamento, começando pelo XGBoost.",
+        "notebooks/04_baseline.ipynb tem só a célula que carrega as janelas (treino e validação).",
+        "Antes de codar: levantar bibliografia de acesso aberto para cada etapa da metodologia (pedido do Caio).",
+    ],
+    "Já concluído": [
+        "Fase 0 (Setup): venv Python 3.13, repositório no GitHub, dataset 3W clonado; só classes 0 (Normal) e 3 (Severe Slugging).",
+        "Fase 1 (EDA): 594 instâncias normais + 106 de slugging (32 reais, 74 simuladas); ~97% do slugging real vem de um único poço (WELL-00014); período dominante ≈ 41 min (FFT + autocorrelação); a assinatura é a variabilidade da pressão, não o nível.",
+        "Fase 2 (Limpeza): 199 instâncias limpas; sensor congelado ou zerado vira ausente; só lacunas de até 30 s são interpoladas (bug de interpolação corrigido e verificado 199/199).",
+        "Fase 3 (Janelamento): janelas de 30 min, passo de 60 s, 3 variáveis; treino 79.021 (93,6% slugging), validação 2.918 e teste 2.873, ambos 100% reais.",
+    ],
+    "Decisões travadas": [
+        "Look-back de 30 min (1.800 amostras a 1 Hz): cobre ~2/3 do ciclo de 41 min; ablação 15/30/60 min fica para depois.",
+        "Variáveis de entrada: P-MON-CKP, P-TPT e T-JUS-CKP (P-PDG e ABER-CKP fora por vazamento de classe; T-TPT só em ablação).",
+        "Rótulo por instância (não existe rótulo 103 de transição no subconjunto); split por instância, val e teste só com dado real.",
+        "Scaler ajustado só no treino (importa para a LSTM; árvores do XGBoost não precisam de escala).",
+        "Métricas: F1 e PR-AUC (mais precisão, recall e matriz de confusão), em várias sementes.",
+        "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
+    ],
+    "Próximos passos (em ordem)": [
+        "1. Bibliografia aberta que fundamente cada etapa (features por janela, XGBoost, LSTM, baseline dummy, F1/PR-AUC, desbalanceamento).",
+        "2. Extrair 15 features por janela (média, desvio-padrão, mínimo, máximo e amplitude × 3 sensores).",
+        "3. Baseline dummy (piso de comparação).",
+        "4. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real.",
+        "5. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",
+        "6. Rodar as ablações e registrar tudo em results/.",
+    ],
+    "Pendências e pontos em aberto": [
+        "TensorFlow ainda não instalado no venv.",
+        "Dossiê da Fase 3, seção 2, ainda diz passo de ~10 s; o executado foi 60 s (corrigir o texto).",
+        "Limitação de validade externa: praticamente um único poço real com slugging.",
+        "Não há início de slugging dentro dos arquivos (sem rótulo 103): o prognóstico é por janela, com rótulo da instância.",
+    ],
+    "Trabalho paralelo (fora do núcleo)": [
+        "CIC 2026: resumo (DOCX), pôster (90×120 cm) e apresentação oral de 11 slides entregues.",
+        "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2).",
+    ],
+    "Onde ficam as coisas": [
+        "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
+        "Decisões e porquês: Obsidian_TCC/TCC/dossie-metodologico · Memória espelhada: docs/estado-do-projeto",
+        "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",
+    ],
+}
 
 ST = {
     "done": ("✓", "#2a9d8f", "Concluído"),
@@ -193,6 +240,12 @@ def build_html():
         </div>""")
     cards_html = "\n".join(cards)
 
+    # painel "Onde estamos" completo
+    estamos = "".join(
+        f'<div class="est"><h3>{titulo}</h3><ul>' + "".join(f"<li>{i}</li>" for i in itens) + "</ul></div>"
+        for titulo, itens in ONDE_ESTAMOS.items()
+    )
+
     css = """
     *{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#f4f6fa;color:#233}
     header{background:linear-gradient(135deg,#1d3557,#2a9d8f);color:#fff;padding:36px 20px;text-align:center}
@@ -225,6 +278,11 @@ def build_html():
     li.s-done{color:#7a8590;text-decoration:line-through}
     .legend{font-size:.82rem;color:#666;margin-top:6px}
     .legend b{margin:0 4px}
+    .estamos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+    .est{background:#f8fafc;border:1px solid #e6ebf1;border-radius:10px;padding:10px 14px}
+    .est h3{margin:0 0 6px;font-size:.95rem;color:#1d3557}
+    .est ul{margin:0;padding-left:18px} .est li{font-size:.86rem;margin:3px 0;line-height:1.35}
+    @media(max-width:720px){.estamos{grid-template-columns:1fr}}
     footer{text-align:center;color:#888;padding:26px;font-size:.82rem}
     @media(max-width:640px){ul.subs{columns:1}}
     """
@@ -250,6 +308,11 @@ def build_html():
     </div>
     <div class="foco">🎯 <b>Onde estamos (foco atual):</b> {FOCO_ATUAL}</div>
     <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> {META_IMEDIATA}</div>
+  </div>
+
+  <div class="panel">
+    <b>📌 Onde estamos, completo</b> <span class="legend">(atualizado em {now})</span>
+    <div class="estamos">{estamos}</div>
   </div>
 
   <div class="panel">
