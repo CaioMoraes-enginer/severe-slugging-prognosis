@@ -372,6 +372,21 @@ REFS = [
   status="conferido",
   sustenta=["p. 31 (pdf): o desempenho em função dos hiperparâmetros é tratado como superfície de resposta, no mesmo sentido do DOE.",
             "p. 92 (pdf): análise de sensibilidade e da paisagem de desempenho para entender o comportamento do algoritmo."]),
+ dict(key="montgomery_runger", etapa="DOE clássico (livro-texto)",
+  bib="""@book{montgomery_runger,
+  author    = {Montgomery, Douglas C. and Runger, George C.},
+  title     = {Estat{\'i}stica Aplicada e Probabilidade para Engenheiros},
+  edition   = {7},
+  publisher = {LTC},
+  isbn      = {9788521637448},
+  note      = {Ano e cidade a confirmar na p{\'a}gina de cr{\'e}ditos}
+}""",
+  abnt="MONTGOMERY, D. C.; RUNGER, G. C. **Estatística aplicada e probabilidade para engenheiros**. 7. ed. [cidade e ano a confirmar]: LTC, [ano].",
+  doi="(livro; ISBN 978-85-216-3744-8, e-book)", acesso="Minha Biblioteca (login UNESP)", pdf="(e-book na Minha Biblioteca, não baixável)",
+  status="conferido",
+  sustenta=["Sumário conferido na Minha Biblioteca (28/11/2026). Cap. 13: experimentos com um fator, ANOVA e blocos completos aleatorizados (13.4).",
+            "Cap. 14, Planejamento de Experimentos com Vários Fatores: fatoriais (14.2 a 14.4), planejamento fatorial 2^k (14.5), réplica única (14.6), pontos centrais (14.7), blocagem (14.8), meia-fração e fatorial fracionário 2^(k-p) (14.9 e 14.10), superfície de resposta (14.11). Base estatística do DOE clássico do plano.",
+            "Pendente: página inicial dos capítulos 13 e 14, ano e cidade da edição."]),
 ]
 
 # referencias.bib
