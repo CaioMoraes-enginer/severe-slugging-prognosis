@@ -97,6 +97,35 @@ O TCC do Ian Ryuji Matsumoto Rolim (Engenharia Elétrica, FEG, 2024, orientador 
 
 **Ponto de atenção herdado:** no TCC do Ian, o F1 foi calculado com média **micro**, e por isso F1, precisão e recall saíram iguais (p. 46). A média micro favorece as classes maiores, enquanto a macro trata as classes por igual (Sokolova e Lapalme, 2009, p. 430). Aqui a forma de calcular o F1 precisa ser escolhida de propósito (ver decisão em aberto abaixo).
 
+## 🔭 Possíveis discussões, gráficos e resultados
+
+O que a metodologia deve gerar, para planejar a discussão desde já. **São hipóteses e expectativas, não resultados**: cada uma será confirmada ou derrubada pelos experimentos. ✓ = base conferida na literatura · ⬜ = seção ainda a ler.
+
+### Gráficos esperados
+
+| Gráfico | O que mostra na discussão | Base |
+|---|---|---|
+| **Tabela ANOVA** (F e p de cada fator) | Quais parâmetros nossos mudam o F1 e quais são indiferentes | ✓ Lujan-Moreno et al. (2018), seção 4.1; Montgomery e Runger (2021), caps. 13 e 14 |
+| **Gráfico de efeitos principais** | Quanto o F1 sobe ou desce quando cada fator muda de nível | ✓ Montgomery e Runger (2021), p. 285 |
+| **Gráfico de interação** (linhas paralelas × cruzadas) | Se a melhor janela depende do passo, por exemplo | ✓ Montgomery e Runger (2021), Fig. 14.3 e 14.4, p. 287 |
+| **Superfície de resposta 3D e curvas de nível** | A "paisagem" do F1 em função de dois fatores; mostra se há um **platô** (região robusta) ou um pico estreito (frágil). Mesma análise que o Caio já fez com energia em função de tempo e temperatura | ✓ Montgomery e Runger (2021), Fig. 14.2 (p. 285) e Fig. 14.5 e 14.6 (p. 287); Lujan-Moreno et al. (2018), seção 4.3 |
+| **Gráfico normal dos efeitos** | Na triagem sem réplica, os fatores que fogem da reta são os que importam | ⬜ Montgomery e Runger (2021), seção 14.6 |
+| **Análise de resíduos** | Se as premissas da ANOVA valem | ⬜ Montgomery e Runger (2021), seção 14.3.2 |
+| **Boxplot do F1 por semente** | Variabilidade entre réplicas | ✓ Vargas et al. (2019), seção 4.1, Regra 4 |
+| **Diagrama de diferença crítica (CD)** | Se XGBoost e LSTM diferem de verdade | ✓ Demšar (2006), p. 1 |
+| **Curva precisão-recall** | Comportamento em cada limiar, com classes desbalanceadas | ✓ Saito e Rehmsmeier (2015), p. 1 |
+| **Matriz de confusão** | Alarmes falsos × slugging perdidos | ✓ Sokolova e Lapalme (2009), seção 1 |
+| **Importância SHAP** | Qual sensor e qual estatística puxaram cada alerta | ✓ Lundberg e Lee (2017), p. 1 |
+
+### Discussões possíveis (hipóteses a testar)
+
+1. **A escolha dos parâmetros por experimento, não por palpite.** Se o gráfico de interação mostrar linhas cruzadas (por exemplo, janela × passo), fica demonstrado que testar um fator de cada vez teria levado a outra escolha (Montgomery e Runger, 2021, p. 287).
+2. **A janela de 30 min numa região estável.** Se a superfície de resposta mostrar um platô em torno de 30 min, a escolha passa a ser "região robusta" e não "o maior número", argumento mais forte para a banca. Se não mostrar, a janela muda e o motivo fica documentado.
+3. **Física ou atalho?** A ablação com só oscilação e forma (12 features) contra as 30 features mostra se o modelo aprende a oscilação do slugging ou o nível de cada poço (Kapoor e Narayanan, 2023). Hipótese: se o desempenho cair pouco, a física domina.
+4. **XGBoost × LSTM.** Expectativa a testar: árvores costumam ir bem em dados tabulares de porte médio (Grinsztajn et al., 2022, p. 1), e a LSTM pode compensar lendo a sequência inteira (Hochreiter e Schmidhuber, 1997, p. 1). O resultado diz se o custo do deep learning vale a pena neste problema.
+5. **O que denuncia o slugging.** Hipótese, a partir da Fase 1: o SHAP deve apontar o desvio-padrão da P-TPT como a pista principal, coerente com a assinatura de oscilação. Se apontar outra coisa, é discussão nova.
+6. **Diferencial em relação ao TCC do Ian.** O trabalho anterior do grupo descartou a classe 3 (Rolim, 2024, p. 42); aqui ela é o foco, com explicação de cada alerta, que lá não existia.
+
 ---
 
 ## ⚠️ O que ainda precisa de referência
