@@ -135,7 +135,7 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO: notebooks/04_baseline.ipynb já carrega as janelas (treino 79.021 / val 2.918 / teste 2.873). Em paralelo (fora do núcleo): resumo, pôster e apresentação do CIC 2026 entregues; texto do TCC no Overleaf (Latex UNESP)."
+FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (25 referências) e o porquê de cada decisão (DECISOES.md) prontos no repositório; plano de DOE com chutes iniciais. O notebook 04 ainda só carrega as janelas. Em paralelo: CIC 2026 entregue; texto no Overleaf."
 META_IMEDIATA = "Fase 4: extrair as 30 features por janela (9 estatísticas de Marins et al. 2021 + amplitude, × 3 sensores), rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
@@ -144,13 +144,15 @@ ONDE_ESTAMOS = {
     "Fase atual": [
         "Fase 4 (Modelos Baseline) em andamento, começando pelo XGBoost.",
         "notebooks/04_baseline.ipynb tem só a célula que carrega as janelas (treino e validação).",
-        "Bibliografia completa: 17 referências conferidas com página em bibliografia/fichamentos (PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
+        "Bibliografia: 25 referências em bibliografia/ (BibTeX + fichamento com página; PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
+        "DOE: bibliografia pronta (Montgomery e Runger 2021, cap. 14 lido nas p. 283 a 287; Lujan-Moreno et al. 2018) e chutes iniciais em docs/dossie-metodologico/plano-doe-opcoes.md; escolha do desenho ainda em aberto.",
     ],
     "Já concluído": [
         "Fase 0 (Setup): venv Python 3.13, repositório no GitHub, dataset 3W clonado; só classes 0 (Normal) e 3 (Severe Slugging).",
         "Fase 1 (EDA): 594 instâncias normais + 106 de slugging (32 reais, 74 simuladas); ~97% do slugging real vem de um único poço (WELL-00014); período dominante ≈ 41 min (FFT + autocorrelação); a assinatura é a variabilidade da pressão, não o nível.",
         "Fase 2 (Limpeza): 199 instâncias limpas; sensor congelado ou zerado vira ausente; só lacunas de até 30 s são interpoladas (bug de interpolação corrigido e verificado 199/199).",
         "Fase 3 (Janelamento): janelas de 30 min, passo de 60 s, 3 variáveis; treino 79.021 (93,6% slugging), validação 2.918 e teste 2.873, ambos 100% reais.",
+        "Documentação (28/11): Obsidian migrado para o repositório; DECISOES.md com o porquê de cada decisão, a herança do TCC do Ian (que descartou a classe 3), o que ainda falta referenciar e as possíveis discussões, gráficos e resultados.",
     ],
     "Decisões travadas": [
         "Features do XGBoost (Caio, 28/11): 9 estatísticas de Marins et al. (2021) + amplitude = 30 por janela, com as convenções de Marins; ablação só com oscilação e forma; z-score + PCA só exploratório.",
@@ -160,6 +162,7 @@ ONDE_ESTAMOS = {
         "Scaler ajustado só no treino (importa para a LSTM; árvores do XGBoost não precisam de escala).",
         "Métricas: F1 reportado de três formas (classe slugging, macro e micro; qual é a principal está em aberto), PR-AUC, precisão, recall e matriz de confusão, em várias sementes.",
         "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
+        "SHAP mantido na Fase 7 para explicar cada alerta (Lundberg e Lee 2017: Kernel SHAP serve para o XGBoost e Deep SHAP para a LSTM).",
     ],
     "Próximos passos (em ordem)": [
         "1. Extrair as 10 estatísticas por sensor em cada janela (9 de Marins et al. 2021 + amplitude = 30 features), com as convenções de Marins. Plano e decisões em docs/dossie-metodologico/fase-4-baseline-plano.md.",
@@ -170,7 +173,10 @@ ONDE_ESTAMOS = {
         "6. Rodar as ablações restantes e registrar tudo em results/.",
     ],
     "Pendências e pontos em aberto": [
-        "Desenho do DOE para os parâmetros nossos (opções em docs/dossie-metodologico/plano-doe-opcoes.md): falta o livro do Montgomery e o PDF do Lujan-Moreno et al. (2018).",
+        "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
+        "Baixar o PDF do Lujan-Moreno et al. (2018) (Elsevier, pede CAPTCHA no download).",
+        "Quatro parâmetros ainda sem referência (congelamento 60 s, interpolação 30 s, passo 60 s, split 70/15/15): serão justificados pelo DOE.",
+        "Qual forma de F1 é a principal: decidir na Fase 6 (avaliação).",
         "TensorFlow ainda não instalado no venv.",
         "Limitação de validade externa: praticamente um único poço real com slugging.",
         "Não há início de slugging dentro dos arquivos (sem rótulo 103): o prognóstico é por janela, com rótulo da instância.",
@@ -181,7 +187,7 @@ ONDE_ESTAMOS = {
     ],
     "Onde ficam as coisas": [
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
-        "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado): índice em docs/README.md · decisões e porquês em docs/dossie-metodologico · memória espelhada em docs/estado-do-projeto",
+        "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado). Por que de cada decisão: DECISOES.md · referências com página: bibliografia/ · índice: docs/README.md · detalhe por fase: docs/dossie-metodologico · explicações didáticas: docs/explicacoes · memória espelhada: docs/estado-do-projeto",
         "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",
     ],
 }
