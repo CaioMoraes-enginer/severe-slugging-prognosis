@@ -140,16 +140,22 @@ code{{font-family:Consolas,monospace;background:var(--soft);padding:1px 5px;bord
 <h2>7. Alerta: nível do sensor pode virar "atalho"</h2>
 <div class="card warn">
 <p>Na tabela real, a <b>média da P-MON-CKP</b> é 6,1 MPa no poço normal e 1,4 MPa no de slugging. Parte dessa diferença pode ser <b>característica de cada poço</b>, não do slugging. Na validação, as janelas normais vêm do WELL-00001 e as de slugging do WELL-00014. Um modelo pode aprender "qual poço é" em vez de "está oscilando". Kapoor e Narayanan (2023) chamam isso de correlação espúria entre as features e o rótulo.</p>
-<p>Das 9 estatísticas, 5 medem <b>nível</b> (média, mediana, mínimo, máximo, quartis) e 4 medem <b>oscilação e forma</b> (desvio-padrão, assimetria, curtose e a distância entre quartis). Isso não invalida o método de Marins. É um ponto para você decidir como testar.</p>
+<p>Das 9 estatísticas, <b>6 medem nível</b> (média, mediana, mínimo, máximo, Q1 e Q3) e <b>3 medem oscilação e forma</b> (desvio-padrão, assimetria e curtose). Com a amplitude (máx − mín), decidida em 28/11, o grupo de oscilação e forma passa a ter 4. Isso não invalida o método de Marins; a ablação abaixo mede o peso do atalho. <i>(Correção de 28/11: uma versão anterior desta página incluía "a distância entre quartis" entre as de oscilação, mas Q3 − Q1 não é uma das 9.)</i></p>
 </div>
 
-<h2>8. Decisões que são suas</h2>
+<h2>8. Decisões tomadas (Caio, 28/11/2026)</h2>
 <div class="card q"><ol>
-<li><b>Conjunto de estatísticas:</b> seguir as 9 de Marins et al. (2021) exatamente, ou acrescentar algo (por exemplo a amplitude máx − mín, que as árvores não calculam sozinhas)?</li>
-<li><b>Atalho de nível:</b> rodar também um XGBoost só com as estatísticas de oscilação e forma, para ver quanto do resultado vem do nível do poço?</li>
-<li><b>Convenções de cálculo:</b> desvio-padrão com N − 1 (como Marins), assimetria e curtose pelos momentos da janela (como Marins, com o −3), quartis por interpolação linear.</li>
-<li><b>Normalização antes do XGBoost:</b> Marins aplica z-score e PCA antes do random forest; com árvores isso não é obrigatório (Hastie et al., 2009). Seguir ou não?</li>
+<li><b>Conjunto:</b> as 9 de Marins et al. (2021) <b>mais a amplitude</b> (máx − mín) = 10 por sensor, <b>30 features</b>. A amplitude entra porque as árvores não calculam a diferença entre duas colunas sozinhas, Marins descreve mínimo e máximo como a faixa da janela, e a amplitude separou as classes na nossa caracterização (Fase 1).</li>
+<li><b>Ablação do atalho de nível:</b> rodar também um XGBoost só com as 4 de oscilação e forma (desvio-padrão, assimetria, curtose, amplitude), para ver quanto do resultado vem do nível de cada poço.</li>
+<li><b>Convenções de cálculo:</b> como Marins: desvio com N − 1, assimetria e curtose pelos momentos da janela (curtose com −3), quartis por interpolação linear.</li>
+<li><b>Z-score + PCA:</b> só como <b>exploração</b> (olhar distribuições e estrutura das features), sem ser obrigatória para o XGBoost (Hastie et al., 2009) e talvez fora do texto final.</li>
 </ol></div>
+
+<h2>9. "Mais janelinhas no barco" ajudam?</h2>
+<div class="card">
+<p>Para o XGBoost, em geral sim, com um cuidado. Hastie et al. (2009, Tabela 10.1) dão às árvores nota boa em lidar com <b>entradas irrelevantes</b>, e Grinsztajn et al. (2022, p. 1) mostram que é justamente aí que as redes neurais sofrem. Então acrescentar uma janelinha que não ajuda costuma não atrapalhar muito as árvores.</p>
+<p>O cuidado: uma janelinha pode mostrar uma pista falsa. É o caso do nível do poço, a correlação espúria de Kapoor e Narayanan (2023). Por isso cada janelinha nova entra junto com um teste que mede se ela ajuda de verdade, como a ablação do item 2.</p>
+</div>
 
 <h2>Referências</h2>
 <div class="card" style="font-size:.9rem">

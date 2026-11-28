@@ -76,7 +76,9 @@ PHASES = [
             ("Carregar as janelas no notebook 04 (xgboost instalado)", "done"),
             ("Bibliografia de cada etapa (bibliografia/: BibTeX + 17 fichamentos conferidos, PDFs na pasta Bibliografias)", "done"),
             ("Baseline burro (dummy): o piso de comparação", "todo"),
-            ("XGBoost baseline (9 estatísticas de Marins et al. 2021 × 3 sensores = 27 features)", "todo"),
+            ("XGBoost baseline (9 estatísticas de Marins et al. 2021 + amplitude = 10 × 3 sensores = 30 features)", "todo"),
+            ("Ablação: XGBoost só com oscilação e forma (12 features) para medir o atalho de nível", "todo"),
+            ("Exploração: z-score + PCA e distribuições das features (fora do texto principal)", "todo"),
             ("LSTM baseline (instalar TensorFlow; scaler train-only)", "todo"),
             ("Registrar F1/precisão/recall/PR-AUC em results", "todo"),
         ],
@@ -130,7 +132,7 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO: notebooks/04_baseline.ipynb já carrega as janelas (treino 79.021 / val 2.918 / teste 2.873). Em paralelo (fora do núcleo): resumo, pôster e apresentação do CIC 2026 entregues; texto do TCC no Overleaf (Latex UNESP)."
-META_IMEDIATA = "Fase 4: extrair as 27 features por janela (9 estatísticas de Marins et al. 2021 × 3 sensores), rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
+META_IMEDIATA = "Fase 4: extrair as 30 features por janela (9 estatísticas de Marins et al. 2021 + amplitude, × 3 sensores), rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -147,6 +149,7 @@ ONDE_ESTAMOS = {
         "Fase 3 (Janelamento): janelas de 30 min, passo de 60 s, 3 variáveis; treino 79.021 (93,6% slugging), validação 2.918 e teste 2.873, ambos 100% reais.",
     ],
     "Decisões travadas": [
+        "Features do XGBoost (Caio, 28/11): 9 estatísticas de Marins et al. (2021) + amplitude = 30 por janela, com as convenções de Marins; ablação só com oscilação e forma; z-score + PCA só exploratório.",
         "Look-back de 30 min (1.800 amostras a 1 Hz): cobre ~2/3 do ciclo de 41 min; ablação 15/30/60 min fica para depois.",
         "Variáveis de entrada: P-MON-CKP, P-TPT e T-JUS-CKP (P-PDG e ABER-CKP fora por vazamento de classe; T-TPT só em ablação).",
         "Rótulo por instância (não existe rótulo 103 de transição no subconjunto); split por instância, val e teste só com dado real.",
@@ -155,9 +158,9 @@ ONDE_ESTAMOS = {
         "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Extrair as 9 estatísticas de Marins et al. (2021) por sensor em cada janela (27 features). Plano fundamentado em docs/dossie-metodologico/fase-4-baseline-plano.md.",
+        "1. Extrair as 10 estatísticas por sensor em cada janela (9 de Marins et al. 2021 + amplitude = 30 features), com as convenções de Marins. Plano e decisões em docs/dossie-metodologico/fase-4-baseline-plano.md.",
         "2. Baseline dummy (piso de comparação).",
-        "3. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real.",
+        "3. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real; depois a ablação só com oscilação e forma.",
         "4. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",
         "5. Rodar as ablações e registrar tudo em results/.",
     ],

@@ -28,5 +28,13 @@ A Fase 4 treina três modelos sobre as janelas da Fase 3 (30 min, passo de 60 s,
 ## O que mudou em relação ao plano anterior
 O plano antigo previa 15 features (média, desvio-padrão, mínimo, máximo e amplitude × 3 sensores), sem referência que fixasse esse conjunto. Passa a valer o conjunto de **Marins et al. (2021)**, aplicado ao próprio 3W e publicado em periódico. Ele já contém média, desvio-padrão, mínimo e máximo; a amplitude é a diferença entre máximo e mínimo, que o artigo descreve como a faixa (*range*) da janela.
 
+## Decisões do Caio (28/11/2026)
+1. **Features:** as 9 estatísticas de Marins et al. (2021, seção 3.1) **mais a amplitude** (máximo − mínimo): 10 por sensor, **30 features por janela**. Justificativa da amplitude: árvores não calculam sozinhas a diferença entre duas colunas; Marins descreve mínimo e máximo como a faixa (*range*) da janela; e a amplitude separou as classes na caracterização da Fase 1.
+2. **Ablação do atalho de nível:** além do XGBoost com as 30 features, rodar um XGBoost só com as 4 de oscilação e forma (desvio-padrão, assimetria, curtose, amplitude) **por sensor** (12 features). Motivo: na validação, normal e slugging vêm de poços diferentes (WELL-00001 e WELL-00014), e as 6 estatísticas de nível podem ensinar "qual é o poço" em vez de "está oscilando" (correlação espúria, Kapoor e Narayanan, 2023). A comparação mostra se o nível é um atalho.
+3. **Convenções de cálculo, como Marins (2021):** desvio-padrão com N − 1; assimetria g₁ = m₃/m₂^(3/2) e curtose em excesso g₂ = m₄/m₂² − 3, com momentos da janela; quartis por interpolação linear.
+4. **Z-score + PCA:** apenas **exploratório** (distribuições e estrutura das features), não obrigatório para o XGBoost (Hastie et al., 2009, seção 10.7, Tabela 10.1); pode ficar fora do texto final.
+
+Explicação didática com a matemática e exemplo real: [`../explicacoes/fase4-as-9-estatisticas.html`](../explicacoes/fase4-as-9-estatisticas.html).
+
 ## Próximo passo imediato
-No `notebooks/04_baseline.ipynb`: (1) função que calcula as 9 estatísticas por sensor em cada janela (27 colunas); (2) dummy; (3) XGBoost; (4) F1, precisão, recall e PR-AUC na validação real.
+No `notebooks/04_baseline.ipynb`: (1) função que calcula as 10 estatísticas por sensor em cada janela (30 colunas); (2) dummy; (3) XGBoost; (4) F1, precisão, recall e PR-AUC na validação real.

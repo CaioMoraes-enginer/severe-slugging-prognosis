@@ -93,6 +93,10 @@ Before starting Phase 3, audited the cleaning **against the real data** (recompu
 
 **Core state unchanged:** Fases 0–3 done; **Fase 4 (baseline) is the next core step**. Cronograma refreshed (56%, foco → Fase 4). This side work does NOT alter the core cronograma scope (core pipeline only).
 
+## 🧭 Phase 4 feature decisions by Caio (2026-11-28)
+
+Caio is in control of methodology decisions (he said so explicitly): explain and list options, never decide for him. After the didactic page `docs/explicacoes/fase4-as-9-estatisticas.html` (math + flow + real windows), he decided: (1) **30 features** = Marins' 9 + amplitude (max−min) per sensor; (2) **ablation** XGBoost with only oscillation/shape (std, skew, kurt, amplitude ×3 = 12) to measure the "well level" shortcut (val normal=WELL-00001, slug=WELL-00014); (3) **Marins conventions** (std N−1, moment skew/kurt with −3, linear quartiles); (4) **z-score+PCA only exploratory** (distributions), maybe out of the final text. His "more windows on the boat" view: grounded with Hastie Table 10.1 (trees handle irrelevant inputs) + Grinsztajn p.1, caveat = spurious correlation (Kapoor). Congress feedback: 3 evaluators asked if the work is "theoretical"; suggested answer: applied/experimental study on real historical well data (3W 2.0: 1,119 real instances, p. 11), field deployment is future work. Fixed my error on the page: of Marins' 9, 6 are level and 3 oscillation/shape (I had wrongly counted the IQR, which is not one of the 9).
+
 ## 📚 Bibliography in the repo + grounded Phase 4 plan (2026-11-28)
 
 - New repo folder `bibliografia/`: `referencias.bib` (17 refs) + `fichamentos/<key>.md` (ABNT, DOI, access, local PDF, what it supports with page) + README (PDFs stay local in `PRH bolsa\Bibliografias` because the repo is public and many are paywalled).
