@@ -38,7 +38,7 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Peso (importância) de cada parâmetro | [probst2019](fichamentos/probst2019.md) | Aberto (JMLR, CC BY 4.0) | ✅ |
 | Comparação estatística de classificadores | [demsar2006](fichamentos/demsar2006.md) | Aberto (JMLR) | ✅ |
 | Ajuste de parâmetros em ML e DL (livro) | [bartz2023](fichamentos/bartz2023.md) | Aberto (Springer, CC BY 4.0) | ✅ |
-| DOE clássico (livro-texto) | [montgomery_runger2021](fichamentos/montgomery_runger2021.md) | Minha Biblioteca (login UNESP) | ⬜ |
+| DOE clássico (livro-texto) | [montgomery_runger2021](fichamentos/montgomery_runger2021.md) | Minha Biblioteca (login UNESP) | ✅ |
 
 ## PDFs que ainda faltam baixar
 - lujanmoreno2018: (baixar: LujanMoreno_2018_DOE_RSM_ML_ESWA.pdf)

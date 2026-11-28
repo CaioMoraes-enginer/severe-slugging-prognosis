@@ -50,6 +50,11 @@ Sortear configurações dentro das faixas, treinar, e medir o peso de cada fator
 - Configuração escolhida aplicada à **LSTM**.
 - Comparação final XGBoost × LSTM com réplicas (sementes) e teste não paramétrico (Demšar, 2006), com a ressalva de que o artigo trata de vários conjuntos de dados.
 
+## 6. Achado no livro: ablação "um fator de cada vez" pode enganar
+Montgomery e Runger (2021, p. 287): experimentos fatoriais são a **única** maneira de descobrir **interações** entre fatores; mudar um fator de cada vez pode apontar uma condição ótima errada. As ablações registradas até agora (janela 15/30/60, 2 × 3 sensores, normalização) são exatamente "um fator de cada vez". Se dois fatores interagem (por exemplo, janela e passo), a ablação isolada não enxerga. Isso pesa a favor das opções 1 ou 3 (com fatorial) para os fatores de dado e de janela.
+
+O mesmo capítulo abre com um caso parecido com o nosso (p. 283): **7 fatores** dariam 2^7 = 128 testes, e um **fatorial fracionário** resolveu com 16 corridas (1/8). A p. 284 separa a fase **exploratória (screening)** da fase de **otimização**, as mesmas duas fases de Lujan-Moreno et al. (2018).
+
 ## 5. O que falta antes de decidir
 1. ~~Livro de DOE clássico~~ **resolvido:** Montgomery e Runger, *Estatística Aplicada e Probabilidade para Engenheiros*, 7. ed. (LTC), na Minha Biblioteca. Pelo sumário, o cap. 14 cobre fatorial, 2^k, blocagem, fatorial fracionário 2^(k-p) e superfície de resposta. Sumário e ficha conferidos (Rio de Janeiro: LTC, 2021; cap. 14 nas p. 283 a 329). **Falta ler o conteúdo** das seções que forem usadas.
 2. Baixar o PDF do Lujan-Moreno et al. (2018), que é Elsevier.
