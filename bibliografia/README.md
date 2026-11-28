@@ -33,6 +33,11 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Anti-vazamento (split e normalização) | [kapoor2023](fichamentos/kapoor2023.md) | Aberto (Cell Press; ler pelo PMC: PMC10499856) | ✅ |
 | Explicabilidade (SHAP) | [lundberg2017](fichamentos/lundberg2017.md) | Aberto (anais NeurIPS) | ✅ |
 | Apoio: TCC do mesmo grupo (orientador prof. Daniel) | [rolim2024](fichamentos/rolim2024.md) | Monografia de apoio (não substitui artigo) | ✅ |
+| DOE aplicado a machine learning (ponte) | [lujanmoreno2018](fichamentos/lujanmoreno2018.md) | Elsevier (login UNESP) | ✅ |
+| Busca de parâmetros em ML | [bergstra2012](fichamentos/bergstra2012.md) | Aberto (JMLR) | ✅ |
+| Peso (importância) de cada parâmetro | [probst2019](fichamentos/probst2019.md) | Aberto (JMLR, CC BY 4.0) | ✅ |
+| Comparação estatística de classificadores | [demsar2006](fichamentos/demsar2006.md) | Aberto (JMLR) | ✅ |
+| Ajuste de parâmetros em ML e DL (livro) | [bartz2023](fichamentos/bartz2023.md) | Aberto (Springer, CC BY 4.0) | ✅ |
 
 ## PDFs que ainda faltam baixar
-Nenhum: os 17 PDFs estão na pasta Bibliografias.
+- lujanmoreno2018: (baixar: LujanMoreno_2018_DOE_RSM_ML_ESWA.pdf)

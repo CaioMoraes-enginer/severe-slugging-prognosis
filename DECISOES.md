@@ -101,7 +101,7 @@ O TCC do Ian Ryuji Matsumoto Rolim (Engenharia Elétrica, FEG, 2024, orientador 
 
 ## ⚠️ O que ainda precisa de referência
 
-Decisões que são nossas e ainda não têm artigo que as sustente diretamente. Pela regra do TCC, cada uma precisa de fundamento antes da defesa (ou de justificativa experimental, como uma ablação):
+Decisões que são nossas e ainda não têm artigo que as sustente diretamente. Pela regra do TCC, cada uma precisa de fundamento antes da defesa ou de justificativa experimental, via planejamento de experimentos (ver [`plano-doe-opcoes.md`](docs/dossie-metodologico/plano-doe-opcoes.md)):
 
 1. Limiar de congelamento de **60 s** (Fase 2).
 2. Limiar de interpolação de **30 s** (Fase 2).
@@ -112,5 +112,6 @@ Decisões que são nossas e ainda não têm artigo que as sustente diretamente. 
 ## 🟡 Decisões em aberto (do Caio)
 
 1. **Qual das três formas de F1 é a métrica principal** (todas serão reportadas, ver Fase 4). Decidir na Fase 6 (avaliação), com os resultados na mão.
+2. **Desenho do experimento (DOE) para os parâmetros nossos** (janela, passo, limiares, sensores, features, normalização): opções, bibliografia e fatores em [`docs/dossie-metodologico/plano-doe-opcoes.md`](docs/dossie-metodologico/plano-doe-opcoes.md).
 
 Referências citadas nas notas das fases que ainda **não têm fichamento** em `bibliografia/`: Han, Kamber e Pei (2011); Tariq et al. (2021); Di Meglio et al. (2012); Theyab (2018); Xu et al. (2023); Nair e Sarica (2018).

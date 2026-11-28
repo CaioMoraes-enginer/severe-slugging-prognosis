@@ -18,6 +18,7 @@ Registro **detalhado e datado** de como as fases foram executadas, pensado para 
 - [Fase 3 - Janelamento (decisoes de projeto)](fase-3-janelamento.md) — look-back, **seleção das variáveis (triagem das 29 colunas)**, rótulo, anti-vazamento *(decisões travadas; resultados após execução)*
 - [Bibliografia da Metodologia - Fase 4](bibliografia-metodologia-fase-4.md) — fontes de acesso aberto para cada etapa (features por janela, XGBoost, LSTM, dummy, F1/PR-AUC, desbalanceamento, anti-vazamento), com página e status de verificação
 - [Fase 4 - Baseline (plano fundamentado)](fase-4-baseline-plano.md): cada decisão do dummy, XGBoost e LSTM com a referência e a página
+- [Planejamento de experimentos (DOE): opções](plano-doe-opcoes.md): como justificar os parâmetros nossos com experimento planejado (DOE clássico × ajuste em ML × meio-termo)
 
 *(Fase 3 em diante: resultados numéricos a documentar conforme executarmos.)*
 

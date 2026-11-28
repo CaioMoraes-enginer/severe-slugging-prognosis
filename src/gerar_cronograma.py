@@ -165,6 +165,7 @@ ONDE_ESTAMOS = {
         "5. Rodar as ablações e registrar tudo em results/.",
     ],
     "Pendências e pontos em aberto": [
+        "Desenho do DOE para os parâmetros nossos (opções em docs/dossie-metodologico/plano-doe-opcoes.md): falta o livro do Montgomery e o PDF do Lujan-Moreno et al. (2018).",
         "TensorFlow ainda não instalado no venv.",
         "Limitação de validade externa: praticamente um único poço real com slugging.",
         "Não há início de slugging dentro dos arquivos (sem rótulo 103): o prognóstico é por janela, com rótulo da instância.",
