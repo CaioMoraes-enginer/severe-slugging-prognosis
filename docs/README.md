@@ -12,6 +12,7 @@ Este repositório é a **fonte única** de tudo do TCC *Prognóstico de Severe S
 |---|---|
 | [dossie-metodologico/](dossie-metodologico/) | Raciocínio de cada fase (0 preparação, 1 EDA, 2 limpeza, 3 janelamento) e a [bibliografia da metodologia](dossie-metodologico/bibliografia-metodologia-fase-4.md), só com artigos revisados por pares e livros |
 | [../bibliografia/](../bibliografia/) | BibTeX e um fichamento por referência (citação ABNT, DOI, PDF local, o que sustenta e a página) |
+| [explicacoes/](explicacoes/) | Explicações didáticas em HTML, como [as 9 estatísticas por janela](explicacoes/fase4-as-9-estatisticas.html) (matemática, fluxo e exemplo com dados reais) |
 | [estado-do-projeto/](estado-do-projeto/) | Espelho da memória de trabalho: [log de progresso](estado-do-projeto/tcc-progress-log.md), regras combinadas e [erros a evitar](estado-do-projeto/feedback-erros-a-evitar.md) |
 | [METODOLOGIA.md](METODOLOGIA.md) | Visão geral da metodologia |
 | [skills-pt/](skills-pt/) | Skills em português (contexto do projeto, caminhos, bibliografia, aprender com erros, saga); a cópia em inglês usada pelo Claude Code fica em [`../.claude/skills/`](../.claude/skills/) |

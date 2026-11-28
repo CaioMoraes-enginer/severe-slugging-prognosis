@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>As 9 Estatísticas</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1c2433;--muted:#5b6677;--line:#e2e7ef;--navy:#1d3557;--teal:#2a9d8f;--coral:#e76f51;--gold:#e9a72c;--soft:#eef6f5;--hl:#fff4e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f141c;--card:#171e29;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3443;--navy:#8fb3e0;--soft:#16302d;--hl:#3a2e16}}
+:root[data-theme=dark]{--bg:#0f141c;--card:#171e29;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3443;--navy:#8fb3e0;--soft:#16302d;--hl:#3a2e16}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:1.8rem;margin:.2em 0;color:var(--navy)} h2{color:var(--navy);margin-top:2.2em;font-size:1.3rem}
+.lead{color:var(--muted)} .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.step{background:var(--card);border:2px solid var(--teal);border-radius:12px;padding:10px 12px;text-align:center;min-width:120px;flex:1}
+.step b{display:block;color:var(--navy)} .step small{color:var(--muted)}
+.arrow{color:var(--muted);font-size:1.4rem}
+.grid9{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st h3{margin:0 0 4px;font-size:1.02rem;color:var(--navy)} .st .fam{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.f{font-family:'Cambria Math','Times New Roman',serif;font-size:1.08rem;background:var(--soft);padding:6px 10px;border-radius:8px;display:inline-block;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem} th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left} th{color:var(--navy)}
+tr.hl td{background:var(--hl);font-weight:600}
+.cols{display:flex;flex-wrap:wrap;gap:4px} .cols span{font:12px/1.4 Consolas,monospace;background:var(--soft);border-radius:6px;padding:2px 6px}
+.spark{width:100%;height:110px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:640px){.two{grid-template-columns:1fr}}
+.warn{border-left:5px solid var(--gold)} .q{border-left:5px solid var(--teal)}
+code{font-family:Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:5px}
+.tree{font:14px/1.5 Consolas,monospace;white-space:pre;overflow-x:auto;background:var(--soft);padding:12px;border-radius:10px}
+</style></head><body><div class="wrap">
+
+<h1>As 9 estatísticas por janela</h1>
+<p class="lead">Fase 4 do TCC · Por que o XGBoost precisa delas, de onde vêm as 27 features e como cada conta funciona. Base: Marins et al. (2021), seção 3.1.</p>
+
+<h2>1. O problema que as estatísticas resolvem</h2>
+<div class="card">
+<p>Cada janela da Fase 3 tem <b>1.800 instantes × 3 sensores = 5.400 números</b>. A LSTM lê isso como sequência, na ordem. O XGBoost <b>não lê ordem</b>: ele recebe uma <b>tabela</b>, em que cada coluna precisa significar a mesma coisa em todas as linhas.</p>
+<p>Se déssemos os 5.400 números crus, a coluna "segundo 17 da P-TPT" não teria significado nenhum: num exemplo o segundo 17 cai no pico do ciclo, em outro cai no vale. Por isso a janela é <b>resumida em estatísticas</b>. "Desvio-padrão da P-TPT" quer dizer a mesma coisa em qualquer janela. É assim que Marins et al. (2021) e Turan e Jäschke (2021) transformam o 3W em um problema de classificação comum.</p>
+</div>
+
+<h2>2. O caminho, do sensor ao alerta</h2>
+<div class="flow">
+ <div class="step"><b>Série do sensor</b><small>1 leitura por segundo</small></div><div class="arrow">→</div>
+ <div class="step"><b>Janela de 30 min</b><small>1.800 × 3 números</small></div><div class="arrow">→</div>
+ <div class="step"><b>9 estatísticas por sensor</b><small>resume cada coluna</small></div><div class="arrow">→</div>
+ <div class="step"><b>27 features</b><small>1 linha da tabela</small></div><div class="arrow">→</div>
+ <div class="step"><b>XGBoost</b><small>árvores de decisão</small></div><div class="arrow">→</div>
+ <div class="step"><b>Probabilidade</b><small>0 a 1</small></div><div class="arrow">→</div>
+ <div class="step"><b>Normal ou Slugging</b><small>limiar</small></div>
+</div>
+
+<h2>3. Por que 27? São 9 × 3</h2>
+<div class="card">
+<p>As 9 estatísticas são calculadas <b>separadamente</b> para cada um dos 3 sensores (P-MON-CKP, P-TPT, T-JUS-CKP). Então cada janela vira uma linha com 9 × 3 = <b>27 colunas</b>:</p>
+<div class="cols"><span>média_P-MON-CKP</span><span>desvio-padrão_P-MON-CKP</span><span>assimetria_P-MON-CKP</span><span>curtose_P-MON-CKP</span><span>mínimo_P-MON-CKP</span><span>máximo_P-MON-CKP</span><span>mediana_P-MON-CKP</span><span>1º_P-MON-CKP</span><span>3º_P-MON-CKP</span><span>média_P-TPT</span><span>desvio-padrão_P-TPT</span><span>assimetria_P-TPT</span><span>curtose_P-TPT</span><span>mínimo_P-TPT</span><span>máximo_P-TPT</span><span>mediana_P-TPT</span><span>1º_P-TPT</span><span>3º_P-TPT</span><span>média_T-JUS-CKP</span><span>desvio-padrão_T-JUS-CKP</span><span>assimetria_T-JUS-CKP</span><span>curtose_T-JUS-CKP</span><span>mínimo_T-JUS-CKP</span><span>máximo_T-JUS-CKP</span><span>mediana_T-JUS-CKP</span><span>1º_T-JUS-CKP</span><span>3º_T-JUS-CKP</span></div>
+<p>Com ~85 mil janelas, a tabela final tem ~85 mil linhas × 27 colunas, mais o rótulo (0 normal, 1 slugging).</p>
+</div>
+
+<h2>4. As 9 estatísticas, uma por uma</h2>
+<p class="lead">Notação: a janela de um sensor é x₁, x₂, …, x<sub>N</sub>, com N = 1.800. A barra em cima (x̄) é a média. Exemplo de bolso para fazer à mão: <b>x = [2, 4, 4, 5, 9]</b> (N = 5).</p>
+<div class="grid9">
+ <div class="st"><span class="fam">Posição</span><h3>1. Média</h3><span class="f">x̄ = (1/N) Σ xᵢ</span><p>O "nível" da janela. Exemplo: (2+4+4+5+9)/5 = <b>4,8</b>.</p></div>
+ <div class="st"><span class="fam">Dispersão</span><h3>2. Desvio-padrão</h3><span class="f">s = √[ Σ(xᵢ − x̄)² / (N − 1) ]</span><p>O quanto o sinal <b>oscila</b> em torno da média. Desvios: −2,8; −0,8; −0,8; 0,2; 4,2 → quadrados somam 26,8 → 26,8/4 = 6,7 → s = <b>2,59</b>. É a assinatura do slugging que achamos na EDA.</p></div>
+ <div class="st"><span class="fam">Forma</span><h3>3. Assimetria</h3><span class="f">g₁ = m₃ / m₂^(3/2)</span><p>Com mᵣ = (1/N) Σ(xᵢ − x̄)ʳ. Diz se o sinal passa mais tempo embaixo com picos para cima (positiva) ou o contrário. Exemplo: m₂ = 5,36; m₃ = 10,22 → g₁ = <b>0,82</b> (o 9 puxa a cauda para cima).</p></div>
+ <div class="st"><span class="fam">Forma</span><h3>4. Curtose (em excesso)</h3><span class="f">g₂ = m₄ / m₂² − 3</span><p>Mede caudas e picos raros (outliers); o "−3" faz a distribuição normal dar zero. Exemplo: m₄ = 74,69 → 74,69/28,73 − 3 = <b>−0,40</b>.</p></div>
+ <div class="st"><span class="fam">Extremos</span><h3>5. Mínimo</h3><span class="f">min(xᵢ)</span><p>O vale da janela. Exemplo: <b>2</b>.</p></div>
+ <div class="st"><span class="fam">Extremos</span><h3>6. Máximo</h3><span class="f">max(xᵢ)</span><p>O pico da janela. Exemplo: <b>9</b>. Mínimo e máximo juntos dão a faixa (<i>range</i>) do sinal.</p></div>
+ <div class="st"><span class="fam">Posição robusta</span><h3>7. Mediana</h3><span class="f">valor do meio, com os dados ordenados</span><p>Como a média, mas não se deixa puxar por picos. Ordenado: 2, 4, <b>4</b>, 5, 9 → <b>4</b>.</p></div>
+ <div class="st"><span class="fam">Dispersão robusta</span><h3>8. 1º quartil (Q1)</h3><span class="f">valor abaixo do qual ficam 25% dos dados</span><p>Exemplo: <b>4</b> (interpolação linear, padrão do NumPy).</p></div>
+ <div class="st"><span class="fam">Dispersão robusta</span><h3>9. 3º quartil (Q3)</h3><span class="f">valor abaixo do qual ficam 75% dos dados</span><p>Exemplo: <b>5</b>. A distância Q3 − Q1 mostra a oscilação "típica", sem os extremos.</p></div>
+</div>
+<div class="card">Mínimo, Q1, mediana, Q3 e máximo formam o <b>resumo de cinco números</b>. Junto com média, desvio-padrão, assimetria e curtose (os quatro primeiros momentos), são as 9 de Marins et al. (2021), seção 3.1.</div>
+
+<h2>5. Agora com dados reais (validação, poços reais)</h2>
+<p class="lead">Uma janela de poço normal (WELL-00001) e uma de slugging (WELL-00014). Gráfico: P-TPT ao longo dos 30 min (cada curva na sua própria escala).</p>
+<div class="two">
+ <div><b style="color:var(--teal)">Normal</b><svg viewBox="0 0 600 120" class="spark" role="img"><polyline points="0.0,110.0 3.4,109.5 6.7,109.0 10.1,108.5 13.4,108.0 16.8,107.4 20.1,106.9 23.5,106.4 26.8,105.9 30.2,105.4 33.5,104.9 36.9,104.4 40.2,103.8 43.6,103.3 46.9,102.8 50.3,102.3 53.6,101.8 57.0,101.3 60.3,100.8 63.7,100.3 67.0,99.7 70.4,99.2 73.7,98.7 77.1,98.2 80.4,97.7 83.8,97.2 87.2,96.7 90.5,96.1 93.9,95.6 97.2,95.1 100.6,94.6 103.9,94.1 107.3,93.6 110.6,93.1 114.0,92.6 117.3,92.0 120.7,91.5 124.0,91.0 127.4,90.5 130.7,90.0 134.1,89.5 137.4,89.0 140.8,88.5 144.1,87.9 147.5,87.4 150.8,86.9 154.2,86.4 157.5,85.9 160.9,85.4 164.2,84.9 167.6,84.4 170.9,83.8 174.3,83.3 177.7,82.8 181.0,82.3 184.4,81.8 187.7,81.3 191.1,80.8 194.4,80.3 197.8,79.7 201.1,79.2 204.5,78.7 207.8,78.2 211.2,77.7 214.5,77.2 217.9,76.7 221.2,76.1 224.6,75.6 227.9,75.9 231.3,79.5 234.6,83.1 238.0,86.7 241.3,90.3 244.7,93.9 248.0,96.7 251.4,93.1 254.7,89.4 258.1,85.8 261.5,82.2 264.8,78.5 268.2,75.2 271.5,74.5 274.9,73.9 278.2,73.2 281.6,72.5 284.9,71.9 288.3,71.2 291.6,70.6 295.0,69.9 298.3,69.3 301.7,68.6 305.0,68.0 308.4,67.3 311.7,66.7 315.1,66.0 318.4,65.4 321.8,64.7 325.1,64.0 328.5,63.4 331.8,62.7 335.2,62.1 338.5,61.4 341.9,60.8 345.3,60.1 348.6,59.5 352.0,58.8 355.3,58.2 358.7,57.5 362.0,56.9 365.4,56.2 368.7,55.6 372.1,54.9 375.4,54.2 378.8,53.6 382.1,52.9 385.5,52.3 388.8,51.6 392.2,51.0 395.5,50.3 398.9,49.7 402.2,49.0 405.6,48.4 408.9,47.7 412.3,47.1 415.6,46.4 419.0,45.8 422.3,45.1 425.7,44.4 429.1,43.8 432.4,43.1 435.8,42.5 439.1,41.8 442.5,41.2 445.8,40.5 449.2,39.9 452.5,39.2 455.9,38.6 459.2,37.9 462.6,37.2 465.9,36.6 469.3,35.9 472.6,35.3 476.0,34.6 479.3,34.0 482.7,33.3 486.0,32.7 489.4,32.0 492.7,31.1 496.1,29.3 499.4,27.5 502.8,25.7 506.1,23.9 509.5,22.1 512.8,20.3 516.2,18.5 519.6,16.7 522.9,14.9 526.3,13.1 529.6,11.3 533.0,10.0 536.3,13.6 539.7,17.3 543.0,20.9 546.4,24.6 549.7,28.2 553.1,31.4 556.4,30.8 559.8,30.3 563.1,29.7 566.5,29.1 569.8,28.5 573.2,27.9 576.5,27.3 579.9,26.7 583.2,26.1 586.6,25.5 589.9,24.9 593.3,24.3 596.6,23.7 600.0,23.1" fill="none" stroke="var(--teal)" stroke-width="2"/></svg></div>
+ <div><b style="color:var(--coral)">Severe slugging</b><svg viewBox="0 0 600 120" class="spark" role="img"><polyline points="0.0,110.0 3.4,109.2 6.7,108.4 10.1,107.8 13.4,107.1 16.8,106.2 20.1,105.5 23.5,104.8 26.8,104.1 30.2,103.3 33.5,102.6 36.9,101.9 40.2,101.3 43.6,100.6 46.9,100.1 50.3,99.8 53.6,99.2 57.0,98.5 60.3,97.8 63.7,97.1 67.0,96.5 70.4,95.7 73.7,95.1 77.1,94.4 80.4,93.6 83.8,92.5 87.2,91.8 90.5,90.7 93.9,89.8 97.2,88.8 100.6,87.7 103.9,86.7 107.3,85.7 110.6,84.6 114.0,83.7 117.3,82.8 120.7,81.8 124.0,80.9 127.4,79.9 130.7,79.0 134.1,77.8 137.4,77.1 140.8,76.3 144.1,75.5 147.5,74.8 150.8,73.8 154.2,73.1 157.5,72.1 160.9,71.4 164.2,70.4 167.6,69.6 170.9,68.9 174.3,68.1 177.7,67.4 181.0,66.8 184.4,65.8 187.7,65.0 191.1,64.2 194.4,63.6 197.8,62.8 201.1,62.2 204.5,61.4 207.8,60.6 211.2,60.0 214.5,59.3 217.9,58.6 221.2,57.9 224.6,57.4 227.9,56.6 231.3,55.7 234.6,55.2 238.0,54.5 241.3,53.7 244.7,53.1 248.0,52.3 251.4,51.7 254.7,50.9 258.1,50.3 261.5,49.7 264.8,49.1 268.2,48.4 271.5,47.9 274.9,47.3 278.2,46.7 281.6,46.1 284.9,45.6 288.3,45.1 291.6,44.6 295.0,44.1 298.3,43.5 301.7,43.1 305.0,42.5 308.4,42.0 311.7,41.4 315.1,41.0 318.4,40.6 321.8,40.2 325.1,39.8 328.5,39.4 331.8,39.0 335.2,38.6 338.5,38.1 341.9,37.9 345.3,37.5 348.6,37.3 352.0,37.0 355.3,36.7 358.7,36.3 362.0,35.9 365.4,35.5 368.7,35.1 372.1,34.7 375.4,34.1 378.8,33.6 382.1,33.1 385.5,32.4 388.8,31.7 392.2,31.4 395.5,30.9 398.9,30.5 402.2,30.2 405.6,29.7 408.9,29.3 412.3,28.8 415.6,28.5 419.0,28.0 422.3,27.6 425.7,27.4 429.1,27.0 432.4,26.7 435.8,26.3 439.1,26.0 442.5,25.6 445.8,25.2 449.2,24.9 452.5,24.7 455.9,24.4 459.2,24.2 462.6,23.9 465.9,23.6 469.3,23.4 472.6,23.1 476.0,22.9 479.3,22.7 482.7,22.3 486.0,21.9 489.4,21.6 492.7,21.1 496.1,20.8 499.4,20.5 502.8,20.1 506.1,19.7 509.5,19.5 512.8,19.3 516.2,18.9 519.6,18.7 522.9,18.5 526.3,17.9 529.6,17.3 533.0,17.0 536.3,16.5 539.7,16.1 543.0,16.1 546.4,15.9 549.7,15.5 553.1,15.2 556.4,14.7 559.8,14.3 563.1,13.6 566.5,13.0 569.8,12.8 573.2,12.5 576.5,12.1 579.9,11.9 583.2,11.7 586.6,11.3 589.9,11.0 593.3,10.5 596.6,10.2 600.0,10.0" fill="none" stroke="var(--coral)" stroke-width="2"/></svg></div>
+</div>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>Sensor</th><th>Estatística</th><th>Normal</th><th>Slugging</th></tr></thead><tbody>
+<tr><td>P-MON-CKP</td><td>Média</td><td>6.114 MPa</td><td>1.406 MPa</td></tr>
+<tr><td>P-MON-CKP</td><td>Desvio-padrão</td><td>0.021 MPa</td><td>0.155 MPa</td></tr>
+<tr><td>P-MON-CKP</td><td>Assimetria</td><td>-0.17</td><td>2.93</td></tr>
+<tr><td>P-MON-CKP</td><td>Curtose</td><td>-0.05</td><td>7.88</td></tr>
+<tr><td>P-MON-CKP</td><td>Mínimo</td><td>6.046 MPa</td><td>1.287 MPa</td></tr>
+<tr><td>P-MON-CKP</td><td>Máximo</td><td>6.166 MPa</td><td>2.022 MPa</td></tr>
+<tr><td>P-MON-CKP</td><td>Mediana</td><td>6.115 MPa</td><td>1.366 MPa</td></tr>
+<tr><td>P-MON-CKP</td><td>1º quartil (Q1)</td><td>6.100 MPa</td><td>1.341 MPa</td></tr>
+<tr><td>P-MON-CKP</td><td>3º quartil (Q3)</td><td>6.128 MPa</td><td>1.386 MPa</td></tr>
+<tr><td>P-TPT</td><td>Média</td><td>14.194 MPa</td><td>15.109 MPa</td></tr>
+<tr class="hl"><td>P-TPT</td><td>Desvio-padrão</td><td>0.026 MPa</td><td>0.517 MPa</td></tr>
+<tr><td>P-TPT</td><td>Assimetria</td><td>0.20</td><td>-0.49</td></tr>
+<tr><td>P-TPT</td><td>Curtose</td><td>-1.23</td><td>-1.02</td></tr>
+<tr><td>P-TPT</td><td>Mínimo</td><td>14.152 MPa</td><td>14.066 MPa</td></tr>
+<tr><td>P-TPT</td><td>Máximo</td><td>14.244 MPa</td><td>15.818 MPa</td></tr>
+<tr><td>P-TPT</td><td>Mediana</td><td>14.190 MPa</td><td>15.237 MPa</td></tr>
+<tr><td>P-TPT</td><td>1º quartil (Q1)</td><td>14.171 MPa</td><td>14.699 MPa</td></tr>
+<tr><td>P-TPT</td><td>3º quartil (Q3)</td><td>14.217 MPa</td><td>15.559 MPa</td></tr>
+<tr><td>T-JUS-CKP</td><td>Média</td><td>69.36 °C</td><td>30.82 °C</td></tr>
+<tr><td>T-JUS-CKP</td><td>Desvio-padrão</td><td>0.09 °C</td><td>1.39 °C</td></tr>
+<tr><td>T-JUS-CKP</td><td>Assimetria</td><td>0.74</td><td>-0.62</td></tr>
+<tr><td>T-JUS-CKP</td><td>Curtose</td><td>0.26</td><td>-0.93</td></tr>
+<tr><td>T-JUS-CKP</td><td>Mínimo</td><td>69.19 °C</td><td>27.44 °C</td></tr>
+<tr><td>T-JUS-CKP</td><td>Máximo</td><td>69.62 °C</td><td>32.24 °C</td></tr>
+<tr><td>T-JUS-CKP</td><td>Mediana</td><td>69.35 °C</td><td>31.36 °C</td></tr>
+<tr><td>T-JUS-CKP</td><td>1º quartil (Q1)</td><td>69.30 °C</td><td>29.48 °C</td></tr>
+<tr><td>T-JUS-CKP</td><td>3º quartil (Q3)</td><td>69.41 °C</td><td>32.14 °C</td></tr>
+</tbody></table></div>
+<div class="card"><b>Repare no gráfico do slugging:</b> ele mostra uma <b>subida</b> e não uma onda completa. O ciclo dura ~41 min e a janela tem 30 min, então cada janela pega só um pedaço do ciclo; esta pegou a fase em que a pressão sobe (o gás comprimindo atrás do tampão). É por isso que o desvio-padrão sai alto mesmo sem ver o ciclo inteiro, e é o que permite perceber o slugging cedo.</div>
+<div class="card q"><b>O que esses números mostram:</b> o desvio-padrão da P-TPT (linha destacada) é cerca de <b>20 vezes maior</b> no slugging. É a oscilação do ciclo, exatamente a "assinatura" da Fase 1. As estatísticas de forma também mudam (a assimetria da P-MON-CKP vai de −0,17 a 2,93).</div>
+
+<h2>6. Como o XGBoost usa as 27 colunas</h2>
+<div class="card">
+<p>Cada árvore faz perguntas do tipo "esta coluna é maior que um limiar?". Uma árvore pequena poderia ficar assim (exemplo ilustrativo, não é resultado):</p>
+<div class="tree">desvio_P-TPT &gt; 150 kPa ?
+├── sim → curtose_P-MON-CKP &gt; 2 ?  →  folha: +0,8 (puxa para slugging)
+└── não → folha: −0,6 (puxa para normal)</div>
+<p>O XGBoost soma <b>centenas</b> dessas árvores, cada uma corrigindo o erro das anteriores (Chen e Guestrin, 2016). A soma vira uma probabilidade de 0 a 1, e um limiar (0,5 por padrão) decide Normal ou Slugging. Como a árvore só compara com limiares, a escala da variável não importa, e por isso o XGBoost dispensa normalização (Hastie et al., 2009, Tabela 10.1).</p>
+</div>
+
+<h2>7. Alerta: nível do sensor pode virar "atalho"</h2>
+<div class="card warn">
+<p>Na tabela real, a <b>média da P-MON-CKP</b> é 6,1 MPa no poço normal e 1,4 MPa no de slugging. Parte dessa diferença pode ser <b>característica de cada poço</b>, não do slugging. Na validação, as janelas normais vêm do WELL-00001 e as de slugging do WELL-00014. Um modelo pode aprender "qual poço é" em vez de "está oscilando". Kapoor e Narayanan (2023) chamam isso de correlação espúria entre as features e o rótulo.</p>
+<p>Das 9 estatísticas, 5 medem <b>nível</b> (média, mediana, mínimo, máximo, quartis) e 4 medem <b>oscilação e forma</b> (desvio-padrão, assimetria, curtose e a distância entre quartis). Isso não invalida o método de Marins. É um ponto para você decidir como testar.</p>
+</div>
+
+<h2>8. Decisões que são suas</h2>
+<div class="card q"><ol>
+<li><b>Conjunto de estatísticas:</b> seguir as 9 de Marins et al. (2021) exatamente, ou acrescentar algo (por exemplo a amplitude máx − mín, que as árvores não calculam sozinhas)?</li>
+<li><b>Atalho de nível:</b> rodar também um XGBoost só com as estatísticas de oscilação e forma, para ver quanto do resultado vem do nível do poço?</li>
+<li><b>Convenções de cálculo:</b> desvio-padrão com N − 1 (como Marins), assimetria e curtose pelos momentos da janela (como Marins, com o −3), quartis por interpolação linear.</li>
+<li><b>Normalização antes do XGBoost:</b> Marins aplica z-score e PCA antes do random forest; com árvores isso não é obrigatório (Hastie et al., 2009). Seguir ou não?</li>
+</ol></div>
+
+<h2>Referências</h2>
+<div class="card" style="font-size:.9rem">
+<p>MARINS, M. A. et al. Fault detection and classification in oil wells and production/service lines using random forest. <i>Journal of Petroleum Science and Engineering</i>, v. 197, 107879, 2021. Seção 3.1.</p>
+<p>TURAN, E. M.; JÄSCHKE, J. Classification of undesirable events in oil well operation. In: 23rd International Conference on Process Control, IEEE, 2021. p. 2.</p>
+<p>CHEN, T.; GUESTRIN, C. XGBoost: a scalable tree boosting system. In: 22nd ACM SIGKDD, 2016. p. 785-794.</p>
+<p>HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. <i>The Elements of Statistical Learning</i>. 2. ed. Springer, 2009. Seção 10.7, Tabela 10.1, p. 351.</p>
+<p>KAPOOR, S.; NARAYANAN, A. Leakage and the reproducibility crisis in machine-learning-based science. <i>Patterns</i>, v. 4, n. 9, 100804, 2023.</p>
+<p>Fichamentos completos: <code>bibliografia/fichamentos/</code> no repositório.</p>
+</div>
+</div></body></html>
