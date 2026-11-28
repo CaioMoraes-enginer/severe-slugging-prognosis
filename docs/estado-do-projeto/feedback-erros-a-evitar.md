@@ -8,7 +8,7 @@ metadata:
   modified: 2026-11-07T04:11:21.067Z
 ---
 
-Running log of mistakes actually hit while working on Caio's Severe Slugging thesis, each with root cause and a prevention rule. Follow the protocol in the [aprender-com-erros](../skills-pt/aprender-com-erros/SKILL.md) skill: when a new mistake happens, add an entry here (and mirror to `Obsidian_TCC\TCC\memory\`). Re-read before running new code/experiments.
+Running log of mistakes actually hit while working on Caio's Severe Slugging thesis, each with root cause and a prevention rule. Follow the protocol in the [aprender-com-erros](../skills-pt/aprender-com-erros/SKILL.md) skill: when a new mistake happens, add an entry here (and mirror to `the repo `docs/estado-do-projeto/` (TCC entries only)`). Re-read before running new code/experiments.
 
 ## Code / environment
 
