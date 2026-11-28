@@ -280,7 +280,7 @@ REFS = [
   abnt="LUNDBERG, S. M.; LEE, S.-I. A unified approach to interpreting model predictions. In: ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS, 30., 2017. **Proceedings** [...]. 2017.",
   doi="(sem DOI; anais do NeurIPS)", acesso="Aberto (anais NeurIPS)", pdf="Lundberg_Lee_2017_SHAP_NeurIPS.pdf",
   status="conferido",
-  sustenta=["p. 1: SHAP é uma estrutura unificada de explicação que atribui a cada feature um valor de importância para cada previsão (classe dos métodos de atribuição aditiva). Base para explicar por que o modelo deu cada alerta (Fase 7)."]),
+  sustenta=["p. 1: SHAP é uma estrutura unificada de explicação que atribui a cada feature um valor de importância para cada previsão (classe dos métodos de atribuição aditiva). Base para explicar por que o modelo deu cada alerta (Fase 7).", "p. 5: Kernel SHAP (aproximação que serve para qualquer modelo) e Deep SHAP (específico para redes neurais), entre outros métodos de aproximação."]),
  dict(key="rolim2024", etapa="Apoio: TCC do mesmo grupo (orientador prof. Daniel)",
   bib="""@misc{rolim2024,
   author       = {Rolim, Ian Ryuji Matsumoto},

@@ -11,3 +11,4 @@
 ## O que sustenta no TCC
 
 - p. 1: SHAP é uma estrutura unificada de explicação que atribui a cada feature um valor de importância para cada previsão (classe dos métodos de atribuição aditiva). Base para explicar por que o modelo deu cada alerta (Fase 7).
+- p. 5: Kernel SHAP (aproximação que serve para qualquer modelo) e Deep SHAP (específico para redes neurais), entre outros métodos de aproximação.

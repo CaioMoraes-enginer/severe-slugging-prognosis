@@ -18,7 +18,7 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 |---|---|---|
 | **Objetivo: prognóstico** (avisar antes) do severe slugging, e não só detecção | Os métodos usuais percebem o evento quando ele já começou | 📚 Vargas et al. (2019), seção 2.1: o prognóstico de uma instabilidade evita os efeitos negativos do evento mais severo em que ela pode se transformar |
 | **Comparar duas famílias de modelos: Gradient Boosting (XGBoost) × Deep Learning (LSTM)** | São dois jeitos diferentes de olhar a mesma janela. O **XGBoost** recebe um **resumo feito por nós** (estatísticas da janela) e decide com árvores. A **LSTM** lê a **sequência crua** e aprende sozinha o que importa. Comparar os dois responde se vale a pena o custo do deep learning neste problema | 📚 Árvores sobre features por janela no 3W: Marins et al. (2021), seção 3.1; Turan e Jäschke (2021), p. 2. Árvores costumam vencer redes em dados tabulares de porte médio: Grinsztajn et al. (2022), p. 1. LSTM lê sequências longas (mais de 1000 passos): Hochreiter e Schmidhuber (1997), p. 1; LSTM no próprio 3W: Bayazitova et al. (2024), p. 13 |
-| **SHAP para explicar cada alerta** | Num alerta de campo, o operador precisa saber **por que** o modelo avisou | 📚 Lundberg e Lee (2017), p. 1: valor de importância de cada feature para cada previsão |
+| **SHAP para explicar cada alerta** (Fase 7, no melhor modelo) | Num alerta de campo, o operador precisa saber **por que** o modelo avisou: qual sensor e qual estatística pesaram. O TCC do Ian não usou explicabilidade; aqui ela é parte central | 📚 Lundberg e Lee (2017), p. 1 (valor de importância de cada feature para cada previsão) e p. 5 (Kernel SHAP, que serve para qualquer modelo, e Deep SHAP, para redes neurais: cobre o XGBoost e a LSTM) |
 
 ## Fase 0: dados e ambiente
 
@@ -70,6 +70,7 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 | **XGBoost sem normalização** | Árvores só comparam com limiares; a escala não muda o resultado | 📚 Hastie et al. (2009), seção 10.7, Tabela 10.1, p. 351 |
 | **Peso maior para a classe minoritária** (`scale_pos_weight` = negativos / positivos), sem descartar janelas | Desbalanceamento se trata no modelo (aprendizagem sensível ao custo), não jogando dado fora | 📚 Johnson e Khoshgoftaar (2019), p. 1 |
 | **Métricas: F1 (principal), precisão, recall, PR-AUC e matriz de confusão** | F1 é a métrica do benchmark do 3W; com classes desbalanceadas a curva precisão-recall é mais informativa que a ROC | 📚 Vargas et al. (2019), seção 4.1, Regra 4; Sokolova e Lapalme (2009), seção 1; Saito e Rehmsmeier (2015), p. 1 |
+| **F1 reportado de três formas: da classe slugging (binário), média macro e média micro** (Caio, 28/11) | Cada forma conta uma coisa: o F1 da classe slugging mede o acerto no evento que importa; a macro trata as duas classes por igual; a micro favorece a classe maior e, em duas classes, tende a igualar F1, precisão e recall (foi o que aconteceu no TCC do Ian). Reportar as três evita esconder um lado | 📚 Sokolova e Lapalme (2009), p. 430; Rolim (2024), p. 46 |
 | **Várias sementes, reportando média e desvio-padrão** | Um número só pode ser sorte | 📚 Vargas et al. (2019), seção 4.1, Regra 4 |
 | **Ablação do atalho de nível**: XGBoost só com desvio, assimetria, curtose e amplitude (12 features) | Na validação, normal e slugging vêm de poços diferentes; as estatísticas de nível podem ensinar "qual é o poço" em vez de "está oscilando" | 📚 Kapoor e Narayanan (2023) (correlação espúria) |
 | **Z-score + PCA só como exploração** | Marins usa antes do random forest; com árvores não é obrigatório; serve para olhar distribuições | 📚 Marins et al. (2021), seção 3.2; Hastie et al. (2009), Tabela 10.1 |
@@ -108,6 +109,6 @@ Decisões que são nossas e ainda não têm artigo que as sustente diretamente. 
 
 ## 🟡 Decisões em aberto (do Caio)
 
-1. **Como calcular o F1:** F1 da classe slugging (binário), média macro ou média micro. A micro favorece a classe maior e, num problema de duas classes, tende a igualar F1, precisão e recall, como aconteceu no TCC do Ian (Sokolova e Lapalme, 2009, p. 430; Rolim, 2024, p. 46).
+1. **Qual das três formas de F1 é a métrica principal** (todas serão reportadas, ver Fase 4).
 
 Referências citadas nas notas das fases que ainda **não têm fichamento** em `bibliografia/`: Han, Kamber e Pei (2011); Tariq et al. (2021); Di Meglio et al. (2012); Theyab (2018); Xu et al. (2023); Nair e Sarica (2018).

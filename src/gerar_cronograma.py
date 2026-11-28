@@ -154,7 +154,7 @@ ONDE_ESTAMOS = {
         "Variáveis de entrada: P-MON-CKP, P-TPT e T-JUS-CKP (P-PDG e ABER-CKP fora por vazamento de classe; T-TPT só em ablação).",
         "Rótulo por instância (não existe rótulo 103 de transição no subconjunto); split por instância, val e teste só com dado real.",
         "Scaler ajustado só no treino (importa para a LSTM; árvores do XGBoost não precisam de escala).",
-        "Métricas: F1 e PR-AUC (mais precisão, recall e matriz de confusão), em várias sementes.",
+        "Métricas: F1 reportado de três formas (classe slugging, macro e micro; qual é a principal está em aberto), PR-AUC, precisão, recall e matriz de confusão, em várias sementes.",
         "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
     ],
     "Próximos passos (em ordem)": [
