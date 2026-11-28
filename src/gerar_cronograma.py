@@ -74,6 +74,7 @@ PHASES = [
         "id": "4", "nome": "Modelos Baseline", "prazo": "em andamento",
         "sub": [
             ("Carregar as janelas no notebook 04 (xgboost instalado)", "done"),
+            ("Bibliografia aberta de cada etapa (levantada; Caio conferindo)", "doing"),
             ("Baseline burro (dummy): o piso de comparação", "todo"),
             ("XGBoost baseline (15 features estatísticas por janela)", "todo"),
             ("LSTM baseline (instalar TensorFlow; scaler train-only)", "todo"),
@@ -129,7 +130,7 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO: notebooks/04_baseline.ipynb já carrega as janelas (treino 79.021 / val 2.918 / teste 2.873). Em paralelo (fora do núcleo): resumo, pôster e apresentação do CIC 2026 entregues; texto do TCC no Overleaf (Latex UNESP)."
-META_IMEDIATA = "Fase 4: levantar a bibliografia aberta da metodologia; depois extrair as 15 features por janela, rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
+META_IMEDIATA = "Fase 4: conferir a bibliografia levantada; depois extrair as 15 features por janela, rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -137,7 +138,7 @@ ONDE_ESTAMOS = {
     "Fase atual": [
         "Fase 4 (Modelos Baseline) em andamento, começando pelo XGBoost.",
         "notebooks/04_baseline.ipynb tem só a célula que carrega as janelas (treino e validação).",
-        "Antes de codar: levantar bibliografia de acesso aberto para cada etapa da metodologia (pedido do Caio).",
+        "Bibliografia aberta da metodologia levantada em Obsidian_TCC/TCC/dossie-metodologico/Bibliografia da Metodologia - Fase 4 (Caio confere os itens antes de codar).",
     ],
     "Já concluído": [
         "Fase 0 (Setup): venv Python 3.13, repositório no GitHub, dataset 3W clonado; só classes 0 (Normal) e 3 (Severe Slugging).",
@@ -154,7 +155,7 @@ ONDE_ESTAMOS = {
         "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Bibliografia aberta que fundamente cada etapa (features por janela, XGBoost, LSTM, baseline dummy, F1/PR-AUC, desbalanceamento).",
+        "1. Caio conferir a bibliografia (itens 🔎 e o ESL ⚠️) e passar para o references.bib do Overleaf.",
         "2. Extrair 15 features por janela (média, desvio-padrão, mínimo, máximo e amplitude × 3 sensores).",
         "3. Baseline dummy (piso de comparação).",
         "4. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real.",
