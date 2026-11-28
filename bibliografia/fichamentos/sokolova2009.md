@@ -11,3 +11,4 @@
 ## O que sustenta no TCC
 
 - Seção 1: definições de precisão, recall e F-score; seção 3: tabela das medidas de desempenho para classificação.
+- p. 430: a média macro trata todas as classes igualmente; a micro favorece as classes maiores (importa para escolher como calcular o F1).

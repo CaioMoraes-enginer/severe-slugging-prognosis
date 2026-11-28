@@ -32,6 +32,7 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Desbalanceamento de classes | [johnson2019](fichamentos/johnson2019.md) | Aberto (CC BY 4.0) | ✅ |
 | Anti-vazamento (split e normalização) | [kapoor2023](fichamentos/kapoor2023.md) | Aberto (Cell Press; ler pelo PMC: PMC10499856) | ✅ |
 | Explicabilidade (SHAP) | [lundberg2017](fichamentos/lundberg2017.md) | Aberto (anais NeurIPS) | ✅ |
+| Apoio: TCC do mesmo grupo (orientador prof. Daniel) | [rolim2024](fichamentos/rolim2024.md) | Monografia de apoio (não substitui artigo) | ✅ |
 
 ## PDFs que ainda faltam baixar
 Nenhum: os 17 PDFs estão na pasta Bibliografias.

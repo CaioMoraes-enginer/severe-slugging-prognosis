@@ -76,6 +76,24 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 | **LSTM sobre a sequência da janela**, entrada 3D [amostras, passos, sensores], normalização ajustada só no treino | É a outra metodologia da comparação; lê a ordem dos dados | 📚 Hochreiter e Schmidhuber (1997), p. 1; Greff et al. (2017), p. 1; Karim et al. (2018), p. 1; Bayazitova et al. (2024), p. 13; Kapoor e Narayanan (2023), L1.2 |
 | **Ablações registradas para depois**: janela 15/30/60 min; normalização global × por instância × por poço; 2 × 3 sensores | Testar se as escolhas acima seguram quando mudadas | 📚 Turan e Jäschke (2021), p. 2 e 4 (janela como hiperparâmetro) |
 
+## Herança do TCC do Ian (Rolim, 2024, mesmo orientador)
+
+O TCC do Ian Ryuji Matsumoto Rolim (Engenharia Elétrica, FEG, 2024, orientador prof. Daniel) é a base de várias ideias deste trabalho. O que veio de lá, com a página:
+
+| O que herdamos | Página no TCC do Ian |
+|---|---|
+| Usar o **3W** com o **benchmark de Vargas (2019)** | p. 7, 8 e 42 |
+| **F1 como métrica principal**, com média e desvio-padrão entre rodadas | p. 7, 42 e 44 |
+| **Dummy** como piso de comparação | p. 40 |
+| **Janela deslizante** sobre a série (ele usou 180 observações) | p. 43 |
+| **Normalização com média e desvio-padrão só do treino** | p. 43 |
+| **Extração de características** por instância antes do modelo | p. 44 |
+| Referências de base: Vargas (2019), Meglio et al. (2012), Tariq et al. (2021), Theyab (2018), Pedregosa et al. (2011) | lista de referências |
+
+**O que é novo aqui:** o Ian **descartou as classes 3 e 4** porque elas só têm o período de anomalia, sem período normal antes (p. 42). **O severe slugging é justamente a classe 3.** Este TCC ocupa essa lacuna, e por isso precisou de outro desenho: rótulo por instância e comparação entre poços normais e com slugging. O Ian também não usou SHAP, LSTM nem XGBoost (usou Isolation Forest, One-Class SVM e Dummy); esses três vêm das referências próprias deste trabalho.
+
+**Ponto de atenção herdado:** no TCC do Ian, o F1 foi calculado com média **micro**, e por isso F1, precisão e recall saíram iguais (p. 46). A média micro favorece as classes maiores, enquanto a macro trata as classes por igual (Sokolova e Lapalme, 2009, p. 430). Aqui a forma de calcular o F1 precisa ser escolhida de propósito (ver decisão em aberto abaixo).
+
 ---
 
 ## ⚠️ O que ainda precisa de referência
@@ -87,5 +105,9 @@ Decisões que são nossas e ainda não têm artigo que as sustente diretamente. 
 3. Valor do passo de **60 s** (Fase 3; Marins usa passo fixo, mas de 50 amostras).
 4. Proporção do split **70/15/15** (Fase 3).
 5. Páginas a anotar no TCC do Rolim (2024): versões de biblioteca e regra de descarte (NaN > 10% ou coeficiente de variação < 1%).
+
+## 🟡 Decisões em aberto (do Caio)
+
+1. **Como calcular o F1:** F1 da classe slugging (binário), média macro ou média micro. A micro favorece a classe maior e, num problema de duas classes, tende a igualar F1, precisão e recall, como aconteceu no TCC do Ian (Sokolova e Lapalme, 2009, p. 430; Rolim, 2024, p. 46).
 
 Referências citadas nas notas das fases que ainda **não têm fichamento** em `bibliografia/`: Han, Kamber e Pei (2011); Tariq et al. (2021); Di Meglio et al. (2012); Theyab (2018); Xu et al. (2023); Nair e Sarica (2018).
