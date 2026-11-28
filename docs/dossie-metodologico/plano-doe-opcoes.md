@@ -15,7 +15,7 @@ Um parâmetro nosso (janela, passo, limiares, split) vira um **fator** do experi
 |---|---|---|
 | **Pergunta central** | Quais fatores têm efeito significativo e qual é a superfície de resposta? | Que configuração dá o melhor modelo com o orçamento de computação disponível? |
 | **Ferramentas** | Fatorial completo e fracionado, ANOVA, superfície de resposta (CCD, Box-Behnken); princípios de aleatorização, replicação e blocagem | Busca aleatória, importância (peso) de cada hiperparâmetro, análise de sensibilidade, testes não paramétricos para comparar modelos |
-| **Referências** | Montgomery e Runger, *Estatística Aplicada e Probabilidade para Engenheiros*, 7. ed. (LTC), caps. 13 e 14 (Minha Biblioteca); Lujan-Moreno et al. (2018), seções 2.1 e 2.2 | Bergstra e Bengio (2012), p. 1; Probst et al. (2019), p. 2; Bartz et al. (2023), p. 31 e 92; Demšar (2006), p. 1 e 8 |
+| **Referências** | Montgomery e Runger, *Estatística Aplicada e Probabilidade para Engenheiros*, 7. ed. (Rio de Janeiro: LTC, 2021), cap. 13 (p. 264) e cap. 14 (p. 283 a 329), na Minha Biblioteca; Lujan-Moreno et al. (2018), seções 2.1 e 2.2 | Bergstra e Bengio (2012), p. 1; Probst et al. (2019), p. 2; Bartz et al. (2023), p. 31 e 92; Demšar (2006), p. 1 e 8 |
 | **Ponto forte** | Mede efeito e interação de cada fator com significância estatística | Barato quando há muitos parâmetros; mostra que poucos importam |
 
 **A ponte entre as duas:** Lujan-Moreno, Howard, Rojas e Montgomery (2018) aplicam DOE clássico a hiperparâmetros de random forest: triagem com fatorial fracionado e ANOVA, fatorial completo para confirmar, e superfície de resposta para achar a melhor região (seções 1, 4.1 a 4.3).
@@ -51,6 +51,6 @@ Sortear configurações dentro das faixas, treinar, e medir o peso de cada fator
 - Comparação final XGBoost × LSTM com réplicas (sementes) e teste não paramétrico (Demšar, 2006), com a ressalva de que o artigo trata de vários conjuntos de dados.
 
 ## 5. O que falta antes de decidir
-1. ~~Livro de DOE clássico~~ **resolvido:** Montgomery e Runger, *Estatística Aplicada e Probabilidade para Engenheiros*, 7. ed. (LTC), na Minha Biblioteca. Pelo sumário, o cap. 14 cobre fatorial, 2^k, blocagem, fatorial fracionário 2^(k-p) e superfície de resposta. **Ainda não lido:** falta ler os trechos, anotar páginas, ano e cidade.
+1. ~~Livro de DOE clássico~~ **resolvido:** Montgomery e Runger, *Estatística Aplicada e Probabilidade para Engenheiros*, 7. ed. (LTC), na Minha Biblioteca. Pelo sumário, o cap. 14 cobre fatorial, 2^k, blocagem, fatorial fracionário 2^(k-p) e superfície de resposta. Sumário e ficha conferidos (Rio de Janeiro: LTC, 2021; cap. 14 nas p. 283 a 329). **Falta ler o conteúdo** das seções que forem usadas.
 2. Baixar o PDF do Lujan-Moreno et al. (2018), que é Elsevier.
 3. Escolher a opção (1, 2 ou 3), os fatores que entram e os níveis.
