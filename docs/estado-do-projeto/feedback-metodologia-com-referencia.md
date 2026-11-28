@@ -9,6 +9,8 @@ Caio (2026-11-28, emphatic): "metodologia científica não se discute". Every de
 
 **Why:** I proposed "15 features per window" (mean/std/min/max/amplitude) with no source; when checked, the literature (Marins et al. 2021, §3.1, on the same 3W) uses 9 specific statistics, so the plan changed. He wants to be able to defend every choice to the board.
 
+**His framing (2026-11-28):** each decision becomes an affirmation in the thesis; the board will ask "who said that?". Aim for three rungs: who said it (reference), who tested it (published experiment), who tested it again (independent replication). "I asked Claude/ChatGPT" is never a basis, so my own suggestions must always arrive with their sources.
+
 **How to apply:**
 - Before proposing a step, find the reference first; state it with section/page. If none exists, say so and search; never "I think".
 - **Every decision goes into `DECISOES.md` at the repo root** (Caio's single "why of everything" doc, 2026-11-28): decision/value, why, reference (📚 with page / 📊 own data / ⚠️ pending), where in code. Keep its "⚠️ ainda precisa de referência" list honest.

@@ -10,6 +10,8 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 
 *Última atualização: 28/11/2026.*
 
+> **Princípio (Caio):** cada decisão vira uma afirmação no TCC, e toda afirmação precisa responder "quem disse?". O ideal tem três degraus: **quem disse** (referência), **quem testou** (experimento publicado) e **quem testou de novo** (replicação por outro grupo). Exemplo: estatísticas por janela no 3W aparecem em Marins et al. (2021), Turan e Jäschke (2021) e Fernandes Jr. et al. (2024). "Perguntei a uma IA" nunca é fundamento.
+
 ---
 
 ## A pergunta do TCC e as duas metodologias
@@ -109,6 +111,6 @@ Decisões que são nossas e ainda não têm artigo que as sustente diretamente. 
 
 ## 🟡 Decisões em aberto (do Caio)
 
-1. **Qual das três formas de F1 é a métrica principal** (todas serão reportadas, ver Fase 4).
+1. **Qual das três formas de F1 é a métrica principal** (todas serão reportadas, ver Fase 4). Decidir na Fase 6 (avaliação), com os resultados na mão.
 
 Referências citadas nas notas das fases que ainda **não têm fichamento** em `bibliografia/`: Han, Kamber e Pei (2011); Tariq et al. (2021); Di Meglio et al. (2012); Theyab (2018); Xu et al. (2023); Nair e Sarica (2018).
