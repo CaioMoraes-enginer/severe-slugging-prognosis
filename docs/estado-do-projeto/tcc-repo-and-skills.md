@@ -15,6 +15,8 @@ Caio's undergraduate thesis (TCC): "Severe Slugging Prognosis in Offshore Oil We
 **GitHub repo:** https://github.com/CaioMoraes-enginer/severe-slugging-prognosis (**PUBLIC**, branch `master`). Local: `C:\Users\caiol\OneDrive\Desktop\PRH bolsa\1_Pesquisa_Oficial\Projeto\algoritmo`. Commits only as Caio, no Claude trailer (feedback-commits-caio-enginer). Because it is public: **never put Lomiens or other private material in it** (the errors mirror is filtered to TCC-only entries).
 
 **Repo layout:**
+- `DECISOES.md` (root): every methodology decision with value, why, reference and code location; update on every decision.
+- `bibliografia/` (root): `referencias.bib` + `fichamentos/` + generator; PDFs stay local in `PRH bolsa\Bibliografias`.
 - `results/cronograma.html` (from `src/gerar_cronograma.py`): "Onde estamos" panel, always complete ([feedback-cronograma-sempre-completo](feedback-cronograma-sempre-completo.md)).
 - `docs/README.md` index · `docs/briefing-mestre.md` (Caio's anchor doc) · `docs/dossie-metodologico/` (phase notes 0–3 + `bibliografia-metodologia-fase-4.md`) · `docs/estado-do-projeto/` (mirror of these memory files, TCC-only) · `docs/skills-pt/` (Portuguese skills) · `docs/saga-de-theo.md` · `docs/mapa-do-conhecimento.md`.
 - `.claude/skills/` (English skills Claude Code uses: tcc-slugging, tcc-caminhos, tcc-bibliografia, aprender-com-erros, saga-do-tcc). They load when the session runs in the repo folder (`Projeto\algoritmo`).

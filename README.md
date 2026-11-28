@@ -8,10 +8,12 @@ LSTM + XGBoost + SHAP sobre o dataset publico 3W da Petrobras
 
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-3W-0B7285)](https://github.com/petrobras/3W)
-[![Status](https://img.shields.io/badge/status-fase_3_concluida-E9C46A)](#estado-do-projeto)
+[![Status](https://img.shields.io/badge/status-fase_4_em_andamento-E9C46A)](#estado-do-projeto)
 [![License](https://img.shields.io/badge/code-MIT-176B4D)](LICENSE)
 
 </div>
+
+> **Por que cada decisão do TCC:** [`DECISOES.md`](DECISOES.md) · **Documentação completa:** [`docs/README.md`](docs/README.md) · **Bibliografia com página:** [`bibliografia/`](bibliografia/) · **Onde estamos:** [`results/cronograma.html`](results/cronograma.html)
 
 ## Visao geral
 

@@ -1,0 +1,91 @@
+# Decisões do TCC: o porquê de cada caminho
+
+Este é o documento único com **todas as decisões de método do TCC**: o que foi escolhido, o valor de cada parâmetro, por que, de onde vem o fundamento e onde está no código. Ele foi escrito para consulta rápida.
+
+- **Detalhe de cada fase:** [`docs/dossie-metodologico/`](docs/dossie-metodologico/)
+- **Referências com página:** [`bibliografia/fichamentos/`](bibliografia/fichamentos/) e [`bibliografia/referencias.bib`](bibliografia/referencias.bib)
+- **Onde estamos agora:** [`results/cronograma.html`](results/cronograma.html)
+
+**Como ler o fundamento:** 📚 = referência conferida na literatura (com seção ou página) · 📊 = resultado dos nossos próprios dados (EDA) · ⚠️ = decisão nossa que ainda precisa de referência (lista no fim).
+
+*Última atualização: 28/11/2026.*
+
+---
+
+## A pergunta do TCC e as duas metodologias
+
+| Decisão | Por quê | Fundamento |
+|---|---|---|
+| **Objetivo: prognóstico** (avisar antes) do severe slugging, e não só detecção | Os métodos usuais percebem o evento quando ele já começou | 📚 Vargas et al. (2019), seção 2.1: o prognóstico de uma instabilidade evita os efeitos negativos do evento mais severo em que ela pode se transformar |
+| **Comparar duas famílias de modelos: Gradient Boosting (XGBoost) × Deep Learning (LSTM)** | São dois jeitos diferentes de olhar a mesma janela. O **XGBoost** recebe um **resumo feito por nós** (estatísticas da janela) e decide com árvores. A **LSTM** lê a **sequência crua** e aprende sozinha o que importa. Comparar os dois responde se vale a pena o custo do deep learning neste problema | 📚 Árvores sobre features por janela no 3W: Marins et al. (2021), seção 3.1; Turan e Jäschke (2021), p. 2. Árvores costumam vencer redes em dados tabulares de porte médio: Grinsztajn et al. (2022), p. 1. LSTM lê sequências longas (mais de 1000 passos): Hochreiter e Schmidhuber (1997), p. 1; LSTM no próprio 3W: Bayazitova et al. (2024), p. 13 |
+| **SHAP para explicar cada alerta** | Num alerta de campo, o operador precisa saber **por que** o modelo avisou | 📚 Lundberg e Lee (2017), p. 1: valor de importância de cada feature para cada previsão |
+
+## Fase 0: dados e ambiente
+
+| Decisão (valor) | Por quê | Fundamento | Onde |
+|---|---|---|---|
+| **Base de dados: 3W, versão 2.0.0** (Petrobras) | Única base pública e realista de eventos indesejáveis em poços, com dados reais de sensores | 📚 Vargas et al. (2019); Vargas et al. (2026), p. 11 (1.119 instâncias reais) | `data/raw/3W` |
+| **Só as classes 0 (Normal) e 3 (Severe Slugging)** | É o objeto de estudo: separar operação normal de slugging | 📚 Vargas et al. (2019), seção 2.1 (descrição das classes) | `src/limpeza.py` |
+| **Ambiente travado** (venv Python 3.13 + `requirements.txt` com versões fixas) | Atualizações de biblioteca mudam resultados no mesmo dataset; travar garante reprodutibilidade | 📚 Rolim (2024), monografia do grupo (relata isso com o scikit-learn) ⚠️ página a anotar | `requirements.txt` |
+
+## Fase 1: o que os dados mostraram (e que guia o resto)
+
+| Achado | O que decidiu | Fundamento |
+|---|---|---|
+| A assinatura do slugging é a **oscilação** (desvio-padrão ~1 ordem de grandeza maior), não o nível da pressão | Usar estatísticas de variabilidade como pista principal | 📊 Fase 1 (figuras de desvio-padrão e amplitude); o desvio-padrão está entre as estatísticas de 📚 Marins et al. (2021), seção 3.1 |
+| **Período dominante ~41 min** (FFT + autocorrelação) | Janela de minutos, não de segundos (ver Fase 3) | 📊 Fase 1; 📚 Vargas et al. (2019), seção 2.1: periodicidade de 30, 45 ou 60 min |
+| **~97% do slugging real vem de um só poço (WELL-00014)** | Poço-foco WELL-00014 e poço-controle WELL-00001 (tem normal e 1 slugging) | 📊 Fase 1 (inventário por poço) |
+| **Não existe rótulo de transição 103** nas 700 instâncias | O prognóstico é feito entre instâncias inteiras (rótulo por instância) | 📊 Fase 1 (contagem de rótulos) |
+
+## Fase 2: limpeza
+
+| Decisão (valor) | Por quê | Fundamento | Onde |
+|---|---|---|---|
+| **P-PDG = 0 vira dado ausente** | Zero aqui é sensor de fundo desligado, não pressão nula | 📊 Fase 1 (P-PDG zerado em ~92% das gravações normais) | `src/limpeza.py` |
+| **Sensor congelado (valor igual por ≥ 60 s) vira ausente** e nunca é interpolado | O valor existe mas é falso; interpolar preservaria o defeito | 📚 Vargas et al. (2019), seção 1 (variáveis congeladas e NaN são dificuldade real do dado de poço) · ⚠️ o limiar de 60 s é nosso | `FROZEN_RUN = 60` |
+| **Só lacunas de até 30 s são interpoladas**; lacunas longas ficam vazias | Lacuna curta é falha de leitura; lacuna longa não tem informação para reconstruir | ⚠️ limiar de 30 s é nosso (corrigido e auditado em 17/07) | `interp_short_gaps()` |
+| **Variável com > 50% ausente numa instância fica indisponível nela** | Não se reconstrói uma variável que quase não existe | 📚 regra de descarte do benchmark adaptada de Rolim (2024) ⚠️ página a anotar | `AVAIL_MAX_NA = 50` |
+| **Sem reamostragem** (1 Hz mantido) e **sem normalização nesta fase** | Preservar o sinal; normalizar antes do split vaza informação do teste | 📚 Kapoor e Narayanan (2023), L1.2 | `src/limpeza.py` |
+
+## Fase 3: janelamento
+
+| Decisão (valor) | Por quê | Fundamento | Onde |
+|---|---|---|---|
+| **Janela (look-back) de 30 min = 1.800 amostras** | Cobre ~2/3 do ciclo de ~41 min: vê o começo da oscilação sem esperar o ciclo inteiro, o que serve para avisar antes. A janela de 5 h dos especialistas serve para confirmar, não para antecipar | 📚 Vargas et al. (2019), seção 2.1 (período de 30, 45 ou 60 min) e seção 2.3, Tabela 1 (5 h para confirmar); 📊 Fase 1 (~41 min). Tamanho de janela é hiperparâmetro: 📚 Turan e Jäschke (2021), p. 2 | `src/janelamento.py` (L = 1800) |
+| **Passo (stride) de 60 s** | Janelas a cada segundo seriam quase idênticas (redundância e otimismo); 60 s reduz isso sem perder a dinâmica de um ciclo de ~41 min | 📚 passo fixo de janela deslizante no 3W: Marins et al. (2021), seção 5 (50 amostras) · ⚠️ o valor 60 s é nosso | `src/janelamento.py` (stride = 60) |
+| **3 sensores: P-MON-CKP, P-TPT, T-JUS-CKP** | São os que estão vivos nas duas classes. P-PDG e ABER-CKP ficaram de fora porque a **presença** delas já denuncia a classe (vazamento); T-TPT só em ablação | 📊 Fase 2 (disponibilidade por classe); 📚 Kapoor e Narayanan (2023), L3 (correlação espúria) | `features` no `manifesto.json` |
+| **Rótulo por instância** (janela de instância de slugging = 1, normal = 0) | Não há transição normal → slugging dentro dos arquivos | 📊 Fase 1 (sem rótulo 103) | `src/janelamento.py` |
+| **Split por instância, 70/15/15, semente 42** | Janelas vizinhas da mesma instância são quase iguais; se caírem em treino e teste, o teste fica otimista | 📚 Kapoor e Narayanan (2023), L3.2 (não independência entre treino e teste) · ⚠️ proporção 70/15/15 é nossa | `src/janelamento.py` |
+| **Validação e teste só com dado real; simulado só no treino** | 87% das janelas de slugging são simuladas; avaliar nelas mediria o simulador, não o poço | 📊 Fase 3 (composição das janelas); 📚 Vargas et al. (2019), seção 4.1 (o benchmark separa cenários por origem real/simulada/desenhada) | `split real-no-teste` |
+| **Arrays salvos sem escala; normalização só no treino, na hora de modelar** | Ajustar a escala com dados de teste é vazamento | 📚 Kapoor e Narayanan (2023), L1.2; Rolim (2024), p. 43 | Fase 4 |
+
+## Fase 4: modelos baseline (decisões do Caio em 28/11/2026)
+
+| Decisão (valor) | Por quê | Fundamento |
+|---|---|---|
+| **Resumir cada janela em estatísticas para o XGBoost** | O XGBoost lê uma tabela, não uma sequência; "desvio-padrão da P-TPT" significa a mesma coisa em qualquer janela | 📚 Marins et al. (2021), seção 3.1; Turan e Jäschke (2021), p. 2; Fernandes Jr. et al. (2024), p. 1 |
+| **10 estatísticas por sensor = 30 features**: as 9 de Marins (média, desvio-padrão, assimetria, curtose, mínimo, máximo, mediana, Q1, Q3) **+ amplitude** | As 9 são o conjunto publicado no próprio 3W. A amplitude entra porque árvores não calculam a diferença entre duas colunas sozinhas e ela separou as classes na Fase 1 | 📚 Marins et al. (2021), seção 3.1; 📊 Fase 1 (amplitude) |
+| **Convenções de cálculo de Marins**: desvio com N − 1; assimetria e curtose pelos momentos da janela (curtose com −3); quartis por interpolação linear | Seguir quem já publicou o método, para ser comparável | 📚 Marins et al. (2021), seção 3.1 (equações) |
+| **Baseline dummy primeiro** | Piso de comparação: qualquer modelo precisa ganhar de quem chuta sem olhar o dado | 📚 Pedregosa et al. (2011), p. 2; Rolim (2024), p. 40 |
+| **XGBoost sem normalização** | Árvores só comparam com limiares; a escala não muda o resultado | 📚 Hastie et al. (2009), seção 10.7, Tabela 10.1, p. 351 |
+| **Peso maior para a classe minoritária** (`scale_pos_weight` = negativos / positivos), sem descartar janelas | Desbalanceamento se trata no modelo (aprendizagem sensível ao custo), não jogando dado fora | 📚 Johnson e Khoshgoftaar (2019), p. 1 |
+| **Métricas: F1 (principal), precisão, recall, PR-AUC e matriz de confusão** | F1 é a métrica do benchmark do 3W; com classes desbalanceadas a curva precisão-recall é mais informativa que a ROC | 📚 Vargas et al. (2019), seção 4.1, Regra 4; Sokolova e Lapalme (2009), seção 1; Saito e Rehmsmeier (2015), p. 1 |
+| **Várias sementes, reportando média e desvio-padrão** | Um número só pode ser sorte | 📚 Vargas et al. (2019), seção 4.1, Regra 4 |
+| **Ablação do atalho de nível**: XGBoost só com desvio, assimetria, curtose e amplitude (12 features) | Na validação, normal e slugging vêm de poços diferentes; as estatísticas de nível podem ensinar "qual é o poço" em vez de "está oscilando" | 📚 Kapoor e Narayanan (2023) (correlação espúria) |
+| **Z-score + PCA só como exploração** | Marins usa antes do random forest; com árvores não é obrigatório; serve para olhar distribuições | 📚 Marins et al. (2021), seção 3.2; Hastie et al. (2009), Tabela 10.1 |
+| **LSTM sobre a sequência da janela**, entrada 3D [amostras, passos, sensores], normalização ajustada só no treino | É a outra metodologia da comparação; lê a ordem dos dados | 📚 Hochreiter e Schmidhuber (1997), p. 1; Greff et al. (2017), p. 1; Karim et al. (2018), p. 1; Bayazitova et al. (2024), p. 13; Kapoor e Narayanan (2023), L1.2 |
+| **Ablações registradas para depois**: janela 15/30/60 min; normalização global × por instância × por poço; 2 × 3 sensores | Testar se as escolhas acima seguram quando mudadas | 📚 Turan e Jäschke (2021), p. 2 e 4 (janela como hiperparâmetro) |
+
+---
+
+## ⚠️ O que ainda precisa de referência
+
+Decisões que são nossas e ainda não têm artigo que as sustente diretamente. Pela regra do TCC, cada uma precisa de fundamento antes da defesa (ou de justificativa experimental, como uma ablação):
+
+1. Limiar de congelamento de **60 s** (Fase 2).
+2. Limiar de interpolação de **30 s** (Fase 2).
+3. Valor do passo de **60 s** (Fase 3; Marins usa passo fixo, mas de 50 amostras).
+4. Proporção do split **70/15/15** (Fase 3).
+5. Páginas a anotar no TCC do Rolim (2024): versões de biblioteca e regra de descarte (NaN > 10% ou coeficiente de variação < 1%).
+
+Referências citadas nas notas das fases que ainda **não têm fichamento** em `bibliografia/`: Han, Kamber e Pei (2011); Tariq et al. (2021); Di Meglio et al. (2012); Theyab (2018); Xu et al. (2023); Nair e Sarica (2018).

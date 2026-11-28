@@ -270,6 +270,17 @@ REFS = [
   doi="10.1016/j.patter.2023.100804", acesso="Aberto (Cell Press; ler pelo PMC: PMC10499856)", pdf="Kapoor_Narayanan_2023_leakage_Patterns.pdf",
   status="conferido",
   sustenta=["Taxonomia de vazamento: L1.2 pré-processamento feito com treino e teste juntos (base do scaler só no treino); L3.2 não independência entre treino e teste (base do split por instância); L3.1 vazamento temporal."]),
+ dict(key="lundberg2017", etapa="Explicabilidade (SHAP)",
+  bib="""@inproceedings{lundberg2017,
+  author    = {Lundberg, Scott M. and Lee, Su-In},
+  title     = {A Unified Approach to Interpreting Model Predictions},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  year      = {2017}
+}""",
+  abnt="LUNDBERG, S. M.; LEE, S.-I. A unified approach to interpreting model predictions. In: ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS, 30., 2017. **Proceedings** [...]. 2017.",
+  doi="(sem DOI; anais do NeurIPS)", acesso="Aberto (anais NeurIPS)", pdf="Lundberg_Lee_2017_SHAP_NeurIPS.pdf",
+  status="conferido",
+  sustenta=["p. 1: SHAP é uma estrutura unificada de explicação que atribui a cada feature um valor de importância para cada previsão (classe dos métodos de atribuição aditiva). Base para explicar por que o modelo deu cada alerta (Fase 7)."]),
 ]
 
 # referencias.bib
