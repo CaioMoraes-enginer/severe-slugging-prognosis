@@ -55,6 +55,14 @@ Montgomery e Runger (2021, p. 287): experimentos fatoriais são a **única** man
 
 O mesmo capítulo abre com um caso parecido com o nosso (p. 283): **7 fatores** dariam 2^7 = 128 testes, e um **fatorial fracionário** resolveu com 16 corridas (1/8). A p. 284 separa a fase **exploratória (screening)** da fase de **otimização**, as mesmas duas fases de Lujan-Moreno et al. (2018).
 
+## 7. Chutes iniciais (28/11/2026, ainda não decididos)
+- **Desenho:** opção 3 (meio-termo).
+- **Triagem:** fatorial fracionário em dois níveis com o **XGBoost** (barato) nos fatores de **dado e janela**: A janela, B passo, C limiar de congelamento, D limiar de interpolação, E sensores. Base: Montgomery e Runger (2021, p. 283, 284 e 287); Lujan-Moreno et al. (2018), seções 1 e 4.1.
+- **Fatores de modelo** (F conjunto de features, G normalização): ablação direta.
+- **Réplicas:** sementes, com média e desvio-padrão (Vargas et al., 2019, seção 4.1, Regra 4).
+- **Análise:** ANOVA dos efeitos principais e interações; os fatores que pesam vão para a fase de otimização (superfície de resposta), se valer o custo.
+- A configuração escolhida vai para a LSTM; a comparação final XGBoost × LSTM usa réplicas e teste não paramétrico (Demšar, 2006).
+
 ## 5. O que falta antes de decidir
 1. ~~Livro de DOE clássico~~ **resolvido:** Montgomery e Runger, *Estatística Aplicada e Probabilidade para Engenheiros*, 7. ed. (LTC), na Minha Biblioteca. Pelo sumário, o cap. 14 cobre fatorial, 2^k, blocagem, fatorial fracionário 2^(k-p) e superfície de resposta. Sumário e ficha conferidos (Rio de Janeiro: LTC, 2021; cap. 14 nas p. 283 a 329). **Falta ler o conteúdo** das seções que forem usadas.
 2. Baixar o PDF do Lujan-Moreno et al. (2018), que é Elsevier.

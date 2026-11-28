@@ -81,6 +81,10 @@ PHASES = [
             ("Exploração: z-score + PCA e distribuições das features (fora do texto principal)", "todo"),
             ("LSTM baseline (instalar TensorFlow; scaler train-only)", "todo"),
             ("Registrar F1/precisão/recall/PR-AUC em results", "todo"),
+            ("DOE: bibliografia de planejamento de experimentos (Montgomery e Runger 2021; Lujan-Moreno et al. 2018; Bergstra; Probst; Demšar; Bartz)", "done"),
+            ("DOE: escolher o desenho (opção 1 clássica, 2 ML ou 3 meio-termo), fatores e níveis", "todo"),
+            ("DOE: montar a matriz de testes e rodar a triagem (screening) com o XGBoost", "todo"),
+            ("DOE: ANOVA dos efeitos e interações; fixar os parâmetros nossos com base no resultado", "todo"),
         ],
     },
     {
@@ -162,7 +166,8 @@ ONDE_ESTAMOS = {
         "2. Baseline dummy (piso de comparação).",
         "3. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real; depois a ablação só com oscilação e forma.",
         "4. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",
-        "5. Rodar as ablações e registrar tudo em results/.",
+        "5. Análise do DOE (vai levar tempo): escolher o desenho, fatores e níveis em docs/dossie-metodologico/plano-doe-opcoes.md. Chutes iniciais: opção 3 (meio-termo), triagem fatorial fracionária com o XGBoost nos fatores de dado e janela (janela, passo, limiares de congelamento e interpolação, sensores), porque Montgomery e Runger (2021, p. 287) mostram que um fator de cada vez não enxerga interações; ablação direta nos fatores de modelo; config escolhida vai para a LSTM.",
+        "6. Rodar as ablações restantes e registrar tudo em results/.",
     ],
     "Pendências e pontos em aberto": [
         "Desenho do DOE para os parâmetros nossos (opções em docs/dossie-metodologico/plano-doe-opcoes.md): falta o livro do Montgomery e o PDF do Lujan-Moreno et al. (2018).",
