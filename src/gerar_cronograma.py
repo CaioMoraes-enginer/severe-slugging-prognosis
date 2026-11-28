@@ -138,7 +138,7 @@ ONDE_ESTAMOS = {
     "Fase atual": [
         "Fase 4 (Modelos Baseline) em andamento, começando pelo XGBoost.",
         "notebooks/04_baseline.ipynb tem só a célula que carrega as janelas (treino e validação).",
-        "Bibliografia aberta da metodologia levantada em Obsidian_TCC/TCC/dossie-metodologico/Bibliografia da Metodologia - Fase 4 (Caio confere os itens antes de codar).",
+        "Bibliografia da metodologia em docs/dossie-metodologico/bibliografia-metodologia-fase-4.md: Vargas 2019, Marins 2021, Sokolova 2009 e Kapoor 2023 já conferidos; faltam os de acesso aberto fora da Elsevier.",
     ],
     "Já concluído": [
         "Fase 0 (Setup): venv Python 3.13, repositório no GitHub, dataset 3W clonado; só classes 0 (Normal) e 3 (Severe Slugging).",
@@ -164,7 +164,6 @@ ONDE_ESTAMOS = {
     ],
     "Pendências e pontos em aberto": [
         "TensorFlow ainda não instalado no venv.",
-        "Dossiê da Fase 3, seção 2, ainda diz passo de ~10 s; o executado foi 60 s (corrigir o texto).",
         "Limitação de validade externa: praticamente um único poço real com slugging.",
         "Não há início de slugging dentro dos arquivos (sem rótulo 103): o prognóstico é por janela, com rótulo da instância.",
     ],
@@ -174,7 +173,7 @@ ONDE_ESTAMOS = {
     ],
     "Onde ficam as coisas": [
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
-        "Decisões e porquês: Obsidian_TCC/TCC/dossie-metodologico · Memória espelhada: docs/estado-do-projeto",
+        "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado): índice em docs/README.md · decisões e porquês em docs/dossie-metodologico · memória espelhada em docs/estado-do-projeto",
         "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",
     ],
 }
