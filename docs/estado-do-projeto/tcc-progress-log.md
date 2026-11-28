@@ -93,6 +93,12 @@ Before starting Phase 3, audited the cleaning **against the real data** (recompu
 
 **Core state unchanged:** Fases 0–3 done; **Fase 4 (baseline) is the next core step**. Cronograma refreshed (56%, foco → Fase 4). This side work does NOT alter the core cronograma scope (core pipeline only).
 
+## 📚 Bibliography in the repo + grounded Phase 4 plan (2026-11-28)
+
+- New repo folder `bibliografia/`: `referencias.bib` (17 refs) + `fichamentos/<key>.md` (ABNT, DOI, access, local PDF, what it supports with page) + README (PDFs stay local in `PRH bolsa\Bibliografias` because the repo is public and many are paywalled).
+- Downloaded 10 OA PDFs to `Bibliografias` (Chen 2016, Grinsztajn 2022, Greff 2017, Karim 2018, Pedregosa 2011, Saito 2015, Johnson 2019, Fernandes Jr 2024, Turan 2021, Vargas 2026) and verified claims with page numbers. **Still missing (Caio downloads):** Marins 2021 and Sokolova 2009 (Elsevier, CAPTCHA on PDF), Kapoor 2023 (PMC), Hastie 2009 ESL (authors' site), Hochreiter 1997 (MIT Press).
+- **Plan change grounded in literature:** XGBoost features = the **9 statistics of Marins et al. (2021) §3.1 per sensor** (mean, std, skewness, kurtosis, min, max, median, Q1, Q3) → 27 features, replacing my unsourced 15-feature idea. Full decision→reference table: `docs/dossie-metodologico/fase-4-baseline-plano.md`.
+
 ## 🗂️ Obsidian retired → repo is the single source (2026-11-28)
 
 Caio's decision: everything lives in the GitHub repo. Migrated all 47 vault files into `Projeto/algoritmo`: `docs/briefing-mestre.md`, `docs/saga-de-theo.md`, `docs/mapa-do-conhecimento.md`, `docs/dossie-metodologico/` (fases 0–3 + bibliografia), `docs/skills-pt/` (PT skills), `.claude/skills/` (EN skills), `docs/estado-do-projeto/` (TCC memory mirror, errors filtered to TCC-only because the repo is PUBLIC), `docs/README.md` index. Wikilinks converted to relative Markdown links. `tcc-caminhos` skill rewritten for the new layout. Dossier Fase 3: 30-min look-back now backed by Vargas 2019 §2.1 (periodicity 30/45/60 min) + ready sentence for the monograph; stride corrected to 60 s. Vault `Obsidian_TCC` sent to the Recycle Bin (recoverable). Bibliography for Phase 4 verified: Vargas 2019, Marins 2021, Sokolova 2009, Kapoor 2023 read in full via Caio's UNESP session ([reference-acesso-artigos-unesp](reference-acesso-artigos-unesp.md)).

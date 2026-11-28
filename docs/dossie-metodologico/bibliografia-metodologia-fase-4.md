@@ -4,6 +4,8 @@ tags: [tcc, metodologia, fase4, bibliografia]
 
 # Bibliografia da Metodologia (Fase 4: XGBoost, LSTM e avaliação)
 
+> **Versão de trabalho completa:** a pasta [`bibliografia/`](../../bibliografia/) na raiz do repo tem o BibTeX (`referencias.bib`) e um fichamento por referência, com página. Esta nota fica como visão por etapa.
+
 > **Revisada em 28/11/2026** (Vargas 2019, Marins 2021, Sokolova 2009 e Kapoor 2023 conferidos no ScienceDirect/PMC com o login da UNESP). Regra do Caio: **só artigo científico revisado por pares ou livro acadêmico**, com DOI, e que ele consiga abrir fácil.
 > **Como abrir:** 🟢 aberto na editora · 🟠 Elsevier/ScienceDirect (abre com o login da UNESP) · 🔵 PDF já na pasta `PRH bolsa/Bibliografias` · 🟣 editora paga que não é Elsevier: abrir pela **versão dos autores** indicada (mesmo artigo) ou pelo Google Acadêmico.
 > **Conferência:** ✅ trecho lido e página conferida · ⬜ falta conferir o trecho.

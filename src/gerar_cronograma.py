@@ -74,9 +74,9 @@ PHASES = [
         "id": "4", "nome": "Modelos Baseline", "prazo": "em andamento",
         "sub": [
             ("Carregar as janelas no notebook 04 (xgboost instalado)", "done"),
-            ("Bibliografia aberta de cada etapa (levantada; Caio conferindo)", "doing"),
+            ("Bibliografia de cada etapa (bibliografia/: BibTeX + fichamentos; 5 PDFs a baixar)", "doing"),
             ("Baseline burro (dummy): o piso de comparação", "todo"),
-            ("XGBoost baseline (15 features estatísticas por janela)", "todo"),
+            ("XGBoost baseline (9 estatísticas de Marins et al. 2021 × 3 sensores = 27 features)", "todo"),
             ("LSTM baseline (instalar TensorFlow; scaler train-only)", "todo"),
             ("Registrar F1/precisão/recall/PR-AUC em results", "todo"),
         ],
@@ -130,7 +130,7 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO: notebooks/04_baseline.ipynb já carrega as janelas (treino 79.021 / val 2.918 / teste 2.873). Em paralelo (fora do núcleo): resumo, pôster e apresentação do CIC 2026 entregues; texto do TCC no Overleaf (Latex UNESP)."
-META_IMEDIATA = "Fase 4: conferir a bibliografia levantada; depois extrair as 15 features por janela, rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
+META_IMEDIATA = "Fase 4: conferir a bibliografia levantada; depois extrair as 27 features por janela (9 estatísticas de Marins et al. 2021 × 3 sensores), rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -155,8 +155,8 @@ ONDE_ESTAMOS = {
         "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Caio conferir a bibliografia (só artigos revisados por pares e livros, com DOI; itens ⬜) e passar para o references.bib do Overleaf.",
-        "2. Extrair 15 features por janela (média, desvio-padrão, mínimo, máximo e amplitude × 3 sensores).",
+        "1. Baixar os 5 PDFs que faltam (Marins, Sokolova, Kapoor, Hastie, Hochreiter) e anotar a página do Hastie; BibTeX pronto em bibliografia/referencias.bib.",
+        "2. Extrair as 9 estatísticas de Marins et al. (2021) por sensor em cada janela (27 features). Plano fundamentado em docs/dossie-metodologico/fase-4-baseline-plano.md.",
         "3. Baseline dummy (piso de comparação).",
         "4. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real.",
         "5. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",

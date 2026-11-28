@@ -1,0 +1,16 @@
+# vargas2019
+
+**Citação (ABNT):** VARGAS, R. E. V. et al. A realistic and public dataset with rare undesirable real events in oil wells. **Journal of Petroleum Science and Engineering**, v. 181, 106223, 2019.
+
+- **DOI:** 10.1016/j.petrol.2019.106223 (https://doi.org/10.1016/j.petrol.2019.106223)
+- **Acesso:** Elsevier (login UNESP)
+- **PDF local:** `PRH bolsa/Bibliografias/A realistic and public dataset with rare undesirable real events in oil wells.pdf`
+- **Etapa da metodologia:** Dados (3W); janela; métricas
+- **Status:** ✅ conferido (trecho lido e página anotada)
+
+## O que sustenta no TCC
+
+- Seção 2.1, item 3: o severe slugging tem periodicidade bem definida, em torno de 30, 45 ou 60 min. Base do período medido (~41 min) e da janela de 30 min.
+- Seção 2.3, Tabela 1: janela de 5 h usada por especialistas para confirmar o severe slugging (confirmação, não antecipação).
+- Seção 4.1, Regra 4: calcular precisão, recall e F1 em cada rodada; apresentar média e desvio-padrão entre rodadas; F1 médio como métrica principal.
+- Seção 1: NaN e variáveis congeladas são dificuldades reais dos dados de poço (base da limpeza da Fase 2).
