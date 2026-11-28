@@ -37,27 +37,27 @@
     </style></head><body>
 <header>
   <h1>🗺️ Cronograma & Controle — TCC Severe Slugging</h1>
-  <p>Prognóstico de Intermitência Severa · Caio Leandro de Moraes · atualizado em 18/07/2026 00:17</p>
+  <p>Prognóstico de Intermitência Severa · Caio Leandro de Moraes · atualizado em 28/11/2026 01:24</p>
 </header>
 <div class="wrap">
 
   <div class="panel">
     <div class="ov">
-      <div class="big">56%</div>
+      <div class="big">55%</div>
       <div class="ovbar">
-        <div><b>Progresso geral</b> — 30 de 54 subetapas concluídas</div>
-        <div class="bar"><div class="fill" style="width:56%;background:#2a9d8f"></div></div>
+        <div><b>Progresso geral</b> — 31 de 56 subetapas concluídas</div>
+        <div class="bar"><div class="fill" style="width:55%;background:#2a9d8f"></div></div>
         <div class="legend">Legenda: <b style="color:#2a9d8f">✓ concluído</b> ·
           <b style="color:#e9a72c">▶ em andamento</b> · <b style="color:#adb5bd">○ a fazer</b></div>
       </div>
     </div>
-    <div class="foco">🎯 <b>Onde estamos (foco atual):</b> Fase 3 (Janelamento) CONCLUÍDA — arrays em data/processed (treino 79.021 / val 2.918 / teste 2.873; val+teste 100% real). Próximo: Fase 4 (baseline), em pausa a pedido.</div>
-    <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> Fase 4 — instalar TensorFlow+XGBoost; LSTM × XGBoost × baseline; rodar ablações (normalização 3-braços + 2×3 features); F1 + PR-AUC em várias sementes.</div>
+    <div class="foco">🎯 <b>Onde estamos (foco atual):</b> Fase 4 (Baseline) EM ANDAMENTO: notebooks/04_baseline.ipynb já carrega as janelas (treino 79.021 / val 2.918 / teste 2.873). Em paralelo (fora do núcleo): resumo, pôster e apresentação do CIC 2026 entregues; texto do TCC no Overleaf (Latex UNESP).</div>
+    <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> Fase 4: extrair as 15 features por janela, rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM.</div>
   </div>
 
   <div class="panel">
     <b>Trilha das fases</b>
-    <div class="trilha"><div class="node"><div class="dot" style="background:#2a9d8f">0</div><div class="nlbl">Preparação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">1</div><div class="nlbl">EDA</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">2</div><div class="nlbl">Limpeza</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">3</div><div class="nlbl">Janelamento</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">4</div><div class="nlbl">Modelos Baseline</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">5</div><div class="nlbl">Otimização</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">6</div><div class="nlbl">Avaliação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">7</div><div class="nlbl">Explicabilidade</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">8</div><div class="nlbl">Persona</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">9</div><div class="nlbl">Escrita e Defesa</div></div></div>
+    <div class="trilha"><div class="node"><div class="dot" style="background:#2a9d8f">0</div><div class="nlbl">Preparação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">1</div><div class="nlbl">EDA</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">2</div><div class="nlbl">Limpeza</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#2a9d8f">3</div><div class="nlbl">Janelamento</div></div><div class="line"></div><div class="node atual"><div class="dot" style="background:#e9a72c">4</div><div class="nlbl">Modelos Baseline</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">5</div><div class="nlbl">Otimização</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">6</div><div class="nlbl">Avaliação</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">7</div><div class="nlbl">Explicabilidade</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">8</div><div class="nlbl">Persona</div></div><div class="line"></div><div class="node"><div class="dot" style="background:#adb5bd">9</div><div class="nlbl">Escrita e Defesa</div></div></div>
   </div>
 
   
@@ -105,15 +105,15 @@
           <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Look-back 30 min (1800) + stride 60 s definidos</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Rótulo por instância (sem 103 → entre instâncias)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Features núcleo: P-MON-CKP + P-TPT + T-JUS-CKP</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Split honesto real-no-teste (val/test 100% real; sim → treino)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Arrays SEM escala (scaler adiado p/ Fase 4, train-only)</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Salvar X/y + manifesto em data/processed</li><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Ablações registradas: normalização 3-braços + 2×3 features</li></ul>
         </div>
 
-        <div class="card todo">
+        <div class="card doing">
           <div class="chead">
-            <div class="badge" style="background:#adb5bd">○</div>
+            <div class="badge" style="background:#e9a72c">▶</div>
             <div class="ctitle"><b>Fase 4 — Modelos Baseline</b>
-              <span class="prazo">a iniciar</span></div>
-            <div class="cpct">0%</div>
+              <span class="prazo">em andamento</span></div>
+            <div class="cpct">20%</div>
           </div>
-          <div class="bar"><div class="fill" style="width:0%;background:#adb5bd"></div></div>
-          <ul class="subs"><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> LSTM baseline</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> XGBoost baseline (features estatísticas)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Registrar F1/precisão/recall em results</li></ul>
+          <div class="bar"><div class="fill" style="width:20%;background:#e9a72c"></div></div>
+          <ul class="subs"><li class="s-done"><span class="mk" style="color:#2a9d8f">✓</span> Carregar as janelas no notebook 04 (xgboost instalado)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Baseline burro (dummy): o piso de comparação</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> XGBoost baseline (15 features estatísticas por janela)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> LSTM baseline (instalar TensorFlow; scaler train-only)</li><li class="s-todo"><span class="mk" style="color:#adb5bd">○</span> Registrar F1/precisão/recall/PR-AUC em results</li></ul>
         </div>
 
         <div class="card todo">

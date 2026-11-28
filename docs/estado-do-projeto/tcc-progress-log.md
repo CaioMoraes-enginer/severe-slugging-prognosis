@@ -1,0 +1,152 @@
+---
+name: tcc-progress-log
+description: "Phase-by-phase progress log of Caio's TCC — update at the end of each phase"
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: fc351289-3106-4221-9644-f63ed759e6f4
+  modified: 2026-11-28T04:24:10.228Z
+---
+
+Progress log for the 8-phase roadmap (see [[tcc-repo-and-skills]] for repo/paths). Update at the end of each phase per [[feedback-log-phase-progress]].
+
+## ⭐ PROJECT DIRECTION (decided 2026-07-04) — read first
+
+The thesis pivoted from the "simple" approach (many wells + normalization + test on unseen wells) to a **deep single-well study + generalizable characteristic ("persona")**:
+- **Focus well:** WELL-00014 (data-rich slugging, ~97% of real slugging). **Control well:** WELL-00001 (has BOTH normal and 1 slugging → within-well contrast).
+- **Two pillars:** (1) the **predictive algorithm** (LSTM vs XGBoost, prognosis + lead time); (2) distill a generalizable **"persona" of a slugging-prone well** — a transferable risk *fingerprint* (pressure regime, gradients, `ABER-CKP`/choke opening, variability), argued via SHAP physical coherence + WELL-00001 + simulated instances. Deliver **"antes × depois" (before/after) graphics** of the signature.
+- **Explicitly OUT of scope (user decision):** OLGA/simulating new cases, building/proving a mitigation ("zerar"). Mitigation/bench experiment = **future work** for someone else.
+- **Honest framing:** with 1 real slugging well the persona is a *validated hypothesis*, not proof; that's the main external-validity limitation (see report Parte 2). Even 3W 2.0.0 (2025, 42 wells) still has only 32 real slugging instances — field-wide constraint, defensible.
+- **Cronograma updated (commit `bd7d404`):** now 10 phases (0–9), 51 subetapas. New **Phase 8 = "Persona do Poço Propenso & Generalização"**; Escrita = Phase 9 (+ future-work bench). Reframed away from leave-one-well-out/unseen-wells language.
+- **Base docs ALIGNED (2026-07-04):** rewrote `metodologia_fases.md` (PT Obsidian + EN .claude) to the new 10-phase direction; updated `tcc-slugging/SKILL.md` profile + principle #2 (PT + EN); added a "🔀 Atualização de direção" block to `00 - Briefing Mestre.md.md` and fixed its conflicting bullets (objective, validation decision, look-back → minutes–hours). The step-by-step base of truth = `results/cronograma.html` + `metodologia_fases.md`.
+
+## 🔎 Key EDA findings feeding cleaning (Phase 2) — growing list
+
+Caio is exploring the report graph-by-graph and accumulating conclusions in the report's **"P2.4 — Observações da exploração"** (a living list) so Phase 2 cleaning uses the right routes (cleaning wrong = bad final result).
+- **P-PDG is a leakage trap:** dead/frozen at 0 in ~92% of real NORMAL recordings (downhole gauge left off — replacement needs pulling the production column), but alive in slugging (mostly simulated + WELL-00014, ~1% frozen). Using P-PDG teaches the model real-vs-simulated, not physics. → Phase 2: detect frozen (rolling std ~0), treat P-PDG=0 as **missing** (don't interpolate as real), don't use P-PDG where it's dead (e.g. WELL-00001).
+- **Missing (NaN):** class 0 has high NaN in P-MON-CKP (~45%) and T-JUS-CKP (~49%); class 3 almost none. The class asymmetry is itself a provenance-confound to watch.
+- **Reliable variables in BOTH classes:** P-TPT, P-MON-CKP, T-TPT, T-JUS-CKP.
+
+## 📚 Literature brain — 9 slugging papers synthesized (2026-07-04)
+
+Read 9 papers (in `Downloads`) → new skill reference **`metodos_slugging_literatura.md`** (PT Obsidian + EN .claude), linked from tcc-slugging SKILL guide + tcc-bibliografia. Key:
+- **Works (data-driven):** Bayazitova (2024) LSTM+**GRU**+Genetic-Algorithm on 3W → **F1 0.97** (2 stacked GRU) — validates LSTM, suggests trying GRU + GA. De Maman (2024) unsupervised **GTM>SOM** early detection. Xu (2023) **signal selection** + PCA + early liquid-accumulation stage (90% @37.2s). Casolo (2022) **TDA** (Takens+persistent homology) on pressure → topological features.
+- **Doesn't work well:** model-based needs unavailable data (Pedersen 2017 → justifies data-driven); anti-slug control lacks robustness + cuts production (→ mitigation = future work); **PDG is literature's best anti-slug signal but is dead in 3W real wells** (our finding — tension to state).
+- **Persona physics:** **Bøe (1981) criterion** (riser-base pressure-rise vs pipeline gas-compression) physically grounds our **gradient features** (P-PDG−P-TPT). Prone regime = low flow / declining pressure (late-life).
+- **Mitigation (future work):** controlled choking (→ our ABER-CKP), gas lift, flow conditioners, foam lift, intelligent control/IoT.
+- **Caveat:** literature's high F1 (0.97/0.95) is aggregate detection across all classes — not directly comparable to our slugging prognosis.
+
+## 🔍 Graph audit + cleaning route (2026-07-04, end of day) — Phase 1 closing
+
+Full sweep of all 21 figs with Caio. **Approved:** f10 autocorr (1st peak ~38 min, independently confirms ~41 min FFT period), f14 crescendo (say it's SIMULATED), **f16 amplitude real≈simulated within class 3 (~10^6.42 vs ~10^6.47) → legitimizes simulated as reinforcement**, f15/f20/f21 ok.
+**Flagged — fix before reuse (4 figs):**
+- **f09 espectro:** per-curve max-normalization + full band hides the slugging peak (Normal sits ABOVE slugging); fix = zoom 0–10 cycles/h.
+- **f11 detector:** class 0 invisible (squeezed near 0); fix = log-x or density.
+- **f12 propagação:** median −226 s with "fundo→superfície" title; for a ~40 min periodic signal the xcorr lag is **ambiguous modulo the period** (−226 s ≡ +2174 s) → present as |defasagem| with caveat, no direction claim (error #5 recurring in a fig).
+- **f13 correlação:** concatenates samples across 15 wells → ecological-correlation trap (measures across-well level co-variation, not within-instance dynamics); the fig even contradicts its caption (P-PDG↔P-TPT 0.69 normal vs 0.49 slugging). Fix = per-instance corr then average per class.
+
+**Phase 2 cleaning route (REVISED final, start next session):**
+1. **Scope:** classes 0+3 only; wells WELL-00014 (focus) + WELL-00001 (control) + all simulated; keep **per-instance file separation** (never concatenate wells — f13 lesson) and **no resampling** (keep 1 Hz).
+2. **Core vars:** P-TPT, P-MON-CKP, T-TPT, T-JUS-CKP (+ ABER-CKP as context). **Availability is PER-INSTANCE:** if a var is ~100% missing in an instance (e.g. P-MON-CKP/T-JUS-CKP in many class-0 wells), mark it unavailable for that instance — do NOT interpolate a fully-missing variable.
+3. **P-PDG:** treat 0/frozen as **missing** (dead sensor, not data); usable only where alive (WELL-00014, simulated). Never a default feature.
+4. **NaN:** interpolate only short gaps (<30 s, linear/time); longer gaps stay NaN (windowing will skip them in Phase 3); never interpolate frozen stretches.
+5. **Frozen:** detect rolling std <1e-9 over 60 s → mark as missing; log per-instance frozen % for the report.
+6. **Normalization: NOT here** — per-well scaling is fit train-only in Phase 3 (leakage rule).
+7. **Output:** clean parquets in `data/interim/limpo/` keeping columns + added `poco_id`, `origem` (REAL/SIMULADO) and `class`; plus a cleaning summary CSV (what was dropped/marked, per instance) for the report.
+**Tomorrow's checklist (in order):** (a) fix the 4 flagged figs (f09 zoom, f11 log-x, f12 |lag|+caveat, f13 per-instance corr) + add P2.4 obs; (b) create `02_limpeza.ipynb` + `src/limpeza.py` implementing the route above; (c) run on the scoped instances, generate cleaning summary; (d) log Phase 2 progress in memory + cronograma + commit.
+
+## ✅ Phase 1 figs fixed + Phase 2 (Cleaning) DONE (2026-07-04, autonomous run)
+
+**4 flagged figs corrected** (`gerar_relatorio.py`, report regenerated): f09 zoom 0–10 cycles/h (slugging peak at ~1.4 c/h ≈ 43 min now visible; confirms the period); f11 → log boxplot (Normal was invisible); f12 → |lag| magnitude with periodicity caveat (no direction claim); f13 → **per-instance** correlation (not concatenated). f13 fix flipped the story correctly: **within slugging, P-PDG↔P-TPT = 0.95** (bottom/seabed oscillate together), weak in normal → grounds the P-PDG−P-TPT gradient. Added P2.4 obs #6.
+
+**Phase 2 Cleaning executed** — `src/limpeza.py` + `notebooks/02_limpeza.ipynb`, output `data/interim/limpo/` (199 clean parquets) + `results/eda/limpeza_sumario.csv`. Route: P-PDG=0/frozen→missing, NaN only short gaps <30 s, per-instance availability, **NO normalization** (Phase 3, train-only). **Key result — variable availability after cleaning:** P-MON-CKP & T-JUS-CKP 100%, P-TPT 97%, T-TPT 87% → **reliable core**; **P-PDG only 53%** (use only where alive); **ABER-CKP only 16% → the choke lever the persona wanted is RARELY recorded in the 3W** (persona can't lean on it; note for Phase 8 + future-work framing). Scope realized: class0 REAL 93 (WELL-00001), class3 REAL 32 (WELL-00014+WELL-00001), class3 SIM 74.
+
+**NEXT = Phase 3 (Windowing):** look-back ~15/30/60 min, H>0, split WELL-00014 focus + WELL-00001 control + simulated, scaler fit train-only, save X/y to `data/processed`. Read the clean data from `data/interim/limpo/`.
+
+## 🔧 Phase 2 cleaning — audited & corrected (2026-07-17)
+
+Before starting Phase 3, audited the cleaning **against the real data** (recomputed availability from `limpeza_sumario.csv`; all numbers matched the dossier; structure sound: DatetimeIndex, labels, metadata). Found **one real deviation** and fixed it; plus a modeling caution for Phase 3.
+- **Bug (error #15):** the NaN step used `interpolate(method="time", limit=30, limit_area="inside")`. pandas' `limit=n` fills the **first n points of ANY gap** (incl. long gaps and just-masked frozen runs) → fabricated the first ~30 s of every long/frozen stretch, violating the documented rules ("long gaps stay NaN"; "frozen never interpolated"). Magnitude: **39,150 pts = 0.094%** of 41.7 M (worst: P-TPT/T-TPT class 0, P-MON-CKP simulated). No fake slugging signature, no provenance leak.
+- **Fix (verified):** new `interp_short_gaps()` in `src/limpeza.py` — interpolate `inside` then restore NaN where the original NaN-run > 30 s, so only gaps whose **total length ≤ 30 s** are filled. Re-ran the 199 parquets → **199/199 exact NaN pattern, 0 fabricated**; **variable availability unchanged** (P-MON-CKP/T-JUS-CKP 100%, P-TPT 97%, T-TPT 87%, P-PDG 53%, ABER-CKP 16%). Logged in [[feedback-erros-a-evitar]] #15 + dossier `Fase 2 - Limpeza` §8.
+- **⚠️ Phase 3 caution (not a bug, a data property):** variable **availability correlates with class** (P-PDG 0%×99%, ABER-CKP 0%×29%, T-TPT 72%×100% for class 0×3). Presence itself leaks provenance → **safe input core = P-MON-CKP, T-JUS-CKP, P-TPT** (all ≥93% both classes); **T-TPT only in ablation**; **P-PDG & ABER-CKP not as raw features**. Also confirmed: dropping instances that lack a feature would be class-biased → prefer the always-available core over dropping.
+- **Phase 3 windowing decisions proposed (pending Caio's OK):** look-back 30 min, stride ~10 s, label = instance-level (no label 103 → no intra-file onset), split **by instance** stratified by (class, origem), scaler fit train-only, output to `data/processed`. New saga chapter for Phase 3 is the "Janelamento" teaser. Also created a ludic story overview `A Saga de Théo.md` + skill `saga-do-tcc` (2026-07-17). **Full design rationale for Phase 3 (look-back=30min why, stride, the 29-column variable-selection triage with aggregate NA% per class, why only P-MON-CKP/T-JUS-CKP/P-TPT survive the anti-leakage filter, label & split) saved for the Methodology chapter in dossier `Fase 3 - Janelamento (decisoes de projeto)`** — user asked to preserve all this reasoning + the "why" of each choice for the monograph text.
+
+## ✅ Phase 3 — Windowing — DONE (2026-07-17)
+
+`src/janelamento.py` → `data/processed/janelas_L1800_s60_3feat/` (X/y `.npy` + `meta_*.csv` + `manifesto.json`). Params: **look-back 1800 (30 min), stride 60 s, features [P-MON-CKP, P-TPT, T-JUS-CKP], label per instance (class 3→1, 0→0), seed 42.** Arrays UNSCALED (scaler is Phase-4 train-only), float32, **0 NaN** (verified).
+- **Two discoveries in the dry-run (verified in data):** (1) **slugging is the MAJORITY** window class (~0.11:1 Normal:Slug, i.e. ~9× more slugging) — opposite of the earlier Parte-2 estimate; driven by long simulated instances + normal windows lost to frozen P-TPT. (2) **87% of slugging windows are SIMULATED** (only ~13% real, WELL-00014). (3) requiring P-TPT cuts normal windows 27,726→8,128 (−70%).
+- **Split = "real-no-teste" (honest):** val + test are **100% REAL** (WELL-00014 slug + WELL-00001 normal, split by instance 70/15/15); **all simulated + the 1 WELL-00001 slug → train** (augmentation/pre-train). Result: **train 79,021 (93.6% pos)**, **val 2,918 (53.8% pos, all real)**, **test 2,873 (43.4% pos, all real)**. Headline metric will be on real data.
+- **Registered ablations for Phase 4:** (a) **normalization 3-arm** — global (default/hypothesis-best) × per-instance (shape-vs-amplitude) × per-well (pre-registered to fail: 1 normal well + lumped SIMULATED → ill-posed; "a negative result is still a result" per user, for the defense argument); (b) **2-feature `{P-MON-CKP,T-JUS-CKP}` × 3-feature `{+P-TPT}`** (recovers normal windows vs more physics). Imbalance handled at model level (class weight/threshold + PR-AUC), never by dropping slugging.
+- **Heads-up:** `data/processed` (~1.8 GB, X_train 1.7 GB) is gitignored but lives under OneDrive → syncs. Full rationale saved in dossier `Fase 3 - Janelamento (decisoes de projeto)` §3.5/§5/§6.
+
+**NEXT = Phase 4 (Baseline):** install TensorFlow + XGBoost; build LSTM (sequence) + XGBoost (window features) + dummy baseline; run the normalization ablation + 2×3-feature ablation; metrics F1 + PR-AUC + precision/recall over multiple seeds. Read arrays from `data/processed/janelas_L1800_s60_3feat/`.
+
+## 🧾 Side work + Phase 4 kickoff (2026-08-25)
+
+**Phase 4 started (paused mid-way):** created `notebooks/04_baseline.ipynb`. Installed **xgboost** in the venv (this IS a modeling dep → should be added to `requirements.txt`; TensorFlow still not installed). Loaded the arrays, extracted **15 window features** (mean/std/min/max/amplitude × 3 vars) with `features_janela()`, and prepared (not yet run) the **dummy baseline** + **XGBoost** (scale_pos_weight = neg/pos, threshold 0.5) + a reusable `avalia()` metrics helper (F1, precisão, recall, PR-AUC, matriz). **Immediate next action:** run those cells to get the first real F1/PR-AUC on the real val set, then LSTM. Teaching note: trees are scale-invariant → XGBoost skips the scaler; the scaler ablation matters for the LSTM.
+
+**CIC 2026 (parallel, out of core cronograma):** built and delivered the **resumo** (DOCX from the official CIC template, with figures + PRH-ANP logo footer) and the **pôster** (PPTX 90×120 cm, spec-compliant: título ~66, autores/seções 60, texto 42; 4 framed images with "fonte: autoria própria"; symmetric columns; cut whole sentences to fit, never images). New poster figures in `results/reports/figs/`: `figura1_cic` (assinatura std P-TPT/P-MON-CKP), `figura2_metodo` (sliding window on real signal), `figura_periodo` (period histogram, median 41 min), `figura_fluxograma` (pipeline flowchart), `prh_extraida_1_Im1.jpg` (PRH logo extracted from the PRH plan PDF). Built the poster via a **PIL-Calibri preview** (renders an image I can actually see) since PPTX can't be rendered here — this is the reliable way to lay out posters. Utility installs (NOT modeling deps, keep out of requirements): python-docx, python-pptx, pymupdf, pillow.
+
+**TCC text on Overleaf:** the LaTeX monograph (`Texto_TCC/main.tex`, class **abntex2**, bibtex `references.bib`, local `pacoteBasico.sty`) was uploaded to **Latex UNESP** (Overleaf CE, `latex.unesp.br`) as project **TCC_Texto_Overleaf** from a clean zip (sources minus build artifacts). This is now the home for Phase 9 writing; feed chapters from `TCC/dossie-metodologico/`.
+
+**New standing rules this session (see feedback memories):** no em-dashes/hyphen-connectors in prose written for Caio ([[feedback-estilo-texto]]); every code block fully line-commented ([[feedback-codigo-comentado]]); error #17 logged (period ~41 min is legit — narrow FFT band 1–60 min + autocorrelation; a wider band picks a slower ~70 min envelope; reproduce the ORIGINAL method before contesting a validated number).
+
+**Core state unchanged:** Fases 0–3 done; **Fase 4 (baseline) is the next core step**. Cronograma refreshed (56%, foco → Fase 4). This side work does NOT alter the core cronograma scope (core pipeline only).
+
+## 📍 Resume point (2026-11-28)
+
+- **CIC 2026 oral deck delivered (Nov 2026):** 11-slide pitch-style PPTX on the official 2ª-fase template (`Downloads\Apresentacao_CIC2026.pptx`), sections Introdução/Objetivo/Metodologia/Resultados/Conclusão, AI-generated pixel-art figures (sensors, slugging cycle), FAPESP + PRH as funders. Caio wants **technical/formal wording** on slides (no slang like "trapaça", "bola de cristal").
+- **Correction:** `notebooks/04_baseline.ipynb` actually has **only the loading cell** (loads X/y train+val). The `features_janela()` / `avalia()` / dummy / XGBoost cells were NOT saved there; Caio builds them manually (line-commented code, step by step).
+- xgboost 3.3.0 in venv and now in `requirements.txt`; TensorFlow still not installed.
+- Cronograma updated: Phase 4 "em andamento" (31/56 = 55%).
+- **NEXT:** in notebook 04: (1) 15 features per window, (2) dummy baseline, (3) XGBoost → F1/PR-AUC on real val; then TensorFlow + LSTM.
+- Dossier `Fase 3` §2 still says stride ~10 s but execution used **60 s** (stale line; offered to fix).
+
+**Methodological dossier (2026-07-04):** detailed write-up of how each phase was done, for Caio's monograph Ch. 3 (Methodology) + Ch. 4 (Results) + literature review. Lives in the Obsidian vault at `TCC/dossie-metodologico/` (index + `Fase 0/1/2` notes, PT, with bibliography wikilinks). Linked from the MOC. When new phases finish, add a `Fase N` note there too.
+
+## Phase 0 — Setup — ✅ COMPLETE (2026-07-03)
+
+**What / how:**
+- Created project scaffold at `Projeto\algoritmo` (renamed from `tcc-slugging`): `data/{raw,interim,processed}`, `notebooks`, `src`, `models`, `results`, `docs`.
+- `venv` with **Python 3.13.4**; installed pandas, numpy, pyarrow, scikit-learn, matplotlib, seaborn, jupyter. **TensorFlow and XGBoost intentionally NOT installed yet** (later phases).
+- Pinned `requirements.txt` (113 deps), `.gitignore` (ignores venv, data/{raw,interim,processed}, models, *.pkl/*.h5/*.parquet), English README + `docs/METHODOLOGY.md`.
+- Cloned 3W dataset (**shallow, --depth 1**) into `algoritmo\data\raw\3W`; classes live in `data\raw\3W\dataset\{0..8}`.
+- **Inventory:** class 0 (Normal) = **594** .parquet; class 3 (Severe Slugging) = **106** .parquet. (Only 0 and 3 are used.)
+- Git repo pushed private: https://github.com/CaioMoraes-enginer/severe-slugging-prognosis (branch `master`, 2 commits).
+- Also: translated the `.claude/skills` copies to English (Obsidian keeps Portuguese backup).
+
+## Phase 1 — EDA — 🟡 GROUNDWORK DONE (2026-07-03); behavioral analysis pending (Caio does it in the notebook)
+
+**What / how:** Built the EDA toolkit and generated data + plots so Caio can do the behavioral analysis. Committed + pushed (commit `1623144`).
+- `src/eda_utils.py` — loaders, filename→(origin,well) parser, `build_inventory()`, `summarize()`, plot helpers.
+- `src/gerar_eda.py` — generates CSVs + PNGs (run with `python src/gerar_eda.py` from project root, inside venv).
+- `notebooks/01_exploracao.ipynb` — the notebook Caio opens to finish the analysis (has the 6 EDA questions to fill in).
+- Outputs in `results/eda/`: `inventario_instancias.csv`, `resumo_por_classe_origem.csv`, `resumo_na_por_variavel.csv`, and `figuras/01..05*.png`.
+
+**Key findings (current downloaded 3W version):**
+- **Schema changed vs. old refs:** parquet has **29 columns** (not 10), index `timestamp` @1 Hz, plus `class` AND `state` (Int16); `<NA>` = unlabeled. `T-JUS-CKGL` no longer present.
+- **Reliable core vars for slugging** (≈0.1% NaN in class 3, present in 106/106): `P-PDG`, `P-TPT`, `P-MON-CKP`, `T-TPT`, `T-JUS-CKP`. Class 0 has high NaN: P-MON-CKP 44.8%, T-JUS-CKP 49.3%, P-PDG 23.3%.
+- **Counts:** class 0 = 594 REAL, **9 wells** (WELL-00001..08, 00019), mean 5.69 h. Class 3 = **32 REAL** (wells WELL-00001, WELL-00014) + **74 SIMULATED** (mean 16 h). Only 2 real wells have slugging → limits leave-one-well-out on real data.
+- **⚠️ CRITICAL for prognosis:** **0 of 700** instances contain the transient label `103`. Class-3 files are all steady `3`; class-0 all `0`/NA. There is **no within-file normal→slugging onset** in this subset → the sliding-window "predict future slugging" framing must be reconsidered in Phase 3 (e.g., predict onset across whole-instance labels, or source transitions differently). Flag this to Caio.
+- Normal (class 0) `P-TPT` looks quantized/stepwise → likely frozen-sensor artifacts (Phase 2 concern).
+
+**Deep characterization report (2026-07-03):** `src/gerar_relatorio.py` → self-contained HTML at `results/reports/relatorio_caracterizacao.html` (child-friendly PT, 14 figures embedded base64, also in `results/reports/figs/`). Per-instance metrics saved to `results/eda/caracterizacao_instancias.csv`. Committed `2c0da34`, pushed.
+- **Quantitative findings:** dominant slugging period **≈41 min** (via FFT); pressure oscillation amplitude & std far higher than normal (the "signature"); sensor propagation lag P-PDG→P-MON-CKP **≈226 s** (cross-correlation); a **5-min rolling-window CV already separates** normal vs slugging (validates sliding-window). Class 0 has notable missing/frozen data in P-MON-CKP & T-JUS-CKP.
+
+**Bibliography grounding (2026-07-03):** read the 4 base PDFs in `PRH bolsa\Bibliografias` (see [[tcc-bibliografia]]). Key: Ian/Prof. Daniel (2024) uses the same 3W with Isolation Forest/OC-SVM/Dummy — **F1 baselines** IF 0.697, OC-SVM-RBF 0.546, Dummy 0.500 (Vargas IF 0.727; Junior IF 0.701); 180-obs window; tsfresh features; **discards classes 3 & 4** for lacking a normal period (confirms our label-103 finding). Silva et al. (2024) LOF on 3W 2.0, F1 0.951 avg (detection, all classes — not directly comparable). Tariq (2021) = ML-in-O&G review (generalization/overfitting/interpretability lessons). Report HTML now has section 9 (literature) + section 10 (progress log). Committed `19fa9fe`, pushed. **Note:** installed `pypdf` in venv for PDF text extraction (NOT in requirements.txt).
+
+**New skills created (2026-07-03, PT in Obsidian + EN in .claude/skills):** [[tcc-bibliografia]] (bibliography knowledge) and [[aprender-com-erros]] (learn-from-mistakes protocol). New error memory: [[feedback-erros-a-evitar]].
+
+**Deepened characterization report (2026-07-03, commit `64d2b10`):** added sections 10-14 to the HTML + figs f15-f21 + `results/eda/qualidade_por_variavel.csv`. Findings: slugging period **real ~45 min vs simulated ~40 min** (anchor look-back on real); real-data missing **~32%** / frozen **~17%** over the 7 Vargas vars present (≈ Ian's 29.45%/9.80%); benchmark variable-selection rule → **reliable class-3 vars: P-TPT (98%), P-PDG (90%), T-JUS-CKP (88%), P-MON-CKP (63%), T-TPT (56%)**; FFT ~41min peak confirmed (not a band artifact); both 3-min and 5-min detector windows separate normal vs slugging. Section 14 = ready-to-paste conclusions for the data-exploration write-up.
+
+**Schedule dashboard (2026-07-03):** created `src/gerar_cronograma.py` → `results/cronograma.html` — data-driven roadmap panel (8 phases + subetapas, status done/doing/todo, overall progress, current focus). **Overall progress: 31% (14/45 subetapas).** Update it every deep-analysis milestone per [[feedback-log-phase-progress]].
+
+**Report Parte 2 (2026-07-04, commit `6911af0`):** the caracterizacao report is **incremental** — never delete Part 1, only append dated Parts (in `montar_html`). Added P2.1 sample adequacy/overfitting (sliding window → **~161.8k slugging windows**, mild imbalance **~2.4:1 / 29% positives** — the count chart shows *instances*, not training samples), P2.2 why duration varies (real ~6h extraction vs simulated OLGA ~16h; longer instances dominate + within-instance autocorrelation → overfitting risk), P2.3 **slugging frequency per well (table)**. **CRITICAL finding: ~97% of real slugging comes from a SINGLE well (WELL-00014)**; WELL-00001 has 1 instance, others none → effectively 1 real slugging well = the key external-validity limitation. Mitigations: simulated data as diversity/pre-train, physical data augmentation, test on unseen well + report limitation. User principle: **std/noise is real — show it, never smooth to prettify**; avoid overfitting (split by well, early stopping, dropout, seeds, CI over runs).
+
+**Overall status snapshot:** Phase 0 done; Phase 1 (EDA/characterization) mostly done — remaining: Caio's behavioral analysis in `01_exploracao.ipynb`, discard decisions, and the prognosis-design decision (label 103). Phases 2–8 not started.
+
+**Next:** Caio fills the behavioral analysis in `01_exploracao.ipynb`; then decide discards and move to Phase 2 (Cleaning). Revisit the label-103 issue (prognosis design across whole instances) before Phase 3 windowing.
+
+## Phases 2–8 — ⬜ not started
+
+Cleaning → Windowing (most important, split by well) → Baseline (LSTM/XGBoost) → Optimization → Evaluation+lead-time → SHAP → Writing/Defense.

@@ -71,11 +71,13 @@ PHASES = [
         ],
     },
     {
-        "id": "4", "nome": "Modelos Baseline", "prazo": "a iniciar",
+        "id": "4", "nome": "Modelos Baseline", "prazo": "em andamento",
         "sub": [
-            ("LSTM baseline", "todo"),
-            ("XGBoost baseline (features estatísticas)", "todo"),
-            ("Registrar F1/precisão/recall em results", "todo"),
+            ("Carregar as janelas no notebook 04 (xgboost instalado)", "done"),
+            ("Baseline burro (dummy): o piso de comparação", "todo"),
+            ("XGBoost baseline (15 features estatísticas por janela)", "todo"),
+            ("LSTM baseline (instalar TensorFlow; scaler train-only)", "todo"),
+            ("Registrar F1/precisão/recall/PR-AUC em results", "todo"),
         ],
     },
     {
@@ -126,8 +128,8 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 3 (Janelamento) CONCLUÍDA — arrays em data/processed (treino 79.021 / val 2.918 / teste 2.873; val+teste 100% real). Próximo: Fase 4 (baseline), em pausa a pedido."
-META_IMEDIATA = "Fase 4 — instalar TensorFlow+XGBoost; LSTM × XGBoost × baseline; rodar ablações (normalização 3-braços + 2×3 features); F1 + PR-AUC em várias sementes."
+FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO: notebooks/04_baseline.ipynb já carrega as janelas (treino 79.021 / val 2.918 / teste 2.873). Em paralelo (fora do núcleo): resumo, pôster e apresentação do CIC 2026 entregues; texto do TCC no Overleaf (Latex UNESP)."
+META_IMEDIATA = "Fase 4: extrair as 15 features por janela, rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
 
 ST = {
     "done": ("✓", "#2a9d8f", "Concluído"),
