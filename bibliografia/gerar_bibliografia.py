@@ -51,7 +51,7 @@ REFS = [
   doi     = {10.1016/j.petrol.2020.107879}
 }""",
   abnt="MARINS, M. A. et al. Fault detection and classification in oil wells and production/service lines using random forest. **Journal of Petroleum Science and Engineering**, v. 197, 107879, 2021.",
-  doi="10.1016/j.petrol.2020.107879", acesso="Elsevier (login UNESP)", pdf="(baixar: Marins_2021_random_forest_3W_JPSE.pdf)",
+  doi="10.1016/j.petrol.2020.107879", acesso="Elsevier (login UNESP)", pdf="Marins_2021_random_forest_3W_JPSE.pdf",
   status="conferido",
   sustenta=[
    "Seção 3.1 (Feature extraction): 9 estatísticas por janela de N amostras, para cada sensor, com dados a 1 Hz: média, desvio-padrão, assimetria, curtose, mínimo, máximo, mediana, 1º e 3º quartis. Mínimo e máximo dão a amplitude (range) da janela.",
@@ -132,10 +132,11 @@ REFS = [
   doi       = {10.1007/978-0-387-84858-7}
 }""",
   abnt="HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. **The Elements of Statistical Learning**: data mining, inference, and prediction. 2. ed. New York: Springer, 2009.",
-  doi="10.1007/978-0-387-84858-7", acesso="PDF grátis no site dos autores (baixar manualmente: o site bloqueia robôs)", pdf="(baixar: Hastie_Tibshirani_Friedman_2009_ESL_2ed_Springer.pdf)",
-  status="a conferir",
+  doi="10.1007/978-0-387-84858-7", acesso="PDF grátis no site dos autores", pdf="Hastie_Tibshirani_Friedman_2009_ESL_2ed_Springer.pdf",
+  status="conferido",
   sustenta=[
-   "Capítulo de árvores: árvores são invariantes a transformações monótonas das entradas, por isso o XGBoost não precisa de scaler. Página a anotar quando o PDF for baixado.",
+   "Seção 10.7, Tabela 10.1 (p. 351 do livro): árvores são boas em ser insensíveis a transformações monótonas das entradas, e redes neurais são ruins nisso. Base de não normalizar no XGBoost e de normalizar na LSTM.",
+   "Mesma tabela: árvores lidam bem com valores faltantes e com entradas irrelevantes.",
   ]),
  dict(key="hochreiter1997", etapa="LSTM",
   bib="""@article{hochreiter1997,
@@ -149,9 +150,9 @@ REFS = [
   doi     = {10.1162/neco.1997.9.8.1735}
 }""",
   abnt="HOCHREITER, S.; SCHMIDHUBER, J. Long short-term memory. **Neural Computation**, v. 9, n. 8, p. 1735-1780, 1997.",
-  doi="10.1162/neco.1997.9.8.1735", acesso="Pago (MIT Press): abrir pelo Google Acadêmico", pdf="(baixar: Hochreiter_Schmidhuber_1997_LSTM_NeuralComputation.pdf)",
-  status="a conferir",
-  sustenta=["Artigo original da LSTM: células de memória e portões contra o problema do gradiente que some em redes recorrentes."]),
+  doi="10.1162/neco.1997.9.8.1735", acesso="Pago (MIT Press); PDF obtido pelo Caio", pdf="Hochreiter_Schmidhuber_1997_LSTM_NeuralComputation.pdf",
+  status="conferido",
+  sustenta=["p. 1 (resumo): a LSTM aprende dependências de mais de 1000 passos de tempo mantendo um fluxo de erro constante em unidades de memória, com portões multiplicativos que abrem e fecham o acesso a esse fluxo. Base para usar LSTM em janelas longas (1.800 passos)."]),
  dict(key="greff2017", etapa="LSTM",
   bib="""@article{greff2017,
   author  = {Greff, Klaus and Srivastava, Rupesh K. and Koutn{\\'i}k, Jan and Steunebrink, Bas R. and Schmidhuber, J{\\"u}rgen},
@@ -221,7 +222,7 @@ REFS = [
   doi     = {10.1016/j.ipm.2009.03.002}
 }""",
   abnt="SOKOLOVA, M.; LAPALME, G. A systematic analysis of performance measures for classification tasks. **Information Processing & Management**, v. 45, n. 4, p. 427-437, 2009.",
-  doi="10.1016/j.ipm.2009.03.002", acesso="Elsevier (login UNESP)", pdf="(baixar: Sokolova_Lapalme_2009_performance_measures_IPM.pdf)",
+  doi="10.1016/j.ipm.2009.03.002", acesso="Elsevier (login UNESP)", pdf="Sokolova_Lapalme_2009_performance_measures_IPM.pdf",
   status="conferido",
   sustenta=["Seção 1: definições de precisão, recall e F-score; seção 3: tabela das medidas de desempenho para classificação."]),
  dict(key="saito2015", etapa="Métricas (PR-AUC)",
@@ -266,7 +267,7 @@ REFS = [
   doi     = {10.1016/j.patter.2023.100804}
 }""",
   abnt="KAPOOR, S.; NARAYANAN, A. Leakage and the reproducibility crisis in machine-learning-based science. **Patterns**, v. 4, n. 9, 100804, 2023.",
-  doi="10.1016/j.patter.2023.100804", acesso="Aberto (Cell Press; ler pelo PMC: PMC10499856)", pdf="(baixar: Kapoor_Narayanan_2023_leakage_Patterns.pdf)",
+  doi="10.1016/j.patter.2023.100804", acesso="Aberto (Cell Press; ler pelo PMC: PMC10499856)", pdf="Kapoor_Narayanan_2023_leakage_Patterns.pdf",
   status="conferido",
   sustenta=["Taxonomia de vazamento: L1.2 pré-processamento feito com treino e teste juntos (base do scaler só no treino); L3.2 não independência entre treino e teste (base do split por instância); L3.1 vazamento temporal."]),
 ]
@@ -314,6 +315,6 @@ Os PDFs ficam **fora do repositório**, em `C:\\Users\\caiol\\OneDrive\\Desktop\
 {rows}
 
 ## PDFs que ainda faltam baixar
-{chr(10).join(f"- {r['key']}: {r['pdf']}" for r in faltam)}
+{chr(10).join(f"- {r['key']}: {r['pdf']}" for r in faltam) or "Nenhum: os 17 PDFs estão na pasta Bibliografias."}
 """, encoding="utf-8")
 print("ok", len(REFS), "referencias; faltam PDFs:", [r["key"] for r in faltam])

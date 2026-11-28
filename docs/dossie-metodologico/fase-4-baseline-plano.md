@@ -16,12 +16,12 @@ A Fase 4 treina três modelos sobre as janelas da Fase 3 (30 min, passo de 60 s,
 | 2 | **Usar as 9 estatísticas de Marins et al. (2021) por sensor**: média, desvio-padrão, assimetria, curtose, mínimo, máximo, mediana, 1º e 3º quartis. Com 3 sensores, são **27 features por janela** | Marins et al. (2021), seção 3.1 (as 9 estatísticas, no próprio 3W, a 1 Hz); Turan e Jäschke (2021), p. 2 (os quatro primeiros momentos por janela) |
 | 3 | **Baseline dummy** antes de qualquer modelo, como piso de comparação | Pedregosa et al. (2011), p. 2 (biblioteca); uso do dummy no 3W pelo mesmo grupo de pesquisa: Rolim (2024), p. 40 |
 | 4 | **XGBoost** como modelo de árvores sobre a tabela de features | Chen e Guestrin (2016), p. 1 e 2; Grinsztajn et al. (2022), p. 1 (árvores seguem estado da arte em dados tabulares de porte médio) |
-| 5 | **Sem normalização no XGBoost** (árvores não dependem da escala das entradas) | Hastie et al. (2009), capítulo de árvores (⬜ página a anotar) |
+| 5 | **Sem normalização no XGBoost** (árvores não dependem da escala das entradas) | Hastie et al. (2009), seção 10.7, Tabela 10.1, p. 351 |
 | 6 | **Peso maior para a classe minoritária** (`scale_pos_weight` = negativos / positivos), em vez de descartar dados | Johnson e Khoshgoftaar (2019), p. 1 (aprendizagem sensível ao custo) |
 | 7 | **Métricas:** precisão, recall e **F1 como principal**, mais **PR-AUC** e matriz de confusão | Vargas et al. (2019), seção 4.1, Regra 4; Sokolova e Lapalme (2009), seção 1; Saito e Rehmsmeier (2015), p. 1 |
 | 8 | **Várias sementes**, reportando média e desvio-padrão | Vargas et al. (2019), seção 4.1, Regra 4 |
 | 9 | **Avaliação só em instâncias reais e split por instância** (já feito na Fase 3) | Kapoor e Narayanan (2023), L3.2 |
-| 10 | **LSTM** sobre a sequência da janela, entrada 3D [amostras, passos de tempo, variáveis] | Hochreiter e Schmidhuber (1997); Greff et al. (2017), p. 1 (LSTM padrão); Karim et al. (2018), p. 1; Bayazitova et al. (2024), p. 13 (formato 3D no 3W) |
+| 10 | **LSTM** sobre a sequência da janela, entrada 3D [amostras, passos de tempo, variáveis] | Hochreiter e Schmidhuber (1997), p. 1 (dependências de mais de 1000 passos); Greff et al. (2017), p. 1 (LSTM padrão); Karim et al. (2018), p. 1; Bayazitova et al. (2024), p. 13 (formato 3D no 3W) |
 | 11 | **Normalização da LSTM ajustada só no treino** | Kapoor e Narayanan (2023), L1.2; Rolim (2024), p. 43 |
 | 12 | **Ablação do tamanho da janela** (15, 30, 60 min) depois do baseline | Turan e Jäschke (2021), p. 2 e 4 |
 

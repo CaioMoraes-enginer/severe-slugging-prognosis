@@ -21,8 +21,8 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Features por janela; classificadores no 3W | [fernandesjr2024](fichamentos/fernandesjr2024.md) | Aberto (Springer) | ✅ |
 | XGBoost | [chen2016](fichamentos/chen2016.md) | Aberto (ACM, desde 2026) | ✅ |
 | Por que árvores em dados tabulares | [grinsztajn2022](fichamentos/grinsztajn2022.md) | Aberto (anais NeurIPS) | ✅ |
-| Árvores dispensam normalização | [hastie2009](fichamentos/hastie2009.md) | PDF grátis no site dos autores (baixar manualmente: o site bloqueia robôs) | ⬜ |
-| LSTM | [hochreiter1997](fichamentos/hochreiter1997.md) | Pago (MIT Press): abrir pelo Google Acadêmico | ⬜ |
+| Árvores dispensam normalização | [hastie2009](fichamentos/hastie2009.md) | PDF grátis no site dos autores | ✅ |
+| LSTM | [hochreiter1997](fichamentos/hochreiter1997.md) | Pago (MIT Press); PDF obtido pelo Caio | ✅ |
 | LSTM | [greff2017](fichamentos/greff2017.md) | Versão dos autores (arXiv) | ✅ |
 | LSTM para classificação de séries temporais | [karim2018](fichamentos/karim2018.md) | Aberto (IEEE Access) | ✅ |
 | LSTM no 3W | [bayazitova2024](fichamentos/bayazitova2024.md) | Aberto (CC BY-NC) | ✅ |
@@ -33,8 +33,4 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Anti-vazamento (split e normalização) | [kapoor2023](fichamentos/kapoor2023.md) | Aberto (Cell Press; ler pelo PMC: PMC10499856) | ✅ |
 
 ## PDFs que ainda faltam baixar
-- marins2021: (baixar: Marins_2021_random_forest_3W_JPSE.pdf)
-- hastie2009: (baixar: Hastie_Tibshirani_Friedman_2009_ESL_2ed_Springer.pdf)
-- hochreiter1997: (baixar: Hochreiter_Schmidhuber_1997_LSTM_NeuralComputation.pdf)
-- sokolova2009: (baixar: Sokolova_Lapalme_2009_performance_measures_IPM.pdf)
-- kapoor2023: (baixar: Kapoor_Narayanan_2023_leakage_Patterns.pdf)
+Nenhum: os 17 PDFs estão na pasta Bibliografias.

@@ -4,7 +4,7 @@
 
 - **DOI:** 10.1016/j.petrol.2020.107879 (https://doi.org/10.1016/j.petrol.2020.107879)
 - **Acesso:** Elsevier (login UNESP)
-- **PDF local:** (baixar: Marins_2021_random_forest_3W_JPSE.pdf)
+- **PDF local:** `PRH bolsa/Bibliografias/Marins_2021_random_forest_3W_JPSE.pdf`
 - **Etapa da metodologia:** Features estatísticas por janela
 - **Status:** ✅ conferido (trecho lido e página anotada)
 

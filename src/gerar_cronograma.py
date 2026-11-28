@@ -74,7 +74,7 @@ PHASES = [
         "id": "4", "nome": "Modelos Baseline", "prazo": "em andamento",
         "sub": [
             ("Carregar as janelas no notebook 04 (xgboost instalado)", "done"),
-            ("Bibliografia de cada etapa (bibliografia/: BibTeX + fichamentos; 5 PDFs a baixar)", "doing"),
+            ("Bibliografia de cada etapa (bibliografia/: BibTeX + 17 fichamentos conferidos, PDFs na pasta Bibliografias)", "done"),
             ("Baseline burro (dummy): o piso de comparação", "todo"),
             ("XGBoost baseline (9 estatísticas de Marins et al. 2021 × 3 sensores = 27 features)", "todo"),
             ("LSTM baseline (instalar TensorFlow; scaler train-only)", "todo"),
@@ -130,7 +130,7 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO: notebooks/04_baseline.ipynb já carrega as janelas (treino 79.021 / val 2.918 / teste 2.873). Em paralelo (fora do núcleo): resumo, pôster e apresentação do CIC 2026 entregues; texto do TCC no Overleaf (Latex UNESP)."
-META_IMEDIATA = "Fase 4: conferir a bibliografia levantada; depois extrair as 27 features por janela (9 estatísticas de Marins et al. 2021 × 3 sensores), rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
+META_IMEDIATA = "Fase 4: extrair as 27 features por janela (9 estatísticas de Marins et al. 2021 × 3 sensores), rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -138,7 +138,7 @@ ONDE_ESTAMOS = {
     "Fase atual": [
         "Fase 4 (Modelos Baseline) em andamento, começando pelo XGBoost.",
         "notebooks/04_baseline.ipynb tem só a célula que carrega as janelas (treino e validação).",
-        "Bibliografia da metodologia em docs/dossie-metodologico/bibliografia-metodologia-fase-4.md: Vargas 2019, Marins 2021, Sokolova 2009 e Kapoor 2023 já conferidos; faltam os de acesso aberto fora da Elsevier.",
+        "Bibliografia completa: 17 referências conferidas com página em bibliografia/fichamentos (PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
     ],
     "Já concluído": [
         "Fase 0 (Setup): venv Python 3.13, repositório no GitHub, dataset 3W clonado; só classes 0 (Normal) e 3 (Severe Slugging).",
@@ -155,12 +155,11 @@ ONDE_ESTAMOS = {
         "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Baixar os 5 PDFs que faltam (Marins, Sokolova, Kapoor, Hastie, Hochreiter) e anotar a página do Hastie; BibTeX pronto em bibliografia/referencias.bib.",
-        "2. Extrair as 9 estatísticas de Marins et al. (2021) por sensor em cada janela (27 features). Plano fundamentado em docs/dossie-metodologico/fase-4-baseline-plano.md.",
-        "3. Baseline dummy (piso de comparação).",
-        "4. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real.",
-        "5. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",
-        "6. Rodar as ablações e registrar tudo em results/.",
+        "1. Extrair as 9 estatísticas de Marins et al. (2021) por sensor em cada janela (27 features). Plano fundamentado em docs/dossie-metodologico/fase-4-baseline-plano.md.",
+        "2. Baseline dummy (piso de comparação).",
+        "3. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real.",
+        "4. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",
+        "5. Rodar as ablações e registrar tudo em results/.",
     ],
     "Pendências e pontos em aberto": [
         "TensorFlow ainda não instalado no venv.",

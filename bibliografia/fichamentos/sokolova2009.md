@@ -4,7 +4,7 @@
 
 - **DOI:** 10.1016/j.ipm.2009.03.002 (https://doi.org/10.1016/j.ipm.2009.03.002)
 - **Acesso:** Elsevier (login UNESP)
-- **PDF local:** (baixar: Sokolova_Lapalme_2009_performance_measures_IPM.pdf)
+- **PDF local:** `PRH bolsa/Bibliografias/Sokolova_Lapalme_2009_performance_measures_IPM.pdf`
 - **Etapa da metodologia:** Métricas (precisão, recall, F1)
 - **Status:** ✅ conferido (trecho lido e página anotada)
 

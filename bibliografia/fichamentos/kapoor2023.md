@@ -4,7 +4,7 @@
 
 - **DOI:** 10.1016/j.patter.2023.100804 (https://doi.org/10.1016/j.patter.2023.100804)
 - **Acesso:** Aberto (Cell Press; ler pelo PMC: PMC10499856)
-- **PDF local:** (baixar: Kapoor_Narayanan_2023_leakage_Patterns.pdf)
+- **PDF local:** `PRH bolsa/Bibliografias/Kapoor_Narayanan_2023_leakage_Patterns.pdf`
 - **Etapa da metodologia:** Anti-vazamento (split e normalização)
 - **Status:** ✅ conferido (trecho lido e página anotada)
 

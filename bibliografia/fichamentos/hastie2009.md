@@ -3,11 +3,12 @@
 **Citação (ABNT):** HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. **The Elements of Statistical Learning**: data mining, inference, and prediction. 2. ed. New York: Springer, 2009.
 
 - **DOI:** 10.1007/978-0-387-84858-7 (https://doi.org/10.1007/978-0-387-84858-7)
-- **Acesso:** PDF grátis no site dos autores (baixar manualmente: o site bloqueia robôs)
-- **PDF local:** (baixar: Hastie_Tibshirani_Friedman_2009_ESL_2ed_Springer.pdf)
+- **Acesso:** PDF grátis no site dos autores
+- **PDF local:** `PRH bolsa/Bibliografias/Hastie_Tibshirani_Friedman_2009_ESL_2ed_Springer.pdf`
 - **Etapa da metodologia:** Árvores dispensam normalização
-- **Status:** ⬜ a conferir
+- **Status:** ✅ conferido (trecho lido e página anotada)
 
 ## O que sustenta no TCC
 
-- Capítulo de árvores: árvores são invariantes a transformações monótonas das entradas, por isso o XGBoost não precisa de scaler. Página a anotar quando o PDF for baixado.
+- Seção 10.7, Tabela 10.1 (p. 351 do livro): árvores são boas em ser insensíveis a transformações monótonas das entradas, e redes neurais são ruins nisso. Base de não normalizar no XGBoost e de normalizar na LSTM.
+- Mesma tabela: árvores lidam bem com valores faltantes e com entradas irrelevantes.
