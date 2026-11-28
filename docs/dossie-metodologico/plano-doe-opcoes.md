@@ -51,6 +51,6 @@ Sortear configurações dentro das faixas, treinar, e medir o peso de cada fator
 - Comparação final XGBoost × LSTM com réplicas (sementes) e teste não paramétrico (Demšar, 2006), com a ressalva de que o artigo trata de vários conjuntos de dados.
 
 ## 5. O que falta antes de decidir
-1. ~~Livro de DOE clássico~~ **resolvido:** Montgomery e Runger, *Estatística Aplicada e Probabilidade para Engenheiros*, 7. ed. (LTC), na Minha Biblioteca. Cap. 14 cobre fatorial, 2^k, blocagem, fatorial fracionário 2^(k-p) e superfície de resposta. Faltam ano, cidade e páginas.
+1. ~~Livro de DOE clássico~~ **resolvido:** Montgomery e Runger, *Estatística Aplicada e Probabilidade para Engenheiros*, 7. ed. (LTC), na Minha Biblioteca. Pelo sumário, o cap. 14 cobre fatorial, 2^k, blocagem, fatorial fracionário 2^(k-p) e superfície de resposta. **Ainda não lido:** falta ler os trechos, anotar páginas, ano e cidade.
 2. Baixar o PDF do Lujan-Moreno et al. (2018), que é Elsevier.
 3. Escolher a opção (1, 2 ou 3), os fatores que entram e os níveis.
