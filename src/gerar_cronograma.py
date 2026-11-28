@@ -183,7 +183,7 @@ ONDE_ESTAMOS = {
     ],
     "Trabalho paralelo (fora do núcleo)": [
         "CIC 2026: resumo (DOCX), pôster (90×120 cm) e apresentação oral de 11 slides entregues.",
-        "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2).",
+        "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2): https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8",
     ],
     "Onde ficam as coisas": [
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",

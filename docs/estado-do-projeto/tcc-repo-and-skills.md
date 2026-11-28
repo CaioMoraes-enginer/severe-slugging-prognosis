@@ -22,7 +22,7 @@ Caio's undergraduate thesis (TCC): "Severe Slugging Prognosis in Offshore Oil We
 - `.claude/skills/` (English skills Claude Code uses: tcc-slugging, tcc-caminhos, tcc-bibliografia, aprender-com-erros, saga-do-tcc). They load when the session runs in the repo folder (`Projeto\algoritmo`).
 - Code `src/`, notebooks `notebooks/`, data `data/` (gitignored), 3W at `data/raw/3W/dataset/{0,3}`, windows at `data/processed/janelas_L1800_s60_3feat/`.
 
-**Outside the repo:** LaTeX text `1_Pesquisa_Oficial\Texto_TCC\main.tex` (abntex2, `references.bib`), also on Latex UNESP (Overleaf CE, project TCC_Texto_Overleaf). PDFs of articles in `PRH bolsa\Bibliografias`.
+**Outside the repo:** LaTeX text `1_Pesquisa_Oficial\Texto_TCC\main.tex` (abntex2, `references.bib`), also on Latex UNESP (Overleaf CE, project TCC_Texto_Overleaf): **https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8** (Caio's link, needs UNESP login; this is where the monograph text lives now). PDFs of articles in `PRH bolsa\Bibliografias`.
 
 **Skill language convention:** `.claude/skills` = English working copy; `docs/skills-pt` = Portuguese (Caio edits it). Keep both in sync. Repo docs/code comments/cronograma are in Portuguese.
 
