@@ -22,6 +22,7 @@ O alerta do TCC deve servir para os dois usos:
 | 3º | [teste2_impacto_do_simulado](teste2_impacto_do_simulado/) | O simulado ajuda ou atrapalha a reconhecer o slugging real? | Vargas et al. (2019), p. 7; Marins et al. (2021), p. 8 | ✅ feito: no poço novo, 30 features só real F1 0,00; 12 features 0,93 a 0,94 |
 | 4º | [teste5_temporal_mesmo_poco](teste5_temporal_mesmo_poco/) | Treinando com o passado do poço, o modelo acerta o futuro do mesmo poço? | Saeb (2017), p. 2 | ✅ feito: 30 features F1 0,998 × 12 features 0,972 (mesmo poço) |
 | 5º | [teste4_pocos_normais_extras](teste4_pocos_normais_extras/) | Com os 8 poços normais que ficaram de fora na Fase 2, o modelo separa normal de slugging deixando um poço de fora? | Roberts (2017), p. 917 e 924; Saeb (2017) | ✅ feito (4 dos 8 poços tinham os 3 sensores): alarme falso 30 features 87% → 36%; 12 features 45% → 12% |
+| 6º | [teste6_so_pressoes](teste6_so_pressoes/) | Tirar a temperatura por completo (8 features, só pressões) melhora, e traz mais poços? | Geirhos (2020), p. 667; Roberts (2017), p. 913 e 916 | ✅ feito: não melhora; 12 features continua o mais equilibrado (alarme falso 0,12 × 0,30) |
 
 **Resumo e pontos para discussão:** [RESULTADOS_COMPILADOS.md](RESULTADOS_COMPILADOS.md)
 

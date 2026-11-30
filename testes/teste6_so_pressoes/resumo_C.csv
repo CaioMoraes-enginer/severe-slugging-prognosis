@@ -1,0 +1,9 @@
+cenario,rodada,versao,alarme_falso,f1_slugging,roc_auc
+4 poços,0 (sem poços extras no treino),12 features (com temperatura),0.453,0.842,0.997
+4 poços,0 (sem poços extras no treino),30 features,0.868,0.702,1.0
+4 poços,0 (sem poços extras no treino),8 features (só pressões),0.419,0.853,0.999
+4 poços,deixa um poço de fora,12 features (com temperatura),0.123,0.951,1.0
+4 poços,deixa um poço de fora,30 features,0.361,0.872,1.0
+4 poços,deixa um poço de fora,8 features (só pressões),0.297,0.892,0.999
+6 poços,0 (sem poços extras no treino),8 features (só pressões),0.53,0.811,0.979
+6 poços,deixa um poço de fora,8 features (só pressões),0.298,0.896,0.963

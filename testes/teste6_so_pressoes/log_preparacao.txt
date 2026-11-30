@@ -1,0 +1,9 @@
+            arquivos  janelas
+poco                         
+WELL-00003        26     7894
+WELL-00004        12     1791
+WELL-00005        81    13731
+WELL-00006        69     8399
+WELL-00007         2      300
+WELL-00019         1      433
+total: 32548 janelas de 6 poços -> C:\Users\caiol\OneDrive\Desktop\PRH bolsa\1_Pesquisa_Oficial\Projeto\algoritmo\data\processed\teste6_normais_extras_2pressoes.parquet
