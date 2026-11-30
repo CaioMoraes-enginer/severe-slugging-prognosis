@@ -35,7 +35,7 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 | Achado | O que decidiu | Fundamento |
 |---|---|---|
 | A assinatura do slugging é a **oscilação** (desvio-padrão ~1 ordem de grandeza maior), não o nível da pressão | Usar estatísticas de variabilidade como pista principal | 📊 Fase 1 (figuras de desvio-padrão e amplitude); o desvio-padrão está entre as estatísticas de 📚 Marins et al. (2021), seção 3.1 |
-| **Período dominante ~41 min** (FFT + autocorrelação) | Janela de minutos, não de segundos (ver Fase 3) | 📊 Fase 1; 📚 Vargas et al. (2019), seção 2.1: periodicidade de 30, 45 ou 60 min |
+| ~~**Período dominante ~41 min**~~ ⚠️ **CORRIGIDO em 30/11/2026: no WELL-00014 o período real é de cerca de 80 a 89 min; os 41 min eram a harmônica (FFT com teto de 60 min), ver o tira-teima no marco, seção 8.1** (FFT + autocorrelação) | Janela de minutos, não de segundos (ver Fase 3) | 📊 Fase 1; 📚 Vargas et al. (2019), seção 2.1: periodicidade de 30, 45 ou 60 min |
 | **~97% do slugging real vem de um só poço (WELL-00014)** | Poço-foco WELL-00014 e poço-controle WELL-00001 (tem normal e 1 slugging) | 📊 Fase 1 (inventário por poço) |
 | **Não existe rótulo de transição 103** nas 700 instâncias | O prognóstico é feito entre instâncias inteiras (rótulo por instância) | 📊 Fase 1 (contagem de rótulos) |
 
@@ -53,7 +53,7 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 
 | Decisão (valor) | Por quê | Fundamento | Onde |
 |---|---|---|---|
-| **Janela (look-back) de 30 min = 1.800 amostras** | Cobre ~2/3 do ciclo de ~41 min: vê o começo da oscilação sem esperar o ciclo inteiro, o que serve para avisar antes. A janela de 5 h dos especialistas serve para confirmar, não para antecipar | 📚 Vargas et al. (2019), seção 2.1 (período de 30, 45 ou 60 min) e seção 2.3, Tabela 1 (5 h para confirmar); 📊 Fase 1 (~41 min). Tamanho de janela é hiperparâmetro: 📚 Turan e Jäschke (2021), p. 2 | `src/janelamento.py` (L = 1800) |
+| **Janela (look-back) de 30 min = 1.800 amostras** | ⚠️ **Justificativa revista em 30/11/2026:** com o período real de cerca de 80 a 89 min, 30 min cobrem só cerca de 1/3 do ciclo; a janela vira fator do DOE (decisão pendente do Caio). Texto antigo: cobre ~2/3 do ciclo de ~41 min: vê o começo da oscilação sem esperar o ciclo inteiro, o que serve para avisar antes. A janela de 5 h dos especialistas serve para confirmar, não para antecipar | 📚 Vargas et al. (2019), seção 2.1 (período de 30, 45 ou 60 min) e seção 2.3, Tabela 1 (5 h para confirmar); 📊 Fase 1 (~41 min). Tamanho de janela é hiperparâmetro: 📚 Turan e Jäschke (2021), p. 2 | `src/janelamento.py` (L = 1800) |
 | **Passo (stride) de 60 s** | Janelas a cada segundo seriam quase idênticas (redundância e otimismo); 60 s reduz isso sem perder a dinâmica de um ciclo de ~41 min | 📚 passo fixo de janela deslizante no 3W: Marins et al. (2021), seção 5 (50 amostras) · ⚠️ o valor 60 s é nosso | `src/janelamento.py` (stride = 60) |
 | **3 sensores: P-MON-CKP, P-TPT, T-JUS-CKP** | São os que estão vivos nas duas classes. P-PDG e ABER-CKP ficaram de fora porque a **presença** delas já denuncia a classe (vazamento); T-TPT só em ablação | 📊 Fase 2 (disponibilidade por classe); 📚 Kapoor e Narayanan (2023), L3 (correlação espúria) | `features` no `manifesto.json` |
 | **Rótulo por instância** (janela de instância de slugging = 1, normal = 0) | Não há transição normal → slugging dentro dos arquivos | 📊 Fase 1 (sem rótulo 103) | `src/janelamento.py` |
@@ -98,6 +98,9 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 | **Nova ordem do TCC:** camada B (XGBoost) → DOE com a janela (camada A) → LSTM nas duas camadas → SHAP nas duas → teste oficial → escrita | A camada B usa as mesmas features e o mesmo modelo recém-montado; a LSTM entra já nas duas camadas; o bootstrap fica para onde de fato diferencia modelos | 📊 testes 1 a 6 (`testes/RESULTADOS_COMPILADOS.md`) | painel |
 | **Descartado:** prever o início do slugging a partir de outros eventos (instabilidade, hidrato) | O 3W não rotula essa passagem; fica como trabalho futuro | 📚 Vargas et al. (2019), p. 4; Marins et al. (2021), p. 8 | conclusão |
 | **Mantido:** a palavra "prognóstico" no título | A camada B é prognóstico do próximo ciclo; o refinamento será comunicado ao Prof. Daniel | conversa de 30/11/2026 | ⚠️ falar com o Prof. Daniel |
+
+| **Tirar as janelas da primeira hora Desconhecida e refazer tudo** (Caio, 30/11/2026) | Em todo arquivo real do 3W, os primeiros 60 min são "Desconhecido"; o pipeline os tinha rotulado pelo arquivo. Sem eles, o recall do modelo de 12 no poço novo vai de 0,89 a 1,00, e o atalho do de 30 continua | 📚 Vargas et al. (2026), p. 5 e 12; Vargas et al. (2019), p. 6 · 📊 `results/comparacao_primeira_hora.csv` | `src/filtrar_primeira_hora.py` |
+| **Período real do slugging corrigido**: WELL-00014 com cerca de 80 a 89 min; simulado com cerca de 48 a 53 min; os 41 min eram harmônica | 4 métodos; a autocorrelação concorda com a FFT larga em 100% dos arquivos do WELL-00014 | 📊 `results/periodo_ciclos_por_arquivo.csv`; figura `ritmo_tira_teima_periodo.png` | `src/analise_periodo_ciclos.py` |
 
 ### Testes de generalização que sustentam o marco (30/11/2026)
 
@@ -178,11 +181,11 @@ Decisões que são nossas e ainda não têm artigo que as sustente diretamente. 
 > Fechadas em 30/11 (ver tabela da Fase 4): margem = um erro-padrão (Hastie et al., 2009, p. 244); LSTM em duas versões (com e sem a média da janela); outra base fica para trabalhos futuros.
 2. **Desenho do experimento (DOE) para os parâmetros nossos** (janela, passo, limiares, sensores, features, normalização): opções, bibliografia e fatores em [`docs/dossie-metodologico/plano-doe-opcoes.md`](../docs/dossie-metodologico/plano-doe-opcoes.md).
 
-4. 🚩 **Primeira hora sem rótulo** (achado do marco): em todos os 32 arquivos reais de slugging, os primeiros 60 min não têm rótulo, e o pipeline os tratou como slugging. Decidir se essas janelas saem do treino e da avaliação (Vargas et al., 2019, p. 6) e refazer os testes 1 e 2.
+4. ✅ **Fechada (Caio, 30/11): tirar a primeira hora Desconhecida** (Vargas et al., 2026, p. 5) e refazer tudo; antes × depois no marco, seção 8.2; daqui para frente as tabelas `*_sem1h`. Texto antigo: 🚩 **Primeira hora sem rótulo** (achado do marco): em todos os 32 arquivos reais de slugging, os primeiros 60 min não têm rótulo, e o pipeline os tratou como slugging. Decidir se essas janelas saem do treino e da avaliação (Vargas et al., 2019, p. 6) e refazer os testes 1 e 2.
 5. **Poços normais extras no pipeline oficial** (teste 4: alarme falso 45% → 12%). Revê o escopo da Fase 2; levar ao Prof. Daniel.
 6. **Versão com 6 features** (só desvio e amplitude), por causa do WELL-00006 e do WELL-00019 (forma que engana em sinal quase parado).
 7. **Calibração do limiar** em poço novo, sem gastar a validação.
 8. **Onde o bootstrap de 1.000 rodadas faz sentido** depois do teto da validação.
-9. **Período dos ciclos:** conciliar os 41 min da Fase 1 com os 80 a 86 min medidos agora no WELL-00014 (camada B, passo 1).
+9. ✅ **Fechada:** período real do WELL-00014 de cerca de 80 a 89 min (marco, seção 8.1). **Nova decisão em aberto: níveis da janela no DOE (por exemplo, 30, 45, 60 e 90 min).** Texto antigo: **Período dos ciclos:** conciliar os 41 min da Fase 1 com os 80 a 86 min medidos agora no WELL-00014 (camada B, passo 1).
 
 Referências citadas nas notas das fases que ainda **não têm fichamento** em `bibliografia/`: Han, Kamber e Pei (2011); Tariq et al. (2021); Di Meglio et al. (2012); Theyab (2018); Xu et al. (2023); Nair e Sarica (2018).

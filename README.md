@@ -35,7 +35,7 @@ reais e simulados.
 
 | Achado | Resultado |
 |---|---:|
-| Periodo dominante do slugging | aproximadamente **41 min** |
+| Periodo dominante do slugging | WELL-00014: cerca de **80 a 89 min** (corrigido em 30/11/2026; os 41 min da Fase 1 eram harmônica) |
 | Instancias apos limpeza | **199** |
 | Slugging real concentrado no WELL-00014 | aproximadamente **97%** |
 | Look-back executado | **30 min** |

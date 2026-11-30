@@ -10,7 +10,7 @@
 
 ## O que sustenta no TCC
 
-- Seção 2.1, item 3: o severe slugging tem periodicidade bem definida, em torno de 30, 45 ou 60 min. Base do período medido (~41 min) e da janela de 30 min.
+- Seção 2.1, item 3: o severe slugging tem periodicidade bem definida, em torno de 30, 45 ou 60 min. No WELL-00014 o período real medido é de cerca de 80 a 89 min, mais longo que essa faixa (os 41 min da Fase 1 eram harmônica; tira-teima de 30/11/2026).
 - Seção 2.3, Tabela 1: janela de 5 h usada por especialistas para confirmar o severe slugging (confirmação, não antecipação).
 - Seção 4.1, Regra 4: calcular precisão, recall e F1 em cada rodada; apresentar média e desvio-padrão entre rodadas; F1 médio como métrica principal.
 - Seção 1: NaN e variáveis congeladas são dificuldades reais dos dados de poço (base da limpeza da Fase 2).

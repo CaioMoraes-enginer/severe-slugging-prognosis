@@ -25,10 +25,10 @@ metadata:
 **Why:** Caio wants the marco to be a highlighted milestone in the text, backed by evidence, method, figure and analysis, and documented in every place.
 
 **How to apply:** Before any new step, check these open reminders:
-1. **First hour without labels.** In all 32 real slug files the first 60 min are unlabeled (NaN), and the pipeline labeled those windows as slug. Test-1 errors of the 12-feature model all fall there. Decide whether to exclude them (Vargas p. 6) and rerun tests 1 and 2.
-2. **Cycle period.** Reconcile Phase 1's ~41 min with the 80–86 min now detected in WELL-00014.
+1. ✅ RESOLVED 30/11: first hour = 3W 'Desconhecido' in ALL real files; removed (`*_sem1h`), all experiments rerun (`sem_primeira_hora/`); 12-feat new-well recall 0.89→1.00; 30-feat 0.43→0.71. Use `*_sem1h` from now on. In all 32 real slug files the first 60 min are unlabeled (NaN), and the pipeline labeled those windows as slug. Test-1 errors of the 12-feature model all fall there. Decide whether to exclude them (Vargas p. 6) and rerun tests 1 and 2.
+2. ✅ RESOLVED 30/11: 41 min was the harmonic; WELL-00014 ≈ 80–89 min. Pending: DOE window levels (Caio); CIC erratum. Reconcile Phase 1's ~41 min with the 80–86 min now detected in WELL-00014.
 3. **Physics papers.** Fichar via Docling the slug-physics PDFs already in Bibliografias (markdown is in scratchpad `docling_md/SLUG_*`): Pedersen 2017 IJMF (4 cycle steps), Improved severe slugging modeling 2024, Comprehensive review 2024 (CHERD), Early detection closed-loop slugging (Comput Chem Eng).
-4. **Forecast-error reference.** Ask Caio for Hyndman & Koehler 2006 (IJF; DOI to confirm).
+4. ✅ Hyndman & Koehler 2006 fichado. Ask Caio for Hyndman & Koehler 2006 (IJF; DOI to confirm).
 5. **Figures to generate.** B (forecast vs naive, per file); A (accuracy vs window); XGBoost vs LSTM on both layers.
 6. **Per-file metrics.**
 7. **Prof. Daniel.** Tell him about the refinement, and take the extra-normal-wells question to him.

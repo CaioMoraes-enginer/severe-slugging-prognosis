@@ -259,3 +259,59 @@ def parte6_html():  # Parte 6: testes de generalização e o MARCO da mudança d
   </ol>
 </div>
 """
+
+
+def parte7_html():  # Parte 7: o tira-teima do período e da primeira hora sem rótulo (30/11/2026)
+    import base64  # para embutir as figuras
+    from pathlib import Path  # caminhos
+    raiz = Path(__file__).resolve().parents[1]  # raiz do repositório
+
+    def _img(rel):  # figura em base64
+        f = raiz / rel  # caminho
+        if not f.exists():  # ainda não gerada
+            return f"<p><i>figura não encontrada: {rel}</i></p>"  # aviso
+        return f'<img src="data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}" style="width:100%;border-radius:8px">'  # imagem
+
+    return f"""
+<div class="card" style="background:linear-gradient(135deg,#264653,#9b2226);color:#fff">
+  <h2 style="color:#fff;border-left-color:#fff">⚖️ PARTE 7: O tira-teima: o período real do slugging e a primeira hora Desconhecida · 30/11/2026</h2>
+  <p style="opacity:.95;margin:0">O Caio pediu a prova da verdade dos dois achados do marco, sem induzir a resposta. Acrescentada sem alterar as Partes 1 a 6. Detalhes: <code>docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md</code>, seção 8.</p>
+</div>
+
+<div class="card">
+  <h2>P7.1: O período: 41 min era a harmônica; o ciclo real do WELL-00014 tem cerca de 80 a 89 min</h2>
+  <p>Quatro métodos independentes, arquivo por arquivo. A função original da Fase 1 foi reproduzida exatamente e deu 41,3 min.</p>
+  <table class="tbl"><tr><th>Grupo</th><th>FFT 1 a 60 min (Fase 1)</th><th>FFT 1 a 180 min</th><th>Autocorrelação</th><th>Picos no tempo</th></tr>
+  <tr><td>WELL-00014 (31)</td><td>44,9</td><td>89,0</td><td>79,7</td><td>80,6</td></tr>
+  <tr><td>Simulado (74)</td><td>39,7</td><td>53,0</td><td>47,8</td><td>53,4</td></tr></table>
+  <ul>
+    <li>A autocorrelação, que não depende de faixa, concorda com a FFT larga em <b>100%</b> dos arquivos do WELL-00014.</li>
+    <li>Em 55% deles, a FFT da Fase 1 dá <b>exatamente a metade</b>: é a harmônica do ciclo em dente de serra, porque a faixa tinha teto de 60 min.</li>
+    <li>A mediana de 41 min era puxada pelo simulado (74 de 106 arquivos).</li>
+    <li><b>A interpretação antiga ("golfada de 41 min + envelope de 70 min") estava errada:</b> o envelope era o próprio ciclo.</li>
+    <li><b>Consequências:</b> a janela de 30 min cobre cerca de 1/3 do ciclo real, não 2/3, então ela vira fator do DOE com níveis maiores; e é preciso uma <b>errata</b> do pôster do CIC, que usou 41 min.</li>
+  </ul>
+  {_img("results/reports/figs/ritmo_tira_teima_periodo.png")}
+  {_kids("O pulso do poço parecia bater a cada 41 minutos, mas o aparelho só media pulsos de até 60. O coração batia a cada 85, e o aparelho contava duas batidas por pulso.")}
+  {_ref("Medição própria (src/analise_periodo_ciclos.py; results/periodo_ciclos_por_arquivo.csv); Vargas et al. (2019), p. 3 (periodicidade típica de 30, 45 ou 60 min).")}
+</div>
+
+<div class="card">
+  <h2>P7.2: A primeira hora Desconhecida</h2>
+  <ul>
+    <li>Em <b>todo</b> arquivo real do 3W, normal ou de slugging, os primeiros 60 min têm rótulo NaN, que no 3W 2.0 é a classe <b>"Desconhecido"</b> (Vargas et al., 2026, p. 5). O pipeline tinha rotulado essas janelas pelo arquivo.</li>
+    <li><b>No WELL-00014,</b> a primeira hora oscila igual ao resto do arquivo. <b>No WELL-00001 (poço novo),</b> a oscilação ainda está crescendo (41% e depois 71% da típica), e o modelo de 12 features dá probabilidade perto de zero ali. Esses eram os "erros".</li>
+    <li><b>Decisão do Caio:</b> tirar essas janelas do treino e da avaliação e refazer tudo (<code>src/filtrar_primeira_hora.py</code>). Os originais foram mantidos.</li>
+  </ul>
+  {_img("results/reports/figs/rotulo_primeira_hora_desconhecida.png")}
+  <table class="tbl"><tr><th>Experimento</th><th>30 features</th><th>12 features</th></tr>
+  <tr><td>Teste 1, poço novo (recall)</td><td>0,427 → 0,711</td><td>0,891 → <b>1,000</b></td></tr>
+  <tr><td>Teste 2, poço novo, real + simulado (F1)</td><td>0,559 → 0,834</td><td>0,941 → <b>1,000</b></td></tr>
+  <tr><td>Teste 2, poço novo, só real (F1)</td><td>0,000 → 0,000</td><td>0,934 → 0,989</td></tr>
+  <tr><td>Teste 4, alarme falso em normal novo</td><td>0,361 → 0,357</td><td>0,123 → 0,127</td></tr>
+  <tr><td>Teste 5, futuro do mesmo poço (F1)</td><td>0,998 → 0,999</td><td>0,972 → 0,980</td></tr></table>
+  {_img("results/reports/figs/rotulo_antes_depois_primeira_hora.png")}
+  {_conc("Nenhuma conclusão se inverteu: todas ficaram mais nítidas. Sem a hora desconhecida, o modelo de 12 features acerta 100% do slugging no poço novo, e o de 30 continua preso ao atalho. O alarme falso em poços normais novos é outro problema, a falta de diversidade de poços normais no treino.")}
+  {_ref("Vargas et al. (2026), p. 5 e 12; Vargas et al. (2019), p. 6; results/comparacao_primeira_hora.csv.")}
+</div>
+"""

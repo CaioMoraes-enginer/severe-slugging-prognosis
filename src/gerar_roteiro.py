@@ -126,14 +126,14 @@ ROTEIRO = [
     ]},
     {"sec": "3.2 Caracterização dos dados", "pars": [
       ("escrever", "Assinatura do slugging pela variabilidade das pressões (desvio-padrão), não pelo nível.", ["Vargas2019Dataset"], "Fase 1."),
-      ("escrever", "Periodicidade pela FFT e pela autocorrelação: mediana de cerca de 41 min, dentro da faixa de 30 a 60 min.", ["Vargas2019Dataset"], "Vargas2019Dataset, seção 2.1."),
+      ("escrever", "Periodicidade medida por 4 métodos (FFT 1 a 60 min, FFT 1 a 180 min, autocorrelação e picos no tempo): no WELL-00014 o ciclo real tem cerca de 80 a 89 min; a FFT com teto de 60 min dava 41 min, que era a harmônica (tira-teima de 30/11/2026, figura ritmo_tira_teima_periodo.png). Simulado: cerca de 48 a 53 min. Mais longo que a faixa típica de 30 a 60 min.", ["Vargas2019Dataset"], "Vargas2019Dataset, seção 2.1."),
     ]},
     {"sec": "3.3 Limpeza", "pars": [
       ("escrever", "P-PDG zerado vira ausente; sensores congelados (≥ 60 s) viram ausentes; só lacunas de até 30 s são interpoladas; variável com mais de 50% ausente fica indisponível na instância.",
        ["Vargas2019Dataset", "Rolim2024TCC"], "Os limiares de 30 e 60 s ainda serão justificados pelo planejamento de experimentos."),
     ]},
     {"sec": "3.4 Janelamento e divisão dos dados", "pars": [
-      ("escrever", "Janela de 30 min (1.800 amostras) e passo de 60 s, com a justificativa da periodicidade.",
+      ("aguarda", "Janela de 30 min (1.800 amostras) e passo de 60 s [JUSTIFICATIVA EM REVISÃO desde 30/11/2026: com o ciclo real de cerca de 85 min, 30 min cobrem cerca de 1/3 do ciclo, não 2/3; o tamanho da janela vai ser decidido no DOE]; com a justificativa da periodicidade.",
        ["Vargas2019Dataset", "Turan2021Classification", "Marins2021RF"], "Vargas2019Dataset, seção 2.1; Marins2021RF, seção 5."),
       ("escrever", "Escolha dos 3 sensores por disponibilidade nas duas classes e para evitar vazamento.", ["Kapoor2023Leakage"], ""),
       ("escrever", "Rótulo por instância; divisão por instância; validação e teste só com dados reais.",
@@ -171,7 +171,7 @@ ROTEIRO = [
   {"cap": "4. Resultados e discussão", "secoes": [
     {"sec": "4.1 Caracterização", "pars": [
       ("escrever", "Composição da amostra e a concentração do slugging real num único poço (cerca de 97% no WELL-00014).", ["Vargas2026Dataset2"], "Relatório de discussões, Partes 1 a 3."),
-      ("escrever", "A assinatura (desvio-padrão das pressões) e a periodicidade de cerca de 41 min, comparadas com a literatura.", ["Vargas2019Dataset"], "Figuras do pôster do CIC."),
+      ("escrever", "A assinatura (desvio-padrão das pressões) e a periodicidade real (WELL-00014 com cerca de 80 a 89 min; os 41 min da Fase 1 eram a harmônica), comparadas com a literatura; errata do pôster do CIC.", ["Vargas2019Dataset"], "Figuras do pôster do CIC."),
     ]},
     {"sec": "4.2 Qualidade e limpeza", "pars": [
       ("escrever", "Disponibilidade das variáveis depois da limpeza e por que P-PDG e ABER-CKP ficaram de fora; a correção da interpolação.", ["Vargas2019Dataset", "Kapoor2023Leakage"], "Relatório, P4.1."),
@@ -202,8 +202,8 @@ ROTEIRO = [
        ["Geirhos2020Shortcut", "Roberts2017BlockCV"], "testes/teste6_so_pressoes/README.md."),
     ]},
     {"sec": "4.7 O MARCO: por que o problema foi reformulado", "pars": [
-      ("escrever", "Evidência do marco: tabela de rótulos por classe (classe 3 sem o antes), a primeira hora sem rótulo em todos os 32 arquivos reais de slugging, os ciclos regulares dentro do slugging e o contraste entre o teto da validação e os testes.",
-       ["Vargas2019Dataset", "Marins2021RF"], "results/marco_rotulos_por_classe.csv; docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md, seção 3."),
+      ("escrever", "Evidência do marco: tabela de rótulos por classe (classe 3 sem o antes); a primeira hora Desconhecida em TODO arquivo real do 3W (Vargas et al., 2026, p. 5), retirada e com tudo refeito (antes × depois: recall do modelo de 12 no poço novo de 0,89 a 1,00; o atalho do de 30 continua); o período real corrigido (cerca de 85 min no WELL-00014); os ciclos regulares dentro do slugging e o contraste entre o teto da validação e os testes.",
+       ["Vargas2019Dataset", "Vargas2026Dataset2", "Marins2021RF"], "results/marco_rotulos_por_classe.csv; results/comparacao_primeira_hora.csv; results/periodo_ciclos_por_arquivo.csv; dossiê do marco, seções 3 e 8."),
     ]},
     {"sec": "4.8 Camada A: detecção precoce", "pars": [
       ("aguarda", "Acerto em função do tamanho da janela (5, 10, 15 e 30 min), dentro do DOE: com quantos minutos o modelo reconhece o slugging, frente às 5 h dos especialistas.",
@@ -243,7 +243,8 @@ FIGURAS = {
     "Disponibilidade das variáveis": ["qualidade_buracos_nan_29_variaveis.png", "qualidade_congelados_29_variaveis.png", "qualidade_selecao_variaveis_benchmark.png"],
     "Atalho de nível: na validação": ["atalho_auc_nivel_vs_oscilacao.png"],
     "MARCO. A sequência": ["marco_mudanca_de_rota.png (painéis a1 e a2: o antes × só o durante)"],
-    "Evidência do marco": ["marco_mudanca_de_rota.png (todos os painéis)", "results/marco_rotulos_por_classe.csv (tabela)"],
+    "Evidência do marco": ["marco_mudanca_de_rota.png (todos os painéis)", "results/marco_rotulos_por_classe.csv (tabela)", "rotulo_primeira_hora_desconhecida.png", "rotulo_antes_depois_primeira_hora.png", "ritmo_tira_teima_periodo.png"],
+    "Periodicidade medida por 4 métodos": ["ritmo_tira_teima_periodo.png"],
     "Teste 1 (poço novo": ["testes/teste1_poco_novo_well00001/figura_teste1.png"],
     "Teste 3 (adivinhar": ["testes/teste3_adivinhar_a_origem/figura_teste3.png"],
     "Teste 2 (impacto": ["testes/teste2_impacto_do_simulado/figura_teste2.png"],

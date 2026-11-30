@@ -111,3 +111,5 @@ Val/teste balanceados e 100% reais → avaliação honesta. Tamanho em disco ~1,
 
 ## Relacionados
 [Fase 2 - Limpeza](fase-2-limpeza.md) · [Fase 1 - EDA e Caracterização](fase-1-eda-e-caracterizacao.md) · [dataset_3w](../skills-pt/tcc-slugging/references/dataset_3w.md) · [armadilhas_comuns](../skills-pt/tcc-slugging/references/armadilhas_comuns.md) · [metodos_slugging_literatura](../skills-pt/tcc-slugging/references/metodos_slugging_literatura.md) · [bibliografia](../skills-pt/tcc-slugging/references/bibliografia.md) · [00 - Dossie Metodologico (indice)](00-indice.md)
+
+> ⚠️ **CORREÇÃO (30/11/2026):** o período de cerca de 41 min citado nesta nota era a **harmônica** do ciclo real. A FFT usada tinha teto de 60 min e não enxergava o ciclo de cerca de 85 min do WELL-00014. Pela autocorrelação e pelos picos no tempo, o período real do WELL-00014 é de cerca de 80 a 89 min, e o do simulado, de cerca de 48 a 53 min. Por isso, a justificativa "30 min cobrem cerca de 2/3 do ciclo" não vale mais: a janela vira fator do DOE. Ver `fase-4-marco-mudanca-de-rota.md`, seção 8.1.

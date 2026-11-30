@@ -147,10 +147,10 @@ Ver o guia 3, a seção "Marco: da detecção ao prognóstico". Em resumo:
 
 ## 7. Lembretes (o que ainda falta para o marco ficar completo)
 
-1. ⏳ **Primeira hora sem rótulo:** decidir com o Caio se as janelas que tocam essa hora saem do treino e da avaliação (Vargas et al., 2019, p. 6), e refazer os testes 1 e 2 para ver se os "erros" somem.
-2. ⏳ **Período dos ciclos:** conciliar os 41 min da Fase 1 com os 80 a 86 min de agora (camada B, passo 1).
+1. ✅ (resolvido, seção 8.2) **Primeira hora sem rótulo:** decidir com o Caio se as janelas que tocam essa hora saem do treino e da avaliação (Vargas et al., 2019, p. 6), e refazer os testes 1 e 2 para ver se os "erros" somem.
+2. ✅ (resolvido, seção 8.1) **Período dos ciclos:** conciliar os 41 min da Fase 1 com os 80 a 86 min de agora (camada B, passo 1).
 3. ⏳ **Fichar com o Docling** os artigos de física do slugging da pasta (camada B, passo 0).
-4. ⏳ **Pedir ao Caio** a referência de medida de erro de previsão (Hyndman e Koehler, 2006).
+4. ✅ Hyndman e Koehler (2006) obtido, lido pelo Docling e fichado (p. 682 a 687).
 5. ⏳ **Figura da camada B:** previsão do próximo pico, XGBoost contra a regra simples, por arquivo.
 6. ⏳ **Figura da camada A (DOE):** acerto em função da janela (5, 10, 15 e 30 min).
 7. ⏳ **LSTM (Fase 5):** repetir as duas camadas e montar a figura comparando XGBoost e LSTM nelas.
@@ -158,3 +158,80 @@ Ver o guia 3, a seção "Marco: da detecção ao prognóstico". Em resumo:
 9. ⏳ **Comunicar ao Prof. Daniel** o refinamento (A + B), com esta nota e a figura.
 10. ⏳ **Métricas por arquivo** (evento detectado ou não), além de por janela (Marins et al., 2021, p. 8).
 11. ⏳ **Pendências dos testes**, ainda abertas: poços normais extras no pipeline oficial, a versão com 6 features, a calibração do limiar e onde o bootstrap faz sentido.
+
+---
+
+## 8. TIRA-TEIMA dos dois achados (30/11/2026, depois do marco)
+
+O Caio pediu a "prova da verdade" dos dois problemas encontrados, sem induzir a resposta. Os dois foram resolvidos com análise objetiva e com o antes e o depois lado a lado.
+
+### 8.1 O período do slugging: 41 min ou cerca de 80 min?
+
+**Método:** `src/analise_periodo_ciclos.py`. Período de cada arquivo de slugging (P-TPT) medido por 4 métodos independentes. A função original da Fase 1 (`dominant_period_s`) também foi rodada exatamente como na Fase 1, como manda o erro nº 17 do registro de erros.
+
+| Grupo | FFT 1 a 60 min (Fase 1) | FFT 1 a 180 min | Autocorrelação | Picos no tempo |
+|---|---|---|---|---|
+| WELL-00014 (31 arquivos) | 44,9 | 89,0 | 79,7 | 80,6 |
+| WELL-00001 (1) | 59,9 | 59,9 | 55,6 | 49,7 |
+| Simulado (74) | 39,7 | 53,0 | 47,8 | 53,4 |
+| Todos, função original | **41,3** (reproduz a Fase 1) | 71,5 | | |
+
+**Prova decisiva (WELL-00014):**
+- A autocorrelação, que não depende de faixa, concorda com a FFT larga em **100%** dos arquivos e com a estreita em só 23%.
+- Em 55% dos arquivos, a FFT estreita dá **exatamente a metade** da larga (assinatura de harmônica).
+- O ciclo real tem forma de dente de serra (sobe devagar e cai de repente), e esse formato tem uma harmônica forte na metade do período.
+- A faixa da Fase 1 tinha teto de 60 min e não enxergava o ciclo de cerca de 85 min, então pegava a harmônica.
+- A mediana de 41 min era puxada pelo simulado (74 de 106 arquivos).
+
+**Conclusão:**
+- O período real do WELL-00014 é de **cerca de 80 a 89 min**; o do simulado, de cerca de 48 a 53 min.
+- Os "41 min" da Fase 1 e do pôster do CIC são **um artefato de método** (harmônica).
+- A interpretação registrada antes ("golfada de 41 min mais envelope de 70 min", erro nº 17) estava errada: o "envelope" era o próprio ciclo.
+
+**Consequências:**
+1. A justificativa da janela de 30 min ("cobre cerca de 2/3 do ciclo de 41 min") **cai**: no poço real, 30 min cobrem cerca de 1/3 do ciclo. A janela vira fator do DOE com níveis maiores (por exemplo, 30, 45, 60 e 90 min), e é decisão do Caio.
+2. **Errata:** o pôster e o resumo do CIC 2026 citaram 41 min.
+3. A camada B usa o período por picos no tempo, confirmado pela autocorrelação.
+
+**Figura:** `results/reports/figs/ritmo_tira_teima_periodo.png` · **Tabela:** `results/periodo_ciclos_por_arquivo.csv`
+
+### 8.2 A primeira hora sem rótulo
+
+**O que é:** em **todo** arquivo real do 3W (normal e de slugging; 93 de 93 normais do WELL-00001, 208 de 208 dos poços extras e 32 de 32 de slugging), os primeiros 60 min têm rótulo NaN. No 3W 2.0, NaN é a classe **"Desconhecido"**: a condição do poço naquele momento não é conhecida (Vargas et al., 2026, p. 5). No total, 5,26% das observações (p. 12). Os simulados não têm esse trecho.
+
+**O que acontece nela** (`src/analise_primeira_hora.py`, figura `rotulo_primeira_hora_desconhecida.png`):
+- WELL-00014: a oscilação na primeira hora é igual à do resto do arquivo (0,98). O slugging já estava estabelecido.
+- **WELL-00001 (o poço novo do teste 1):** a oscilação começa em 41% da típica nos primeiros 30 min e vai a 71% entre 30 e 59 min. O slugging ainda se formava, e o modelo de 12 features deu probabilidade perto de zero nos primeiros cerca de 33 min. Esses eram os "erros".
+- Normal do WELL-00001: oscila um pouco mais na primeira hora (1,30).
+
+**Decisão (Caio, 30/11/2026):** tirar do treino e da avaliação as janelas reais que tocam a primeira hora (início antes de 3.600 s), como mandam Vargas et al. (2026, p. 5) e (2019, p. 6), e **refazer todos os experimentos**. Script `src/filtrar_primeira_hora.py`. As tabelas filtradas são `*_sem1h`, e os originais foram mantidos.
+
+| Tabela | Janelas antes | Retiradas (normal / slugging) | Depois |
+|---|---|---|---|
+| treino | 79.021 | 980 / 1.338 | 76.703 |
+| validação | 2.918 | 233 / 280 | 2.405 |
+| teste oficial (não usado) | 2.873 | 273 / 201 | 2.399 |
+| poços extras (3 sensores) | 22.688 | 5.906 / 0 | 16.782 |
+| poços extras (2 pressões) | 32.548 | 7.835 / 0 | 24.713 |
+
+**Antes × depois** (`src/comparar_primeira_hora.py`, `results/comparacao_primeira_hora.csv`, figura `rotulo_antes_depois_primeira_hora.png`):
+
+| Experimento | 30 features | 12 features |
+|---|---|---|
+| Validação original (F1) | 1,000 → 1,000 | 1,000 → 1,000 |
+| Teste 1, poço novo (recall) | 0,427 → **0,711** | 0,891 → **1,000** |
+| Teste 2, poço novo, só real (F1) | 0,000 → **0,000** | 0,934 → 0,989 |
+| Teste 2, poço novo, real + simulado (F1) | 0,559 → 0,834 | 0,941 → **1,000** |
+| Teste 4, alarme falso em normal novo | 0,361 → 0,357 | 0,123 → 0,127 |
+| Teste 5, futuro do mesmo poço (F1) | 0,998 → 0,999 | 0,972 → 0,980 |
+| Teste 6, poço novo, 8 features só pressões (recall) | | 0,870 → 0,978 |
+
+**Leitura:**
+- **Os "erros" do modelo de 12 no poço novo eram todos da hora desconhecida.** Sem ela, ele acerta 100% do slugging do poço novo, sem alarme falso.
+- **O atalho do modelo de 30 continua:** mesmo sem a primeira hora, ele perde 29% do slugging no poço novo, e treinado só com real continua com F1 = 0.
+- **O alarme falso em poços normais novos não mudou** (12% para o de 12). Esse problema é da falta de diversidade de poços normais, não da primeira hora.
+- **Nenhuma conclusão anterior se inverteu.** Todas ficaram mais nítidas.
+
+**Daqui para frente:** os experimentos usam as tabelas `*_sem1h` (decisão do Caio).
+
+**Bônus para a discussão:** a primeira hora do WELL-00001 mostra a oscilação crescendo até virar slugging. É o mais perto que o 3W chega de um "antes" da classe 3, mas está rotulado como Desconhecido e não pode virar dado de treino. Ainda assim, vale como ilustração na discussão do marco.
