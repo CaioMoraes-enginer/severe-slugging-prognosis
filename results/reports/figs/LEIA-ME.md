@@ -1,11 +1,12 @@
 # Figuras do TCC
 
-Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `atalho_` (pista errada: nível × oscilação), `ilustracao_` (desenhos), `logo_`.
+Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `atalho_` (pista errada: nível × oscilação), `marco_` (marco da mudança de rota), `ilustracao_` (desenhos), `logo_`.
 
 Renomeadas em 30/11/2026. O roteiro do texto (`00_GUIAS_DO_TCC/3_roteiro_do_texto.html`) indica onde cada uma entra.
 
 | Arquivo | O que mostra | Nome antigo |
 |---|---|---|
+| `marco_mudanca_de_rota.png` | 🚩 MARCO da Fase 4: (a1) classe com o antes × (a2) classe 3 só com o durante (primeira hora sem rótulo); (b) ciclos de pressão dentro do slugging; (c) teto da validação × testes de poço novo. Gerada por `src/figura_marco_rota.py` (30/11/2026) | `(nova)` |
 | `atalho_auc_nivel_vs_oscilacao.png` | Atalho de nível: AUC de cada feature sozinha (treino × validação) e dentro do mesmo poço; gerada por `src/figura_atalho_nivel.py` (30/11/2026) | `(nova)` |
 | `assinatura_amplitude_pico_a_pico.png` | Amplitude pico a pico da pressão: normal x slugging | `f08_amplitude.png` |
 | `assinatura_desvio_padrao_pressoes.png` | Desvio-padrão das pressões: normal x slugging (versão do relatório) | `f05_std.png` |

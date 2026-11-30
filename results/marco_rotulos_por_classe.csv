@@ -1,0 +1,11 @@
+classe,evento,instancias_reais,com_periodo_normal,com_periodo_transitorio
+0,normal,594,0,0
+1,aumento abrupto de BSW,4,4,4
+2,fechamento espúrio da DHSV,22,22,22
+3,SEVERE SLUGGING,32,0,0
+4,instabilidade de fluxo,343,0,0
+5,perda rápida de produtividade,11,11,11
+6,restrição rápida no PCK,6,6,6
+7,incrustação no PCK,36,36,36
+8,hidrato na linha de produção,14,14,14
+9,hidrato na linha de serviço,57,57,14
