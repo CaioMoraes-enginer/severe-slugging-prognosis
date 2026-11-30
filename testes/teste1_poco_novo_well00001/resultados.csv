@@ -1,0 +1,4 @@
+modelo,f1_slugging,f1_macro,pr_auc,roc_auc,precisao,recall,VN,FP,FN,VP,segundos_treino
+dummy (sempre a classe mais comum),0.329,0.164,0.197,0.5,0.197,1.0,0,1347,0,330,
+30 features,0.599,0.767,0.933,0.944,1.0,0.427,1347,0,189,141,4.4
+12 features (oscilação),0.942,0.965,0.977,0.99,1.0,0.891,1347,0,36,294,7.2
