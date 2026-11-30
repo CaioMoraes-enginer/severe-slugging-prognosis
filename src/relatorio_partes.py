@@ -104,7 +104,7 @@ def parte5_html():  # Parte 5: o atalho de nível medido nas 30 features e a dec
   <tr><td>teste</td><td>WELL-00001</td><td>normal</td><td>69,5 °C</td><td>14,1 MPa</td><td>30 kPa</td></tr>
   <tr><td>teste</td><td>WELL-00014</td><td>slugging</td><td>31 °C</td><td>14,8 MPa</td><td>396 kPa</td></tr></table>
   {_kids("É como uma prova em que todas as respostas certas estão escritas em caneta azul e as erradas em caneta preta. Dá para tirar 10 olhando a cor da caneta, sem saber a matéria. O modelo pode tirar 10 olhando a temperatura (qual poço), sem entender o slugging.")}
-  {_ref("Geirhos et al. (2020), resumo (p. 665) e seção 4.1: relação sistemática entre classe e contexto cria oportunidade de atalho; Kapoor e Narayanan (2023) (correlação espúria).")}
+  {_ref("Geirhos et al. (2020), p. 665 e 667: relação sistemática entre classe e contexto cria oportunidade de atalho; Kapoor e Narayanan (2023) (correlação espúria).")}
 </div>
 
 <div class="card">
@@ -122,7 +122,7 @@ def parte5_html():  # Parte 5: o atalho de nível medido nas 30 features e a dec
   {_conc("A oscilação da pressão no TPT separa as classes nos três conjuntos e também dentro de um mesmo poço (AUC ≈ 0,97). As features de nível da temperatura separam a validação e o teste com AUC = 1,000 porque reconhecem o poço, e não o slugging. O slugging é um efeito de pressão.")}
   <div class="warn"><b>⚠️ Risco nos dois sentidos:</b> o modelo pode aprender "frio = slugging" (WELL-00014) e também pode chamar de slugging o normal da validação, que está a 83 °C e 9,7 MPa, parecido com o regime simulado. As features de nível podem inflar a nota ou derrubá-la; nenhuma das duas coisas mede o slugging.</div>
   <div class="warn" style="margin-top:10px"><b>Limitação da checagem no mesmo poço:</b> o WELL-00001 tem só 1 arquivo de slugging (330 janelas), todo no treino. É a melhor comparação controlada que a base permite, não uma prova geral.</div>
-  {_ref("Geirhos et al. (2020), seções 4.2, 6.1 e 6.2: o aprendizado discriminativo usa qualquer pista suficiente; atalhos se revelam ao testar fora da distribuição de treino.")}
+  {_ref("Geirhos et al. (2020), p. 668 a 670: o aprendizado discriminativo usa qualquer pista suficiente; atalhos se revelam ao testar fora da distribuição de treino.")}
 </div>
 
 <div class="card">
@@ -142,7 +142,7 @@ def parte5_html():  # Parte 5: o atalho de nível medido nas 30 features e a dec
     <li><b>Para a Fase 7:</b> o SHAP deve mostrar se a temperatura domina o modelo de 30 features (prova visual do atalho).</li>
   </ul>
   {_kids("Antes do jogo, combinamos a regra: se o time só com os jogadores 'da física' empatar com o time completo, ele é o titular. Assim ninguém muda a regra depois de ver o placar.")}
-  {_ref("Geirhos et al. (2020), seções 6.1 e 6.2; Cawley e Talbot (2010), p. 2079, 2080 e 2103 (escolher o modelo olhando os dados da avaliação dá estimativa otimista); Lundberg e Lee (2017), p. 1.")}
+  {_ref("Geirhos et al. (2020), p. 668 a 670; Cawley e Talbot (2010), p. 2079, 2080 e 2103 (escolher o modelo olhando os dados da avaliação dá estimativa otimista); Lundberg e Lee (2017), p. 1.")}
 </div>
 
 <div class="card">

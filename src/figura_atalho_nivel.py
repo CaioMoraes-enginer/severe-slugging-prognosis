@@ -14,7 +14,7 @@
 # e todo slugging do WELL-00014. Uma feature de nível (por exemplo, a
 # temperatura média) pode separar as classes só por reconhecer o poço. Isso é
 # um "atalho" (shortcut): regra que vai bem no teste de sempre e falha em
-# condição nova (Geirhos et al., 2020, seções 4.1 e 6.1).
+# condição nova (Geirhos et al., 2020, p. 667 e 668).
 #
 # Saídas:
 #   results/atalho_auc_por_feature.csv

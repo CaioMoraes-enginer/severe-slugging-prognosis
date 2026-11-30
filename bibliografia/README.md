@@ -39,10 +39,9 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Comparação estatística de classificadores | [demsar2006](fichamentos/demsar2006.md) | Aberto (JMLR) | ✅ |
 | Ajuste de parâmetros em ML e DL (livro) | [bartz2023](fichamentos/bartz2023.md) | Aberto (Springer, CC BY 4.0) | ✅ |
 | DOE clássico (livro-texto) | [montgomery_runger2021](fichamentos/montgomery_runger2021.md) | Minha Biblioteca (login UNESP) | ✅ |
-| Atalho (shortcut learning): o modelo acerta pela pista errada | [geirhos2020](fichamentos/geirhos2020.md) | Versão final paga na Nature; texto dos autores aberto no arXiv (2004.07780, lido pelo ar5iv) | ✅ |
+| Atalho (shortcut learning): o modelo acerta pela pista errada | [geirhos2020](fichamentos/geirhos2020.md) | Pago (Nature); PDF obtido pelo Caio pela UNESP | ✅ |
 | Seleção de modelo sem viés: critério fixado antes, avaliação separada | [cawley2010](fichamentos/cawley2010.md) | Aberto (JMLR) | ✅ |
 
 ## PDFs que ainda faltam baixar
 - lujanmoreno2018: (baixar: LujanMoreno_2018_DOE_RSM_ML_ESWA.pdf)
 - montgomery_runger2021: (e-book na Minha Biblioteca, não baixável)
-- geirhos2020: (ler pelo arXiv: https://arxiv.org/abs/2004.07780)
