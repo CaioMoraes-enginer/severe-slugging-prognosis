@@ -19,9 +19,11 @@ O alerta do TCC deve servir para os dois usos:
 |---|---|---|---|---|
 | 1º | [teste1_poco_novo_well00001](teste1_poco_novo_well00001/) | O modelo reconhece slugging num poço em que nunca viu slugging, sem a pista do poço? | Roberts (2017), p. 916 e 919; Leinonen (2024), p. 1; Saeb (2017), p. 2 | ✅ feito: 30 features recall 0,43 × 12 features recall 0,89 (0 falsos alarmes) |
 | 2º | [teste3_adivinhar_a_origem](teste3_adivinhar_a_origem/) | As features carregam a "assinatura" da origem (real ou simulado)? | Leinonen (2024), p. 11, 14 e 16 | ✅ feito: real × simulado distinguíveis (acurácia balanceada 0,97 a 0,98) |
-| 3º | [teste2_impacto_do_simulado](teste2_impacto_do_simulado/) | O simulado ajuda ou atrapalha a reconhecer o slugging real? | Vargas et al. (2019), p. 7; Marins et al. (2021), p. 8 | a fazer |
-| 4º | [teste5_temporal_mesmo_poco](teste5_temporal_mesmo_poco/) | Treinando com o passado do poço, o modelo acerta o futuro do mesmo poço? | Saeb (2017), p. 2 | a fazer |
-| 5º | [teste4_pocos_normais_extras](teste4_pocos_normais_extras/) | Com os 8 poços normais que ficaram de fora na Fase 2, o modelo separa normal de slugging deixando um poço de fora? | Roberts (2017), p. 917 e 924; Saeb (2017) | ampliação (levar ao Prof. Daniel) |
+| 3º | [teste2_impacto_do_simulado](teste2_impacto_do_simulado/) | O simulado ajuda ou atrapalha a reconhecer o slugging real? | Vargas et al. (2019), p. 7; Marins et al. (2021), p. 8 | ✅ feito: no poço novo, 30 features só real F1 0,00; 12 features 0,93 a 0,94 |
+| 4º | [teste5_temporal_mesmo_poco](teste5_temporal_mesmo_poco/) | Treinando com o passado do poço, o modelo acerta o futuro do mesmo poço? | Saeb (2017), p. 2 | ✅ feito: 30 features F1 0,998 × 12 features 0,972 (mesmo poço) |
+| 5º | [teste4_pocos_normais_extras](teste4_pocos_normais_extras/) | Com os 8 poços normais que ficaram de fora na Fase 2, o modelo separa normal de slugging deixando um poço de fora? | Roberts (2017), p. 917 e 924; Saeb (2017) | ✅ feito (4 dos 8 poços tinham os 3 sensores): alarme falso 30 features 87% → 36%; 12 features 45% → 12% |
+
+**Resumo e pontos para discussão:** [RESULTADOS_COMPILADOS.md](RESULTADOS_COMPILADOS.md)
 
 ## Regras comuns a todos os testes
 
