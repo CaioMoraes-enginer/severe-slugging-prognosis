@@ -24,6 +24,8 @@ O alerta do TCC deve servir para os dois usos:
 | 5º | [teste4_pocos_normais_extras](teste4_pocos_normais_extras/) | Com os 8 poços normais que ficaram de fora na Fase 2, o modelo separa normal de slugging deixando um poço de fora? | Roberts (2017), p. 917 e 924; Saeb (2017) | ✅ feito (4 dos 8 poços tinham os 3 sensores): alarme falso 30 features 87% → 36%; 12 features 45% → 12% |
 | 6º | [teste6_so_pressoes](teste6_so_pressoes/) | Tirar a temperatura por completo (8 features, só pressões) melhora, e traz mais poços? | Geirhos (2020), p. 667; Roberts (2017), p. 913 e 916 | ✅ feito: não melhora; 12 features continua o mais equilibrado (alarme falso 0,12 × 0,30) |
 
+**🚩 Estes testes levaram ao MARCO da Fase 4** (o 3W só permite reconhecer o slugging em andamento → camadas A + B): [`../docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md`](../docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md).
+
 **Resumo e pontos para discussão:** [RESULTADOS_COMPILADOS.md](RESULTADOS_COMPILADOS.md)
 
 ## Regras comuns a todos os testes

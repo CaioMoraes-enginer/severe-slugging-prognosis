@@ -86,6 +86,31 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 | **LSTM sobre a sequência da janela**, entrada 3D [amostras, passos, sensores], normalização ajustada só no treino | É a outra metodologia da comparação; lê a ordem dos dados | 📚 Hochreiter e Schmidhuber (1997), p. 1; Greff et al. (2017), p. 1; Karim et al. (2018), p. 1; Bayazitova et al. (2024), p. 13; Kapoor e Narayanan (2023), L1.2 |
 | **Ablações registradas para depois**: janela 15/30/60 min; normalização global × por instância × por poço; 2 × 3 sensores | Testar se as escolhas acima seguram quando mudadas | 📚 Turan e Jäschke (2021), p. 2 e 4 (janela como hiperparâmetro) |
 
+## 🚩 MARCO da Fase 4: a mudança de rota (Caio, 30/11/2026)
+
+> Decisão mais importante do TCC até aqui. Nota completa (linha do tempo, evidências, opções, bibliografia, lembretes): [`../docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md`](../docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md). Figura: `results/reports/figs/marco_mudanca_de_rota.png` (script `src/figura_marco_rota.py`).
+
+| Decisão | Por quê (evidência) | Referência | Onde |
+|---|---|---|---|
+| **O problema passa a ter duas camadas: A (detecção precoce) + B (prognóstico do próximo pico)** | Nenhuma instância da classe 3 tem período normal ou transitório antes do evento (0 de 32 reais; as classes 1, 2, 5, 6, 7, 8 e 9 têm em 100%). Sem o "antes", nenhum modelo (XGBoost ou LSTM) aprende a prever o início; só reconhece o slugging em andamento | 📚 Vargas et al. (2019), p. 5 (transitório = pré-evento, para classificação antecipada) e p. 6; Marins et al. (2021), p. 9 · 📊 `results/marco_rotulos_por_classe.csv` | dossiê, seção 3.1 |
+| **Camada A: detecção precoce com 30 min de sinal**, medida contra a janela de 5 h dos especialistas | Antecipar a confirmação humana em horas; o tamanho da janela vira fator do DOE (5, 10, 15 e 30 min) | 📚 Vargas et al. (2019), seção 2.3, Tabela 1, p. 4; p. 3 (agir com antecedência) | DOE |
+| **Camada B, feita AGORA com o XGBoost: minutos até o próximo pico de pressão**, sempre contra a regra simples "um período depois do último pico" | Os ciclos dentro do slugging são muito regulares (variação de 4% no WELL-00014), então a regra simples é o piso a vencer (mesma lógica do dummy). É prognóstico de verdade e útil ao operador (agir no choke antes da golfada) | 📚 Vargas et al. (2019), p. 3 (periodicidade); ⚠️ física do ciclo (Pedersen et al., 2017, e revisões de 2024) a fichar; ⚠️ medida de erro de previsão (Hyndman e Koehler, 2006) a obter | a criar |
+| **Nova ordem do TCC:** camada B (XGBoost) → DOE com a janela (camada A) → LSTM nas duas camadas → SHAP nas duas → teste oficial → escrita | A camada B usa as mesmas features e o mesmo modelo recém-montado; a LSTM entra já nas duas camadas; o bootstrap fica para onde de fato diferencia modelos | 📊 testes 1 a 6 (`testes/RESULTADOS_COMPILADOS.md`) | painel |
+| **Descartado:** prever o início do slugging a partir de outros eventos (instabilidade, hidrato) | O 3W não rotula essa passagem; fica como trabalho futuro | 📚 Vargas et al. (2019), p. 4; Marins et al. (2021), p. 8 | conclusão |
+| **Mantido:** a palavra "prognóstico" no título | A camada B é prognóstico do próximo ciclo; o refinamento será comunicado ao Prof. Daniel | conversa de 30/11/2026 | ⚠️ falar com o Prof. Daniel |
+
+### Testes de generalização que sustentam o marco (30/11/2026)
+
+| Teste | Resultado-chave | Pasta |
+|---|---|---|
+| Validação original | F1 = 1,000 com 30 e 12 features (teto, classe = poço) | `src/xgboost_passo2.py` |
+| 1. Poço novo | recall 0,43 (30) × 0,89 (12), sem falso alarme | `testes/teste1_poco_novo_well00001` |
+| 2. Impacto do simulado (benchmark do Vargas) | poço novo: 30 só real F1 0,00; 12 entre 0,93 e 0,94 | `testes/teste2_impacto_do_simulado` |
+| 3. Adivinhar a origem | real × simulado distinguíveis (0,97 a 0,98) | `testes/teste3_adivinhar_a_origem` |
+| 4. Normal de poço novo | alarme falso 87% → 36% (30); 45% → 12% (12) | `testes/teste4_pocos_normais_extras` |
+| 5. Futuro do mesmo poço | F1 0,998 (30) × 0,972 (12) | `testes/teste5_temporal_mesmo_poco` |
+| 6. Só pressões | tirar toda a temperatura não ajuda; o atalho é o nível | `testes/teste6_so_pressoes` |
+
 ## Herança do TCC do Ian (Rolim, 2024, mesmo orientador)
 
 O TCC do Ian Ryuji Matsumoto Rolim (Engenharia Elétrica, FEG, 2024, orientador prof. Daniel) é a base de várias ideias deste trabalho. O que veio de lá, com a página:
@@ -152,5 +177,12 @@ Decisões que são nossas e ainda não têm artigo que as sustente diretamente. 
 
 > Fechadas em 30/11 (ver tabela da Fase 4): margem = um erro-padrão (Hastie et al., 2009, p. 244); LSTM em duas versões (com e sem a média da janela); outra base fica para trabalhos futuros.
 2. **Desenho do experimento (DOE) para os parâmetros nossos** (janela, passo, limiares, sensores, features, normalização): opções, bibliografia e fatores em [`docs/dossie-metodologico/plano-doe-opcoes.md`](../docs/dossie-metodologico/plano-doe-opcoes.md).
+
+4. 🚩 **Primeira hora sem rótulo** (achado do marco): em todos os 32 arquivos reais de slugging, os primeiros 60 min não têm rótulo, e o pipeline os tratou como slugging. Decidir se essas janelas saem do treino e da avaliação (Vargas et al., 2019, p. 6) e refazer os testes 1 e 2.
+5. **Poços normais extras no pipeline oficial** (teste 4: alarme falso 45% → 12%). Revê o escopo da Fase 2; levar ao Prof. Daniel.
+6. **Versão com 6 features** (só desvio e amplitude), por causa do WELL-00006 e do WELL-00019 (forma que engana em sinal quase parado).
+7. **Calibração do limiar** em poço novo, sem gastar a validação.
+8. **Onde o bootstrap de 1.000 rodadas faz sentido** depois do teto da validação.
+9. **Período dos ciclos:** conciliar os 41 min da Fase 1 com os 80 a 86 min medidos agora no WELL-00014 (camada B, passo 1).
 
 Referências citadas nas notas das fases que ainda **não têm fichamento** em `bibliografia/`: Han, Kamber e Pei (2011); Tariq et al. (2021); Di Meglio et al. (2012); Theyab (2018); Xu et al. (2023); Nair e Sarica (2018).

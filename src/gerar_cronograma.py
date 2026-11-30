@@ -76,15 +76,21 @@ PHASES = [
             ("Carregar as janelas no notebook 04 (xgboost instalado)", "done"),
             ("Bibliografia de cada etapa (bibliografia/: BibTeX + 17 fichamentos conferidos, PDFs na pasta Bibliografias)", "done"),
             ("30 features por janela (src/features_janela.py + notebook 04, blocos 1 a 6; conferido à mão e com a SciPy)", "done"),
-            ("Baseline burro (dummy): o piso de comparação", "todo"),
+            ("Baseline burro (dummy): o piso de comparação (src/baseline_dummy.py)", "done"),
             ("Diagnóstico do atalho de nível: AUC de cada feature + checagem no mesmo poço (src/figura_atalho_nivel.py; guia 2, Parte 5)", "done"),
-            ("XGBoost baseline (9 estatísticas de Marins et al. 2021 + amplitude = 10 × 3 sensores = 30 features)", "todo"),
-            ("Ablação: XGBoost só com oscilação e forma (12 features) para medir o atalho de nível", "todo"),
+            ("XGBoost baseline com 30 features (padrões de Probst et al. 2019): F1 = 1,000 na validação (teto, classe = poço)", "done"),
+            ("Ablação: XGBoost só com oscilação e forma (12 features): também 1,000 na validação", "done"),
+            ("Testes de generalização 1 a 6 (testes/; compilado em testes/RESULTADOS_COMPILADOS.md)", "done"),
+            ("🚩 MARCO: rótulos do 3W conferidos (classe 3 sem o antes) e decisão A + B (docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md)", "done"),
+            ("Camada B, passo 0: fichar pelo Docling a física do ciclo do slugging + obter a referência de erro de previsão", "todo"),
+            ("Camada B, passo 1: detectar os ciclos (conciliar 41 min da Fase 1 × 80 a 86 min) e montar o alvo (minutos até o próximo pico)", "todo"),
+            ("Camada B, passo 2: XGBoost × regra simples (um período depois do último pico), por arquivo", "todo"),
+            ("Primeira hora sem rótulo: decidir o tratamento e refazer os testes 1 e 2", "todo"),
             ("Exploração: z-score + PCA e distribuições das features (fora do texto principal)", "todo"),
             ("LSTM baseline (instalar TensorFlow; scaler train-only)", "todo"),
-            ("Registrar F1/precisão/recall/PR-AUC em results", "todo"),
+            ("Registrar F1/precisão/recall/PR-AUC em results", "done"),
             ("DOE: bibliografia de planejamento de experimentos (Montgomery e Runger 2021; Lujan-Moreno et al. 2018; Bergstra; Probst; Demšar; Bartz)", "done"),
-            ("DOE: escolher o desenho (opção 1 clássica, 2 ML ou 3 meio-termo), fatores e níveis", "todo"),
+            ("DOE: escolher o desenho (opção 1 clássica, 2 ML ou 3 meio-termo), fatores e níveis, incluindo a janela 5/10/15/30 min (camada A)", "todo"),
             ("DOE: montar a matriz de testes e rodar a triagem (screening) com o XGBoost", "todo"),
             ("DOE: ANOVA dos efeitos e interações; fixar os parâmetros nossos com base no resultado", "todo"),
         ],
@@ -137,14 +143,16 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (27 referências) e o porquê de cada decisão (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md) prontos no repositório; plano de DOE com chutes iniciais. Passo 1 (30 features) feito; próximo: dummy e XGBoost. Em paralelo: CIC 2026 entregue; texto no Overleaf."
-META_IMEDIATA = "Fase 4: rodar o dummy (feito 30/11, discutir) e e o XGBoost sobre as 30 features (configuração atual = referência) e a ablação de 12, medindo F1 nas três formas + PR-AUC na validação real; depois escolher o desenho do DOE."
+FOCO_ATUAL = "Fase 4 EM ANDAMENTO, depois do 🚩 MARCO de 30/11: o 3W só permite reconhecer o slugging em andamento (classe 3 sem o antes), então o TCC passa a ter duas camadas: A (detecção precoce com 30 min × 5 h dos especialistas) e B (prognóstico: minutos até o próximo pico). Próximo: camada B com o XGBoost. Testes de generalização 1 a 6 feitos (o modelo de 12 features é o mais equilibrado)."
+META_IMEDIATA = "Camada B (prognóstico do próximo pico) com o XGBoost: passo 0 (fichar a física do ciclo pelo Docling + referência de erro de previsão), passo 1 (detectar os ciclos e montar o alvo), passo 2 (XGBoost × regra simples, por arquivo). Antes: decidir o tratamento da primeira hora sem rótulo e comunicar o marco ao Prof. Daniel."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
 ONDE_ESTAMOS = {
     "Fase atual": [
-        "Fase 4 (Modelos Baseline) em andamento, começando pelo XGBoost.",
+        "Fase 4 em andamento. 🚩 MARCO (30/11): duas camadas, A (detecção precoce) + B (prognóstico do próximo pico); nota completa em docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md, figura results/reports/figs/marco_mudanca_de_rota.png, guia 2 Parte 6.",
+        "Testes de generalização 1 a 6 (testes/): poço novo recall 0,43 (30 features) × 0,89 (12); alarme falso em normal novo 0,36 × 0,12; futuro do mesmo poço 0,998 × 0,972; simulado não substitui o real; tirar toda a temperatura não ajuda.",
+        "Achado do marco: em todos os 32 arquivos reais de slugging, a primeira hora não tem rótulo, e o pipeline a tratou como slugging (pendência).",
         "Passo 1 feito (30/11): 30 features por janela em data/processed/features_L1800_s60_30feat (src/features_janela.py + notebook 04). Zero faltantes; desvio da P-TPT na validação: mediana 15 kPa (normal) × 505 kPa (slugging).",
         "Bibliografia: 27 referências em bibliografia/ (BibTeX + fichamento com página; PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
         "Atalho de nível medido (30/11, guia 2, Parte 5): na validação e no teste classe = poço; o nível da temperatura separa ali com AUC = 1,000 (0,55 no treino), enquanto desvio e amplitude da P-TPT separam nos três conjuntos e dentro do mesmo poço (AUC ≈ 0,97). Temperatura do WELL-00001 conferida: não está travada.",
@@ -168,14 +176,17 @@ ONDE_ESTAMOS = {
         "Atalho de nível (Caio, 30/11): XGBoost com 30 e com 12 features (só oscilação) lado a lado; limitação classe = poço declarada no texto; critério de desempate fixado antes: a ablação vira principal se o F1 dela na validação ficar a até 1 erro-padrão do de 30 (regra do um erro-padrão, Hastie et al. 2009, p. 244). Base: Geirhos et al. (2020); Cawley e Talbot (2010).",
         "LSTM (Caio, 30/11): duas versões lado a lado, com o sinal original e com a média de cada janela subtraída (mesma ideia da ablação 30 × 12).",
         "Outra base de dados (Caio, 30/11): não entra; fica em trabalhos futuros.",
+        "🚩 MARCO (Caio, 30/11): A + B, com B agora; prever minutos até o próximo pico, sempre contra a regra simples; título mantido (refinamento a comunicar ao Prof. Daniel). Base: Vargas et al. (2019), p. 3, 4, 5 e 6.",
+        "Hiperparâmetros do XGBoost (Caio, 30/11): padrões ótimos para AUC de Probst et al. (2019, Tabela 3, p. 15).",
+        "Caso de uso (Caio, 30/11): poços novos e monitoramento dos mesmos poços.",
         "SHAP mantido na Fase 7 para explicar cada alerta (Lundberg e Lee 2017: Kernel SHAP serve para o XGBoost e Deep SHAP para a LSTM).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Baseline dummy (piso de comparação).",
-        "2. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real; depois a ablação só com oscilação e forma.",
-        "3. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",
-        "4. Análise do DOE (vai levar tempo): escolher o desenho, fatores e níveis em docs/dossie-metodologico/plano-doe-opcoes.md. Chutes iniciais: opção 3 (meio-termo), triagem fatorial fracionária com o XGBoost nos fatores de dado e janela (janela, passo, limiares de congelamento e interpolação, sensores), porque Montgomery e Runger (2021, p. 287) mostram que um fator de cada vez não enxerga interações; ablação direta nos fatores de modelo; config escolhida vai para a LSTM.",
-        "5. Rodar as ablações restantes e registrar tudo em results/.",
+        "1. Camada B com o XGBoost: fichar a física do ciclo (Docling) e obter a referência de erro de previsão; detectar os ciclos e montar o alvo; XGBoost × regra simples, por arquivo.",
+        "2. DOE, incluindo a janela 5/10/15/30 min (camada A: com quantos minutos o modelo reconhece o slugging, frente às 5 h dos especialistas).",
+        "3. LSTM (Fase 5) nas duas camadas (instalar TensorFlow com GPU; no Windows, via WSL2).",
+        "4. SHAP (Fase 7) nas duas camadas.",
+        "5. Teste oficial, uma vez só, e escrita.",
     ],
     "Pendências e pontos em aberto": [
         "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
@@ -185,14 +196,20 @@ ONDE_ESTAMOS = {
         "Qual forma de F1 é a principal: decidir na Fase 6 (avaliação).",
         "TensorFlow ainda não instalado no venv.",
         "Limitação de validade externa: praticamente um único poço real com slugging.",
-        "Não há início de slugging dentro dos arquivos (sem rótulo 103): o prognóstico é por janela, com rótulo da instância.",
+        "🚩 Resolvido pelo marco: não há início de slugging nos arquivos; o prognóstico passa a ser o próximo pico (camada B).",
+        "Primeira hora sem rótulo nos 32 arquivos reais de slugging: decidir o tratamento (Vargas et al., 2019, p. 6) e refazer os testes 1 e 2.",
+        "Período dos ciclos: conciliar 41 min (Fase 1) × 80 a 86 min (WELL-00014, agora).",
+        "Comunicar o marco ao Prof. Daniel (figura + nota do dossiê).",
+        "Poços normais extras no pipeline oficial (teste 4: alarme falso 45% → 12%): levar ao Prof. Daniel.",
+        "Versão com 6 features (desvio e amplitude); calibração do limiar; onde aplicar o bootstrap; métricas por arquivo.",
+        "Pedir ao Caio: Hyndman e Koehler (2006), International Journal of Forecasting (medida de erro de previsão).",
     ],
     "Trabalho paralelo (fora do núcleo)": [
         "CIC 2026: resumo (DOCX), pôster (90×120 cm) e apresentação oral de 11 slides entregues.",
         "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2): https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8",
     ],
     "Onde ficam as coisas": [
-        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 5) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
+        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 6) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
         "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado). Por que de cada decisão: 00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md · referências com página: bibliografia/ · índice: docs/README.md · detalhe por fase: docs/dossie-metodologico · explicações didáticas: docs/explicacoes · memória espelhada: docs/estado-do-projeto",
         "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",

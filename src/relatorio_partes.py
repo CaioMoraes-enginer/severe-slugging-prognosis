@@ -163,3 +163,99 @@ def parte5_html():  # Parte 5: o atalho de nível medido nas 30 features e a dec
   {_ref("Hastie, Tibshirani e Friedman (2009), seção 7.10, p. 244, e p. 61 (regra do um erro-padrão); Benavoli et al. (2017), p. 12 (alternativa não adotada); Geirhos et al. (2020), p. 667 a 670.")}
 </div>
 """
+
+
+def parte6_html():  # Parte 6: testes de generalização e o MARCO da mudança de rota (30/11/2026)
+    import base64  # para embutir as figuras no HTML
+    from pathlib import Path  # caminhos
+    raiz = Path(__file__).resolve().parents[1]  # raiz do repositório
+
+    def _img(rel):  # lê uma figura e devolve a tag <img> em base64
+        f = raiz / rel  # caminho da figura
+        if not f.exists():  # se a figura ainda não foi gerada
+            return f"<p><i>figura não encontrada: {rel}</i></p>"  # aviso no lugar da figura
+        dado = base64.b64encode(f.read_bytes()).decode()  # figura em texto base64
+        return f'<img src="data:image/png;base64,{dado}" style="width:100%;border-radius:8px">'  # tag da imagem
+
+    return f"""
+<div class="card" style="background:linear-gradient(135deg,#9b2226,#e76f51);color:#fff">
+  <h2 style="color:#fff;border-left-color:#fff">🚩 PARTE 6: Os testes de generalização e o MARCO da mudança de rota · 30/11/2026</h2>
+  <p style="opacity:.95;margin:0">A decisão mais importante do TCC até aqui. Do primeiro resultado do XGBoost à descoberta de que o 3W só permite reconhecer o slugging em andamento, e à decisão do Caio por duas camadas: detecção precoce (A) e prognóstico do próximo pico (B). Acrescentada sem alterar as Partes 1 a 5. Nota completa: <code>docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md</code>.</p>
+</div>
+
+<div class="card">
+  <h2>P6.1: O primeiro resultado e o teto da validação</h2>
+  <ul>
+    <li><b>Hiperparâmetros (decisão do Caio):</b> padrões ótimos para AUC de Probst et al. (2019, Tabela 3, p. 15), porque vêm de 38 conjuntos de fora e não gastam a validação (Cawley e Talbot, 2010, p. 2102).</li>
+    <li><b>Dummy (piso):</b> F1 de slugging 0,70 e PR-AUC 0,538, que é a proporção de slugging na validação (Saito e Rehmsmeier, 2015, p. 7).</li>
+    <li><b>XGBoost:</b> F1 = <b>1,000</b> com 30 e com 12 features, zero erros. Não houve vazamento (nenhum arquivo em comum). A validação é fácil demais, porque nela classe = poço.</li>
+    <li><b>Consequência:</b> o bootstrap de 1.000 rodadas daria F1 = 1,00 em quase todas. Antes de gastar 4 h nele, era preciso um teste que diferenciasse os modelos.</li>
+  </ul>
+  {_kids("A prova estava fácil demais: os dois alunos tiraram 10. Para saber quem aprendeu de verdade, foi preciso dar uma prova diferente.")}
+  {_ref("Probst et al. (2019), p. 13 e 15; Cawley e Talbot (2010), p. 2102; Saito e Rehmsmeier (2015), p. 7; Geirhos et al. (2020), p. 669 e 670.")}
+</div>
+
+<div class="card">
+  <h2>P6.2: O caso de uso define o teste (decisão do Caio)</h2>
+  <p>O alerta deve servir para <b>poços novos</b> (separar por poço) e para <b>monitorar os mesmos poços</b> (separar pelo tempo). Validar misturando registros do mesmo sujeito superestima muito o acerto: 45% dos estudos revisados por Saeb et al. fazem isso.</p>
+  {_ref("Saeb et al. (2017), p. 2 e 7; Roberts et al. (2017), p. 916 e 924; Leinonen et al. (2024), p. 1.")}
+</div>
+
+<div class="card">
+  <h2>P6.3: Os seis testes (pasta <code>testes/</code>)</h2>
+  <table class="tbl"><tr><th>Teste</th><th>30 features</th><th>12 features (oscilação)</th></tr>
+  <tr><td>1. Slugging em poço novo (recall)</td><td>0,43</td><td><b>0,89</b>, 0 falso alarme</td></tr>
+  <tr><td>2. Poço novo, treino só com real (F1)</td><td>0,00</td><td><b>0,93</b></td></tr>
+  <tr><td>3. Adivinhar real × simulado</td><td>0,98 (pela temperatura)</td><td>0,97 (pela oscilação)</td></tr>
+  <tr><td>4. Alarme falso em normal novo (com outros poços no treino)</td><td>0,36</td><td><b>0,12</b></td></tr>
+  <tr><td>5. Futuro do mesmo poço (F1)</td><td><b>0,998</b></td><td>0,972</td></tr>
+  <tr><td>6. Só pressões (8 features): alarme falso</td><td colspan="2">0,30, pior que as 12; o atalho é o nível da temperatura, não a oscilação dela</td></tr>
+  </table>
+  <ul>
+    <li><b>O atalho de nível tem custo real fora do poço conhecido.</b> O modelo de 30 só vence no mesmo poço.</li>
+    <li><b>O simulado (OLGA) põe a oscilação em outro ponto.</b> A P-MON-CKP quase não oscila no simulado. Sozinho, ele falha nos slugging fracos; junto do real, quase não muda o modelo de 12.</li>
+    <li><b>Para poço novo, falta diversidade de poços normais.</b> Com outros poços normais no treino, o alarme falso cai de 45% para 12%.</li>
+  </ul>
+  {_ref("Vargas et al. (2019), p. 7 (benchmark do simulado); Marins et al. (2021), p. 8; Leinonen et al. (2024), p. 11 e 14; Roberts et al. (2017); Saeb et al. (2017); Geirhos et al. (2020), p. 667. Detalhes: testes/RESULTADOS_COMPILADOS.md.")}
+</div>
+
+<div class="card">
+  <h2>P6.4: 🚩 O MARCO: cadê o prognóstico?</h2>
+  <p>Ao listar as preocupações, a mais séria foi: <b>o modelo prevê ou só reconhece?</b> A conferência dos rótulos no 3W bruto respondeu:</p>
+  <table class="tbl"><tr><th>Classe</th><th>Instâncias reais</th><th>Com período normal antes</th><th>Com transitório (pré-evento)</th></tr>
+  <tr><td>1, 2, 5, 6, 7, 8 e 9</td><td>150</td><td>todas</td><td>todas (exceto parte da 9)</td></tr>
+  <tr><td><b>3, severe slugging</b></td><td>32</td><td><b>0</b></td><td><b>0</b></td></tr>
+  <tr><td>4, instabilidade</td><td>343</td><td>0</td><td>0</td></tr></table>
+  <p>O 3W foi rotulado para que o transitório fosse o <b>período pré-evento</b> da classificação antecipada. A classe 3 não tem esse período. Portanto, com qualquer modelo (XGBoost ou LSTM), só é possível <b>reconhecer o slugging em andamento</b>.</p>
+  <p><b>Achado extra:</b> em todos os 32 arquivos reais de slugging, a <b>primeira hora não tem rótulo</b>. O pipeline a tratou como slugging, e os erros do modelo de 12 no teste 1 ficaram todos ali.</p>
+  {_img("results/reports/figs/marco_mudanca_de_rota.png")}
+  {_kids("Para aprender a avisar 'vai chover', é preciso ver o céu antes da chuva. O 3W só gravou o slugging já chovendo. Então dá para reconhecer a chuva rápido e prever quando vem a próxima pancada, mas não o primeiro pingo.")}
+  {_ref("Vargas et al. (2019), p. 5 (transitório = pré-evento) e p. 6 (sem rótulo fica como está); Marins et al. (2021), p. 9; tabela em results/marco_rotulos_por_classe.csv; script src/figura_marco_rota.py.")}
+</div>
+
+<div class="card">
+  <h2>P6.5: A decisão do Caio: duas camadas</h2>
+  <ul>
+    <li><b>A. Detecção precoce:</b> reconhecer o slugging com 30 min de sinal, contra a janela de <b>5 h</b> dos especialistas (Vargas et al., 2019, seção 2.3, Tabela 1, p. 4). O tamanho da janela (5, 10, 15 e 30 min) entra no DOE.</li>
+    <li><b>B. Prognóstico, feito agora com o XGBoost:</b> durante o slugging, prever <b>quantos minutos faltam para o próximo pico de pressão</b>, sempre contra a regra simples "um período depois do último pico". Os ciclos são regulares: variação de 4% no WELL-00014, período mediano de 80 min, 129 picos em 184 h.</li>
+    <li><b>Descartado:</b> prever o início a partir de outros eventos (o 3W não rotula essa passagem). Fica como trabalho futuro.</li>
+    <li><b>Mantido:</b> "prognóstico" no título. O refinamento será levado ao Prof. Daniel.</li>
+    <li><b>Nova ordem:</b> camada B → DOE com a janela → LSTM nas duas camadas → SHAP nas duas → teste oficial → escrita.</li>
+  </ul>
+  {_conc("O TCC sai mais forte: em vez de prometer o que os dados não permitem, ele mede o que é possível (detecção precoce e previsão do próximo ciclo) e mostra, com evidência, por que o início do slugging não é previsível no 3W.")}
+  {_ref("Vargas et al. (2019), p. 3 e 4; ciclo de 4 etapas: Pedersen et al. (2017) e revisões de 2024 (a fichar); medida de erro de previsão: Hyndman e Koehler (2006) (a obter).")}
+</div>
+
+<div class="card">
+  <h2>P6.6: Lembretes do marco (ainda abertos)</h2>
+  <ol>
+    <li>Decidir o tratamento da primeira hora sem rótulo e refazer os testes 1 e 2.</li>
+    <li>Conciliar o período de 41 min (Fase 1) com os 80 a 86 min de agora.</li>
+    <li>Fichar pelo Docling os artigos de física do slugging e obter a referência de erro de previsão.</li>
+    <li>Gerar as figuras das camadas: B (previsão × regra simples), A (acerto × janela) e a comparação XGBoost × LSTM nas duas.</li>
+    <li>Métricas por arquivo (evento detectado ou não), além de por janela.</li>
+    <li>Pendências dos testes: poços normais extras no pipeline oficial, a versão com 6 features, a calibração do limiar e onde aplicar o bootstrap.</li>
+    <li>Comunicar ao Prof. Daniel o refinamento, com a figura do marco.</li>
+  </ol>
+</div>
+"""
