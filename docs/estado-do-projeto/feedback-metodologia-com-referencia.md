@@ -13,7 +13,7 @@ Caio (2026-11-28, emphatic): "metodologia científica não se discute". Every de
 
 **How to apply:**
 - Before proposing a step, find the reference first; state it with section/page. If none exists, say so and search; never "I think".
-- **Every decision goes into `DECISOES.md` at the repo root** (Caio's single "why of everything" doc, 2026-11-28): decision/value, why, reference (📚 with page / 📊 own data / ⚠️ pending), where in code. Keep its "⚠️ ainda precisa de referência" list honest.
+- **Every decision goes into `00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md` at the repo root** (Caio's single "why of everything" doc, 2026-11-28): decision/value, why, reference (📚 with page / 📊 own data / ⚠️ pending), where in code. Keep its "⚠️ ainda precisa de referência" list honest.
 - Record it in the repo: `bibliografia/referencias.bib` + `bibliografia/fichamentos/<key>.md` (generator script kept in session scratchpad; edit fichamentos directly if needed) and the phase plan in `docs/dossie-metodologico/` (e.g. `fase-4-baseline-plano.md`, decision → reference table).
 - PDFs stay local in `PRH bolsa\Bibliografias` (public repo + copyright); only OA/our notes go to Git. Downloads of OA PDFs via curl are fine; Elsevier PDF download hits a CAPTCHA in the browser pane (never solve it): ask Caio to download those.
 - Rules on what counts as a source: [feedback-erros-a-evitar](feedback-erros-a-evitar.md) (28/11 bibliography entry). Access: [reference-acesso-artigos-unesp](reference-acesso-artigos-unesp.md).

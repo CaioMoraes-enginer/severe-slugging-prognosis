@@ -5,7 +5,7 @@ Este repositório é a **fonte única** de tudo do TCC *Prognóstico de Severe S
 ## Por onde começar
 1. **Onde estamos e o que vem agora:** [`../00_GUIAS_DO_TCC/1_onde_estamos_progresso.html`](../00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) (painel "Onde estamos", gerado por `src/gerar_cronograma.py`).
 2. **Documento-âncora:** [briefing-mestre.md](briefing-mestre.md).
-3. **Por que cada decisão foi tomada (resumo de tudo):** [`../DECISOES.md`](../DECISOES.md). Detalhe por fase: [dossie-metodologico/00-indice.md](dossie-metodologico/00-indice.md).
+3. **Por que cada decisão foi tomada (resumo de tudo):** [`../00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md`](../00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md). Detalhe por fase: [dossie-metodologico/00-indice.md](dossie-metodologico/00-indice.md).
 
 4. **Texto da monografia (LaTeX, abntex2):** Overleaf do Latex UNESP, https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8 (precisa do login da UNESP).
 

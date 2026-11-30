@@ -4,7 +4,7 @@ tags: [tcc, metodologia, doe, experimentos]
 
 # Planejamento de experimentos (DOE): opções para o Caio decidir
 
-> **Criado em 28/11/2026 · Status: em aberto.** Nada aqui está decidido. O documento reúne a bibliografia e as opções para justificar os **parâmetros que são nossos** (os ⚠️ do [`DECISOES.md`](../../DECISOES.md)) por meio de um experimento planejado, e não por escolha solta.
+> **Criado em 28/11/2026 · Status: em aberto.** Nada aqui está decidido. O documento reúne a bibliografia e as opções para justificar os **parâmetros que são nossos** (os ⚠️ do [`00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md`](../../00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)) por meio de um experimento planejado, e não por escolha solta.
 
 ## 1. A ideia
 Um parâmetro nosso (janela, passo, limiares, split) vira um **fator** do experimento, com alguns **níveis** testados. A **resposta** é o desempenho do modelo (F1 nas três formas e PR-AUC). As **sementes** são as **réplicas**. O resultado diz quais fatores pesam, qual faixa é boa e qual é ruim, e esse resultado passa a ser o "porquê" do parâmetro.

@@ -13,9 +13,9 @@ LSTM + XGBoost + SHAP sobre o dataset publico 3W da Petrobras
 
 </div>
 
-> **📌 Guias do TCC (comece por aqui):** [`00_GUIAS_DO_TCC/`](00_GUIAS_DO_TCC/): progresso, discussões e resultados, roteiro do texto.
+> **📌 Guias do TCC (comece por aqui):** [`00_GUIAS_DO_TCC/`](00_GUIAS_DO_TCC/): progresso, discussões e resultados, roteiro do texto, decisões e justificativas.
 >
-> **Por que cada decisão do TCC:** [`DECISOES.md`](DECISOES.md) · **Documentação completa:** [`docs/README.md`](docs/README.md) · **Bibliografia com página:** [`bibliografia/`](bibliografia/) · **Onde estamos:** [`00_GUIAS_DO_TCC/1_onde_estamos_progresso.html`](00_GUIAS_DO_TCC/1_onde_estamos_progresso.html)
+> **Por que cada decisão do TCC:** [`00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md`](00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md) · **Documentação completa:** [`docs/README.md`](docs/README.md) · **Bibliografia com página:** [`bibliografia/`](bibliografia/) · **Onde estamos:** [`00_GUIAS_DO_TCC/1_onde_estamos_progresso.html`](00_GUIAS_DO_TCC/1_onde_estamos_progresso.html)
 
 ## Visao geral
 

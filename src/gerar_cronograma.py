@@ -136,7 +136,7 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (25 referências) e o porquê de cada decisão (DECISOES.md) prontos no repositório; plano de DOE com chutes iniciais. Passo 1 (30 features) feito; próximo: dummy e XGBoost. Em paralelo: CIC 2026 entregue; texto no Overleaf."
+FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (25 referências) e o porquê de cada decisão (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md) prontos no repositório; plano de DOE com chutes iniciais. Passo 1 (30 features) feito; próximo: dummy e XGBoost. Em paralelo: CIC 2026 entregue; texto no Overleaf."
 META_IMEDIATA = "Fase 4: rodar o dummy e o XGBoost sobre as 30 features (configuração atual = referência) e medir F1 nas três formas + PR-AUC na validação real; depois escolher o desenho do DOE."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
@@ -153,7 +153,7 @@ ONDE_ESTAMOS = {
         "Fase 1 (EDA): 594 instâncias normais + 106 de slugging (32 reais, 74 simuladas); ~97% do slugging real vem de um único poço (WELL-00014); período dominante ≈ 41 min (FFT + autocorrelação); a assinatura é a variabilidade da pressão, não o nível.",
         "Fase 2 (Limpeza): 199 instâncias limpas; sensor congelado ou zerado vira ausente; só lacunas de até 30 s são interpoladas (bug de interpolação corrigido e verificado 199/199).",
         "Fase 3 (Janelamento): janelas de 30 min, passo de 60 s, 3 variáveis; treino 79.021 (93,6% slugging), validação 2.918 e teste 2.873, ambos 100% reais.",
-        "Documentação (28/11): Obsidian migrado para o repositório; DECISOES.md com o porquê de cada decisão, a herança do TCC do Ian (que descartou a classe 3), o que ainda falta referenciar e as possíveis discussões, gráficos e resultados.",
+        "Documentação (28/11): Obsidian migrado para o repositório; 00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md com o porquê de cada decisão, a herança do TCC do Ian (que descartou a classe 3), o que ainda falta referenciar e as possíveis discussões, gráficos e resultados.",
     ],
     "Decisões travadas": [
         "Features do XGBoost (Caio, 28/11): 9 estatísticas de Marins et al. (2021) + amplitude = 30 por janela, com as convenções de Marins; ablação só com oscilação e forma; z-score + PCA só exploratório.",
@@ -186,9 +186,9 @@ ONDE_ESTAMOS = {
         "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2): https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8",
     ],
     "Onde ficam as coisas": [
-        "Os 3 guias em HTML: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 4) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html)",
+        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 4) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
-        "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado). Por que de cada decisão: DECISOES.md · referências com página: bibliografia/ · índice: docs/README.md · detalhe por fase: docs/dossie-metodologico · explicações didáticas: docs/explicacoes · memória espelhada: docs/estado-do-projeto",
+        "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado). Por que de cada decisão: 00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md · referências com página: bibliografia/ · índice: docs/README.md · detalhe por fase: docs/dossie-metodologico · explicações didáticas: docs/explicacoes · memória espelhada: docs/estado-do-projeto",
         "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",
     ],
 }

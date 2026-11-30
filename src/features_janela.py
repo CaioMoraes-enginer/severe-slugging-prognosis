@@ -9,7 +9,7 @@
 # "desvio-padrão da P-TPT" significa a mesma coisa em qualquer janela.
 #   Marins et al. (2021), seção 3.1; Turan e Jäschke (2021), p. 2.
 #
-# As 10 estatísticas (decisão do Caio em 28/11/2026, ver DECISOES.md):
+# As 10 estatísticas (decisão do Caio em 28/11/2026, ver 00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md):
 #   9 de Marins et al. (2021, seção 3.1): média, desvio-padrão, assimetria,
 #   curtose, mínimo, máximo, mediana, 1º quartil e 3º quartil;
 #   + amplitude (máximo − mínimo), porque árvores não calculam sozinhas a
@@ -45,7 +45,7 @@ ESTATISTICAS = [  # lista com o nome curto de cada estatística (vira parte do n
     "amplitude",   # 10. amplitude = máximo − mínimo (acrescentada pelo Caio)
 ]  # fim da lista de estatísticas
 
-# Grupos usados na ablação do "atalho de nível" (DECISOES.md, Fase 4):
+# Grupos usados na ablação do "atalho de nível" (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md, Fase 4):
 ESTATISTICAS_NIVEL = ["media", "minimo", "maximo", "mediana", "q1", "q3"]  # as 6 que medem nível (podem denunciar o poço)
 ESTATISTICAS_OSCILACAO = ["desvio", "assimetria", "curtose", "amplitude"]  # as 4 que medem oscilação e forma
 

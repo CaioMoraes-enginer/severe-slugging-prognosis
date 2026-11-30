@@ -29,7 +29,7 @@ description: Mapa de caminhos e regra de ONDE LER no TCC do Caio Leandro de Mora
 | `src/`, `notebooks/` | Scripts e notebooks (01 exploração, 02 limpeza, 04 baseline) |
 | `data/raw/3W/dataset/{0,3}` | Dataset 3W (classes 0 e 3); `data/` fica fora do git |
 | `data/processed/janelas_L1800_s60_3feat/` | Janelas da Fase 3 |
-| `00_GUIAS_DO_TCC/` | **Os 3 guias (comece por aqui):** 1 progresso, 2 discussões e resultados, 3 roteiro do texto |
+| `00_GUIAS_DO_TCC/` | **Os 4 guias (comece por aqui):** 1 progresso, 2 discussões e resultados, 3 roteiro do texto, 4 decisões e justificativas |
 | `results/` | CSVs da EDA e figuras (`results/reports/figs/`, índice no LEIA-ME.md) |
 
 ## Onde salvar coisa nova

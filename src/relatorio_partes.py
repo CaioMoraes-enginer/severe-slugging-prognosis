@@ -24,7 +24,7 @@ def parte4_html():  # Parte 4: da auditoria da limpeza (17/07) até as 30 featur
     return f"""
 <div class="card" style="background:linear-gradient(135deg,#264653,#e76f51);color:#fff">
   <h2 style="color:#fff;border-left-color:#fff">🧪 PARTE 4: Limpeza auditada, janelamento, bibliografia, DOE e as 30 features · 17/07 a 30/11/2026</h2>
-  <p style="opacity:.95;margin:0">Discussões, decisões e resultados desde a Parte 3, <b>acrescentados sem alterar as Partes 1 a 3</b>. Toda afirmação tem a sua referência; o resumo de todas as decisões está em <code>DECISOES.md</code>.</p>
+  <p style="opacity:.95;margin:0">Discussões, decisões e resultados desde a Parte 3, <b>acrescentados sem alterar as Partes 1 a 3</b>. Toda afirmação tem a sua referência; o resumo de todas as decisões está em <code>00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md</code>.</p>
 </div>
 
 <div class="card">
