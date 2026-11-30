@@ -42,6 +42,7 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Atalho (shortcut learning): o modelo acerta pela pista errada | [geirhos2020](fichamentos/geirhos2020.md) | Pago (Nature); PDF obtido pelo Caio pela UNESP | ✅ |
 | Seleção de modelo sem viés: critério fixado antes, avaliação separada | [cawley2010](fichamentos/cawley2010.md) | Aberto (JMLR) | ✅ |
 | Avaliação com dados agrupados (validação em blocos) | [roberts2017](fichamentos/roberts2017.md) | Versão dos autores no site da Univ. de Freiburg (acesso aberto) | ✅ |
+| Avaliação por sujeito (por poço) e caso de uso | [saeb2017](fichamentos/saeb2017.md) | Aberto (CC BY, Oxford); PDF obtido pelo Caio | ✅ |
 | Avaliação deixando uma fonte de fora | [leinonen2024](fichamentos/leinonen2024.md) | Aberto (CC BY); lido na versão dos autores do arXiv (2403.15012v2), páginas desta versão | ✅ |
 | Bootstrap: número de rodadas para erro-padrão e intervalo de confiança | [efron1986](fichamentos/efron1986.md) | Aberto (Project Euclid; versão escaneada do JSTOR); PDF obtido pelo Caio | ✅ |
 | Mudança de distribuição entre treino e validação (dataset shift) | [morenotorres2012](fichamentos/morenotorres2012.md) | Elsevier (login UNESP); PDF obtido pelo Caio | ✅ |
