@@ -14,3 +14,5 @@
 - Seção 2.3, Tabela 1: janela de 5 h usada por especialistas para confirmar o severe slugging (confirmação, não antecipação).
 - Seção 4.1, Regra 4: calcular precisão, recall e F1 em cada rodada; apresentar média e desvio-padrão entre rodadas; F1 médio como métrica principal.
 - Seção 1: NaN e variáveis congeladas são dificuldades reais dos dados de poço (base da limpeza da Fase 2).
+- p. 5 (seção 3): os casos simulados (OLGA) e desenhados existem para diminuir o desbalanceamento dos eventos raros reais.
+- p. 7 (seção 4.1, benchmark do impacto dos simulados): regra 3, deixar uma instância real de fora por rodada (leave one real instance out); em cada rodada, sete pipelines com treinos diferentes (só real, só simulado, só desenhado, real + simulado etc.) e exatamente o mesmo teste (a instância real deixada de fora), com o mesmo número de amostras de cada rótulo. Regra 1: definido para os eventos 1 e 7, os únicos com as três fontes; a classe 3 tem real e simulado.

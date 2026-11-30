@@ -503,7 +503,6 @@ REFS = [
             "p. 11 e 14 (teste de previsão da fonte): treinar um classificador para adivinhar de qual fonte vem cada dado; acertar bem acima do chute indica diferenças sistemáticas entre as fontes (no estudo, 0,969 contra 0,424 do chute).",
             "p. 15: o modelo pode aprender o ruído próprio de cada fonte em vez do padrão fisiológico (equivalente ao atalho de Geirhos et al., 2020).",
             "p. 16: com só duas ou três fontes, deixar uma de fora pode ficar bem pessimista, mas é melhor errar por cautela; checar efeitos de fonte (batch effects) deve ser prática padrão."]),
-]
  dict(key="efron1986", etapa="Bootstrap: número de rodadas para erro-padrão e intervalo de confiança",
   bib="""@article{efron1986,
   author  = {Efron, Bradley and Tibshirani, Robert},
