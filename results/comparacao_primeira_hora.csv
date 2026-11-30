@@ -1,0 +1,21 @@
+experimento,metrica,versao,antes,depois,melhor_quando,diferenca
+validação original (passo 2),F1 slugging,30 features,1.0,1.0,maior,0.0
+validação original (passo 2),F1 slugging,12 features (oscilação),1.0,1.0,maior,0.0
+validação original (passo 2),F1 slugging,dummy,0.7,0.699,maior,-0.001
+teste 1: poço novo,recall,30 features,0.427,0.711,maior,0.284
+teste 1: poço novo,ROC-AUC,30 features,0.944,1.0,maior,0.056
+teste 1: poço novo,recall,12 features (oscilação),0.891,1.0,maior,0.109
+teste 1: poço novo,ROC-AUC,12 features (oscilação),0.99,1.0,maior,0.01
+teste 5: futuro do mesmo poço,F1 slugging,30 features,0.998,0.999,maior,0.001
+teste 5: futuro do mesmo poço,F1 slugging,12 features (oscilação),0.972,0.98,maior,0.008
+teste 3: adivinhar a origem,acurácia balanceada,30 features,0.978,0.982,menor = origem menos reconhecível,0.004
+teste 3: adivinhar a origem,acurácia balanceada,12 features (oscilação),0.973,0.966,menor = origem menos reconhecível,-0.007
+teste 2: poço novo (P1 só real),F1,30 features,0.0,0.0,maior,0.0
+teste 2: poço novo (P4 real + simulado),F1,30 features,0.559,0.834,maior,0.275
+teste 2: poço novo (P1 só real),F1,12 features (oscilação),0.934,0.989,maior,0.055
+teste 2: poço novo (P4 real + simulado),F1,12 features (oscilação),0.941,1.0,maior,0.059
+teste 4: normal de poço novo,alarme falso,30 features,0.361,0.357,menor,-0.004
+teste 4: normal de poço novo,alarme falso,12 features (oscilação),0.123,0.127,menor,0.004
+teste 6: poço novo,recall,30 features,0.427,0.711,maior,0.284
+teste 6: poço novo,recall,12 features (com temperatura),0.891,1.0,maior,0.109
+teste 6: poço novo,recall,8 features (só pressões),0.87,0.978,maior,0.108

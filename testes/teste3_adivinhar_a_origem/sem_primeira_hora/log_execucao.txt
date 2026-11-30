@@ -1,0 +1,17 @@
+janelas: 73905 (66684 simuladas em 74 arquivos; 7221 reais em 28 arquivos)
+30 features: pronto
+12 features (oscilação): pronto
+                        roc_auc        acuracia        acuracia_piso        acuracia_balanceada       
+                           mean    std     mean    std          mean    std                mean    std
+modelo                                                                                                
+12 features (oscilação)   0.998  0.002    0.982  0.009         0.902  0.006               0.966  0.021
+30 features               0.994  0.013    0.995  0.011         0.902  0.006               0.982  0.041
+media__T-JUS-CKP      0.263
+mediana__T-JUS-CKP    0.177
+maximo__T-JUS-CKP     0.136
+q3__T-JUS-CKP         0.126
+q1__P-MON-CKP         0.070
+q1__T-JUS-CKP         0.063
+minimo__P-MON-CKP     0.048
+minimo__T-JUS-CKP     0.039
+figura salva

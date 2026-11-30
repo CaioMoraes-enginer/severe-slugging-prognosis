@@ -1,0 +1,17 @@
+treino: 4089 normais, 72614 slugging -> scale_pos_weight = 0.0563
+30 features: treino em 5.7 s
+12 features (oscilação): treino em 6.7 s
+                           0                        1
+modelo           30 features  12 features (oscilação)
+f1_slugging              1.0                      1.0
+f1_macro                 1.0                      1.0
+f1_micro                 1.0                      1.0
+pr_auc                   1.0                      1.0
+roc_auc                  1.0                      1.0
+precisao                 1.0                    0.999
+recall                   1.0                      1.0
+VN                      1114                     1113
+FP                         0                        1
+FN                         0                        0
+VP                      1291                     1291
+segundos_treino          5.7                      6.7

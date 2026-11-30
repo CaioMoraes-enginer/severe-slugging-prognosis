@@ -59,3 +59,17 @@ Na validação original, com classe = poço, o XGBoost acertou **100% com 30 e c
 | [teste4_pocos_normais_extras](teste4_pocos_normais_extras/) | `preparar_dados_teste4.py`, `teste4.py` | `resumo.csv`, `resultados_por_poco.csv`, `figura_teste4.png` |
 | [teste5_temporal_mesmo_poco](teste5_temporal_mesmo_poco/) | `teste5.py` | `resultados.csv`, `erros_por_arquivo.csv`, `figura_teste5.png` |
 | [teste6_so_pressoes](teste6_so_pressoes/) | `preparar_dados_teste6.py`, `teste6.py` | `resultados_A_poco_novo.csv`, `resultados_B_temporal.csv`, `resumo_C.csv`, `figura_teste6.png` |
+
+## Refeito sem a primeira hora "Desconhecida" (30/11/2026)
+
+Todos os experimentos foram rodados de novo sem as janelas reais que tocam os primeiros 60 min, que no 3W têm rótulo Desconhecido (Vargas et al., 2026, p. 5). Cada pasta de teste tem agora a subpasta `sem_primeira_hora/`, e os originais foram mantidos. A comparação está em `../results/comparacao_primeira_hora.csv` e na figura `../results/reports/figs/rotulo_antes_depois_primeira_hora.png`.
+
+| Experimento | 30 features | 12 features |
+|---|---|---|
+| Teste 1, poço novo (recall) | 0,427 → 0,711 | 0,891 → **1,000** |
+| Teste 2, poço novo, só real (F1) | 0,000 → 0,000 | 0,934 → 0,989 |
+| Teste 2, poço novo, real + simulado (F1) | 0,559 → 0,834 | 0,941 → **1,000** |
+| Teste 4, alarme falso em normal novo | 0,361 → 0,357 | 0,123 → 0,127 |
+| Teste 5, futuro do mesmo poço (F1) | 0,998 → 0,999 | 0,972 → 0,980 |
+
+Os "erros" do modelo de 12 no poço novo eram todos da hora desconhecida. O atalho do modelo de 30 continua. O alarme falso em poços normais novos não depende da primeira hora. Nenhuma conclusão se inverteu.

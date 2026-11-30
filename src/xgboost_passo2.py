@@ -34,6 +34,13 @@ SAIDA_CSV = RAIZ / "results" / "xgboost_passo2.csv"  # tabela com o resultado de
 SEMENTE = 42  # semente fixa, a mesma do split, para o resultado ser reproduzível
 OSCILACAO = ["desvio", "assimetria", "curtose", "amplitude"]  # as 4 estatísticas de oscilação e forma (12 features = 4 × 3 sensores)
 
+# --- Variante "sem a primeira hora Desconhecida" (Vargas et al., 2026, p. 5; Vargas et al., 2019, p. 6) ---
+import sys  # sys: lê a opção da linha de comando
+SEM1H = "--sem-primeira-hora" in sys.argv  # True quando o script é rodado com --sem-primeira-hora
+if SEM1H:  # usa as tabelas filtradas por src/filtrar_primeira_hora.py
+    PASTA_FEAT = PASTA_FEAT.with_name(PASTA_FEAT.name + "_sem1h")  # features sem as janelas da primeira hora
+    SAIDA_CSV = SAIDA_CSV.with_name("xgboost_passo2_sem_primeira_hora.csv")  # resultado com outro nome
+
 
 # -----------------------------------------------------------------------------
 # BLOCO 2 — Carregar treino e validação

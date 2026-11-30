@@ -1,0 +1,6 @@
+tabela,janelas_antes,janelas_retiradas,retiradas_normais,retiradas_slugging,janelas_depois
+features_L1800_s60_30feat/features_train.parquet,79021,2318,980,1338,76703
+features_L1800_s60_30feat/features_val.parquet,2918,513,233,280,2405
+features_L1800_s60_30feat/features_test.parquet,2873,474,273,201,2399
+teste4_normais_extras_features.parquet,22688,5906,5906,0,16782
+teste6_normais_extras_2pressoes.parquet,32548,7835,7835,0,24713

@@ -1,0 +1,47 @@
+rodadas: 28 | normais treino: 4089 | normais teste: 1114 | slug real: 7221 | slug simulado: 66684
+P2 treinado
+rodada 1/28 (WELL-00001_20170320120025.parquet) pronta
+rodada 2/28 (WELL-00014_20170917140000.parquet) pronta
+rodada 3/28 (WELL-00014_20170917190000.parquet) pronta
+rodada 4/28 (WELL-00014_20170918010114.parquet) pronta
+rodada 5/28 (WELL-00014_20170918060135.parquet) pronta
+rodada 6/28 (WELL-00014_20170918110103.parquet) pronta
+rodada 7/28 (WELL-00014_20170919200016.parquet) pronta
+rodada 8/28 (WELL-00014_20170920000042.parquet) pronta
+rodada 9/28 (WELL-00014_20170920050228.parquet) pronta
+rodada 10/28 (WELL-00014_20170920100053.parquet) pronta
+rodada 11/28 (WELL-00014_20170920180207.parquet) pronta
+rodada 12/28 (WELL-00014_20170921040404.parquet) pronta
+rodada 13/28 (WELL-00014_20170921090155.parquet) pronta
+rodada 14/28 (WELL-00014_20170921190114.parquet) pronta
+rodada 15/28 (WELL-00014_20170922000042.parquet) pronta
+rodada 16/28 (WELL-00014_20170922050124.parquet) pronta
+rodada 17/28 (WELL-00014_20170922100042.parquet) pronta
+rodada 18/28 (WELL-00014_20170922150249.parquet) pronta
+rodada 19/28 (WELL-00014_20170925050042.parquet) pronta
+rodada 20/28 (WELL-00014_20170925100124.parquet) pronta
+rodada 21/28 (WELL-00014_20170925150218.parquet) pronta
+rodada 22/28 (WELL-00014_20170925200042.parquet) pronta
+rodada 23/28 (WELL-00014_20170926010340.parquet) pronta
+rodada 24/28 (WELL-00014_20170926060042.parquet) pronta
+rodada 25/28 (WELL-00014_20170926110103.parquet) pronta
+rodada 26/28 (WELL-00014_20171028070000.parquet) pronta
+rodada 27/28 (WELL-00014_20171028120000.parquet) pronta
+rodada 28/28 (WELL-00014_20171028170038.parquet) pronta
+                                               f1        precisao        recall        roc_auc       
+                                             mean    std     mean    std   mean    std    mean    std
+versao                  pipeline                                                                     
+12 features (oscilação) P1 só real          0.994  0.016    1.000  0.000  0.988  0.030   1.000  0.000
+                        P2 só simulado      0.919  0.223    0.999  0.002  0.900  0.248   0.996  0.013
+                        P4 real + simulado  0.996  0.015    0.999  0.002  0.992  0.028   1.000  0.000
+30 features             P1 só real          0.964  0.189    0.964  0.189  0.964  0.189   1.000  0.000
+                        P2 só simulado      0.994  0.030    1.000  0.000  0.990  0.052   1.000  0.000
+                        P4 real + simulado  0.994  0.031    1.000  0.000  0.990  0.054   1.000  0.000
+rodada do WELL-00001 (poço sem outro slugging):
+                                         f1                              recall            
+versao             12 features (oscilação) 30 features 12 features (oscilação) 30 features
+pipeline                                                                                  
+P1 só real                           0.989       0.000                   0.978       0.000
+P2 só simulado                       0.941       0.841                   0.889       0.726
+P4 real + simulado                   1.000       0.834                   1.000       0.715
+figura salva

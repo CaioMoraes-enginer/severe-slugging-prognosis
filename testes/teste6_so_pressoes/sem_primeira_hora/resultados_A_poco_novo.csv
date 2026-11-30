@@ -1,0 +1,4 @@
+versao,f1_slugging,f1_macro,pr_auc,roc_auc,precisao,recall,falsos_alarmes,slug_perdido
+30 features,0.831,0.899,0.999,1.0,1.0,0.711,0,78
+12 features (com temperatura),0.998,0.999,1.0,1.0,0.996,1.0,1,0
+8 features (só pressões),0.978,0.986,0.998,1.0,0.978,0.978,6,6

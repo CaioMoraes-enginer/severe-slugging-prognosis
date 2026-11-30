@@ -1,0 +1,17 @@
+treino: 76433 janelas (4089 normais, 72344 slugging)
+teste:  1384 janelas (1114 normais, 270 slugging), poço WELL-00001
+30 features: pronto
+12 features (oscilação): pronto
+modelo           dummy (sempre a classe mais comum)  30 features  12 features (oscilação)
+f1_slugging                                   0.326        0.831                    0.998
+f1_macro                                      0.163        0.899                    0.999
+pr_auc                                        0.195        0.999                    1.000
+roc_auc                                       0.500        1.000                    1.000
+precisao                                      0.195        1.000                    0.996
+recall                                        1.000        0.711                    1.000
+VN                                            0.000     1114.000                 1113.000
+FP                                         1114.000        0.000                    1.000
+FN                                            0.000       78.000                    0.000
+VP                                          270.000      192.000                  270.000
+segundos_treino                                 NaN        5.000                    7.100
+figura salva

@@ -50,6 +50,16 @@ SEMENTE = 42  # semente fixa
 OSC = ["desvio", "assimetria", "curtose", "amplitude"]  # estatísticas de oscilação e forma
 ARQ_SLUG_W1 = "WELL-00001_20170320120025.parquet"  # o único slugging do WELL-00001
 
+# --- Variante "sem a primeira hora Desconhecida" (Vargas et al., 2026, p. 5; Vargas et al., 2019, p. 6) ---
+import sys  # sys: lê a opção da linha de comando
+SEM1H = "--sem-primeira-hora" in sys.argv  # True quando o script é rodado com --sem-primeira-hora
+if SEM1H:  # usa as tabelas filtradas por src/filtrar_primeira_hora.py
+    PASTA_FEAT = PASTA_FEAT.with_name(PASTA_FEAT.name + "_sem1h")  # features sem as janelas da primeira hora
+    EXTRAS_3 = EXTRAS_3.with_name(EXTRAS_3.stem + "_sem1h.parquet")  # poços extras (3 sensores) sem a primeira hora
+    EXTRAS_2 = EXTRAS_2.with_name(EXTRAS_2.stem + "_sem1h.parquet")  # poços extras (2 pressões) sem a primeira hora
+    PASTA = PASTA / "sem_primeira_hora"  # resultados numa subpasta, sem apagar os originais
+    PASTA.mkdir(exist_ok=True)  # cria a subpasta
+
 PROBST_AUC = dict(  # mesmos hiperparâmetros de todos os testes (Probst et al., 2019, Tabela 3, p. 15)
     n_estimators=4168, learning_rate=0.018, subsample=0.839, booster="gbtree",  # nrounds, eta, subsample, booster
     max_depth=13, min_child_weight=2.06, colsample_bytree=0.752,  # max_depth, min_child_weight, colsample_bytree

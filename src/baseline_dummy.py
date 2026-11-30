@@ -35,6 +35,13 @@ PASTA_FEAT = RAIZ / "data" / "processed" / "features_L1800_s60_30feat"  # onde e
 SAIDA_CSV = RAIZ / "results" / "baseline_dummy.csv"  # tabela com o resultado do dummy
 N_SEMENTES = 100  # quantas vezes repetimos o sorteio da estratégia "stratified"
 
+# --- Variante "sem a primeira hora Desconhecida" (Vargas et al., 2026, p. 5; Vargas et al., 2019, p. 6) ---
+import sys  # sys: lê a opção da linha de comando
+SEM1H = "--sem-primeira-hora" in sys.argv  # True quando o script é rodado com --sem-primeira-hora
+if SEM1H:  # usa as tabelas filtradas por src/filtrar_primeira_hora.py
+    PASTA_FEAT = PASTA_FEAT.with_name(PASTA_FEAT.name + "_sem1h")  # features sem as janelas da primeira hora
+    SAIDA_CSV = SAIDA_CSV.with_name("baseline_dummy_sem_primeira_hora.csv")  # resultado com outro nome
+
 
 # -----------------------------------------------------------------------------
 # BLOCO 2 — Carregar treino e validação

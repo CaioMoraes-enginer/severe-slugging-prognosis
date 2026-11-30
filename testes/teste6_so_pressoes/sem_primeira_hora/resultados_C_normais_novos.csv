@@ -1,0 +1,37 @@
+cenario,versao,rodada,poco_novo,alarme_falso,f1_slugging,roc_auc,recall
+4 poços,30 features,0 (sem poços extras no treino),WELL-00004,0.6769,0.7471,1.0,1.0
+4 poços,30 features,0 (sem poços extras no treino),WELL-00005,1.0,0.6667,1.0,1.0
+4 poços,30 features,0 (sem poços extras no treino),WELL-00006,1.0,0.6667,1.0,1.0
+4 poços,30 features,0 (sem poços extras no treino),WELL-00007,1.0,0.6667,1.0,1.0
+4 poços,30 features,deixa um poço de fora,WELL-00004,0.0,1.0,1.0,1.0
+4 poços,30 features,deixa um poço de fora,WELL-00005,0.0,1.0,1.0,1.0
+4 poços,30 features,deixa um poço de fora,WELL-00006,0.43,0.8284,1.0,1.0
+4 poços,30 features,deixa um poço de fora,WELL-00007,1.0,0.6667,1.0,1.0
+4 poços,12 features (com temperatura),0 (sem poços extras no treino),WELL-00004,0.0,1.0,1.0,1.0
+4 poços,12 features (com temperatura),0 (sem poços extras no treino),WELL-00005,0.7951,0.7198,0.9968,1.0
+4 poços,12 features (com temperatura),0 (sem poços extras no treino),WELL-00006,0.9688,0.6742,0.9963,1.0
+4 poços,12 features (com temperatura),0 (sem poços extras no treino),WELL-00007,0.0167,0.9917,1.0,1.0
+4 poços,12 features (com temperatura),deixa um poço de fora,WELL-00004,0.0,1.0,1.0,1.0
+4 poços,12 features (com temperatura),deixa um poço de fora,WELL-00005,0.0009,1.0,1.0,1.0
+4 poços,12 features (com temperatura),deixa um poço de fora,WELL-00006,0.507,0.7947,0.9987,1.0
+4 poços,12 features (com temperatura),deixa um poço de fora,WELL-00007,0.0,1.0,1.0,1.0
+4 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00004,0.0028,0.9986,1.0,1.0
+4 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00005,0.709,0.7371,0.999,1.0
+4 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00006,0.9761,0.6722,0.9975,1.0
+4 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00007,0.0111,0.9945,1.0,1.0
+4 poços,8 features (só pressões),deixa um poço de fora,WELL-00004,0.0,1.0,1.0,1.0
+4 poços,8 features (só pressões),deixa um poço de fora,WELL-00005,0.3033,0.8664,1.0,1.0
+4 poços,8 features (só pressões),deixa um poço de fora,WELL-00006,0.9159,0.6863,0.9961,1.0
+4 poços,8 features (só pressões),deixa um poço de fora,WELL-00007,0.0111,0.9945,1.0,1.0
+6 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00003,0.6847,0.7407,0.9991,1.0
+6 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00004,0.0028,0.9986,1.0,1.0
+6 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00005,0.709,0.7371,0.999,1.0
+6 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00006,0.9761,0.6722,0.9975,1.0
+6 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00007,0.0111,0.9945,1.0,1.0
+6 poços,8 features (só pressões),0 (sem poços extras no treino),WELL-00019,0.7945,0.7157,0.8648,1.0
+6 poços,8 features (só pressões),deixa um poço de fora,WELL-00003,0.0,0.9992,1.0,0.9985
+6 poços,8 features (só pressões),deixa um poço de fora,WELL-00004,0.0,0.9995,1.0,0.9991
+6 poços,8 features (só pressões),deixa um poço de fora,WELL-00005,0.0209,0.9893,0.9996,0.9985
+6 poços,8 features (só pressões),deixa um poço de fora,WELL-00006,0.9156,0.6853,0.8485,0.9992
+6 poços,8 features (só pressões),deixa um poço de fora,WELL-00007,0.0111,0.9917,0.9999,0.9944
+6 poços,8 features (só pressões),deixa um poço de fora,WELL-00019,0.8406,0.7041,0.8642,1.0

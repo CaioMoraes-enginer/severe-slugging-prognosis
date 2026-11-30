@@ -1,0 +1,3 @@
+estrategia,f1_slugging,f1_macro,f1_micro,pr_auc,precisao,recall,desvio_f1_slugging
+most_frequent,0.699,0.349,0.537,0.537,0.537,1.0,0.0
+stratified (média de 100 sementes),0.685,0.39,0.532,0.537,0.537,0.946,0.003

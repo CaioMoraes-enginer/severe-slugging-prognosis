@@ -1,11 +1,14 @@
 # Figuras do TCC
 
-Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `atalho_` (pista errada: nível × oscilação), `marco_` (marco da mudança de rota), `ilustracao_` (desenhos), `logo_`.
+Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `rotulo_` (rótulos do 3W), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `atalho_` (pista errada: nível × oscilação), `marco_` (marco da mudança de rota), `ilustracao_` (desenhos), `logo_`.
 
 Renomeadas em 30/11/2026. O roteiro do texto (`00_GUIAS_DO_TCC/3_roteiro_do_texto.html`) indica onde cada uma entra.
 
 | Arquivo | O que mostra | Nome antigo |
 |---|---|---|
+| `ritmo_tira_teima_periodo.png` | Tira-teima do período: FFT da Fase 1 (teto 60 min) × FFT larga × autocorrelação × picos; os 41 min eram harmônica; WELL-00014 ≈ 80 a 89 min. Gerada por `src/analise_periodo_ciclos.py` (30/11/2026) | `(nova)` |
+| `rotulo_primeira_hora_desconhecida.png` | A primeira hora Desconhecida: oscilação ao longo do arquivo e probabilidade do modelo no WELL-00001. Gerada por `src/analise_primeira_hora.py` (30/11/2026) | `(nova)` |
+| `rotulo_antes_depois_primeira_hora.png` | Antes × depois de tirar a primeira hora, em todos os experimentos. Gerada por `src/comparar_primeira_hora.py` (30/11/2026) | `(nova)` |
 | `marco_mudanca_de_rota.png` | 🚩 MARCO da Fase 4: (a1) classe com o antes × (a2) classe 3 só com o durante (primeira hora sem rótulo); (b) ciclos de pressão dentro do slugging; (c) teto da validação × testes de poço novo. Gerada por `src/figura_marco_rota.py` (30/11/2026) | `(nova)` |
 | `atalho_auc_nivel_vs_oscilacao.png` | Atalho de nível: AUC de cada feature sozinha (treino × validação) e dentro do mesmo poço; gerada por `src/figura_atalho_nivel.py` (30/11/2026) | `(nova)` |
 | `assinatura_amplitude_pico_a_pico.png` | Amplitude pico a pico da pressão: normal x slugging | `f08_amplitude.png` |
@@ -32,7 +35,7 @@ Renomeadas em 30/11/2026. O roteiro do texto (`00_GUIAS_DO_TCC/3_roteiro_do_text
 | `ritmo_checagem_fft_banda_larga.png` | Checagem da FFT com banda larga (até 3 h) | `f20_fft_checagem.png` |
 | `ritmo_crescendo_envelope_ptpt.png` | Envelope da P-TPT: a oscilação do slugging crescendo ao longo das horas | `f14_crescendo.png` |
 | `ritmo_espectro_frequencia.png` | Espectro de frequência: pico do slugging na faixa de 30 a 60 min | `f09_espectro.png` |
-| `ritmo_periodo_dominante_cic.png` | Período dominante das oscilações, mediana de 41 min (versão do pôster do CIC) | `figura_periodo.png` |
+| `ritmo_periodo_dominante_cic.png` | ⚠️ ERRATA (30/11/2026): mostra 41 min, que é a harmônica; o período real do WELL-00014 é de cerca de 80 a 89 min (ver `ritmo_tira_teima_periodo.png`). Versão do pôster do CIC | `figura_periodo.png` |
 | `ritmo_periodo_dominante_fft.png` | Período dominante de cada instância de slugging (FFT) | `f07_periodo.png` |
 | `sensores_correlacao_por_classe.png` | Correlação entre sensores dentro de cada instância, por classe | `f13_correlacao.png` |
 | `sensores_propagacao_fundo_superficie.png` | Defasagem entre o sensor de fundo (P-PDG) e o de superfície (P-MON-CKP) | `f12_propagacao.png` |

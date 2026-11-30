@@ -1,0 +1,7 @@
+,,alarme_falso,alarme_falso,f1,f1,recall,recall,roc_auc,roc_auc
+,,mean,std,mean,std,mean,std,mean,std
+rodada,versao,,,,,,,,
+0 (sem poços extras no treino),12 features (oscilação),0.445,0.509,0.846,0.174,1.0,0.0,0.998,0.002
+0 (sem poços extras no treino),30 features,0.919,0.162,0.687,0.04,1.0,0.0,1.0,0.0
+deixa um poço de fora,12 features (oscilação),0.127,0.253,0.949,0.103,1.0,0.0,1.0,0.001
+deixa um poço de fora,30 features,0.358,0.474,0.874,0.16,1.0,0.0,1.0,0.0
