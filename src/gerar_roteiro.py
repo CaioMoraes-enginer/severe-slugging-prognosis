@@ -173,11 +173,12 @@ ROTEIRO = [
     ]},
     {"sec": "4.4 Características por janela", "pars": [
       ("escrever", "Desvio-padrão da P-TPT: mediana de 15 kPa no normal e 505 kPa no slugging (validação); o achado da precisão numérica.", ["Marins2021RF"], "Relatório, P4.5."),
+      ("escrever", "Atalho de nível: na validação e no teste, classe = poço; o nível da temperatura separa com AUC = 1,000 só ali (0,55 no treino), enquanto desvio e amplitude da P-TPT separam nos três conjuntos e dentro do mesmo poço. O slugging é efeito de pressão.", ["Geirhos2020Shortcut", "Kapoor2023Leakage"], "Relatório, Parte 5 (P5.1 e P5.2). Declarar que o WELL-00001 só tem 1 arquivo de slugging."),
     ]},
     {"sec": "4.5 Em diante (depende dos experimentos)", "pars": [
       ("aguarda", "Baseline: dummy e XGBoost na configuração de referência.", ["Pedregosa2011Sklearn", "Chen2016XGBoost"], ""),
       ("aguarda", "Planejamento de experimentos: ANOVA, efeitos, interações e superfície de resposta.", ["MontgomeryRunger2021", "LujanMoreno2018DOE"], ""),
-      ("aguarda", "Atalho de nível: 30 features × só oscilação e forma.", ["Kapoor2023Leakage"], ""),
+      ("aguarda", "Atalho de nível: 30 features × só oscilação e forma, com o critério de desempate fixado antes (a ablação vira principal se ficar perto).", ["Geirhos2020Shortcut", "Cawley2010Overfitting", "Kapoor2023Leakage"], "Relatório, P5.4."),
       ("aguarda", "XGBoost × LSTM com teste estatístico.", ["Demsar2006Stats", "Grinsztajn2022Trees"], ""),
       ("aguarda", "SHAP: qual sensor e qual estatística explicam os alertas.", ["Lundberg2017"], ""),
     ]},
@@ -185,7 +186,7 @@ ROTEIRO = [
   {"cap": "5. Conclusão", "secoes": [
     {"sec": "Conclusão", "pars": [
       ("aguarda", "Síntese dos resultados frente a cada objetivo.", [], ""),
-      ("escrever", "Limitações: praticamente um poço real com slugging; a versão 2.0.0 manteve 32 instâncias reais de slugging.", ["Vargas2026Dataset2"], ""),
+      ("escrever", "Limitações: praticamente um poço real com slugging; a versão 2.0.0 manteve 32 instâncias reais de slugging; na validação e no teste, classe = poço.", ["Vargas2026Dataset2", "Geirhos2020Shortcut"], "Relatório, P5.1 e P5.4."),
       ("escrever", "Trabalhos futuros: implantação em tempo real, mitigação pela choke, mais poços reais.", ["DiMeglio2012Slugging"], ""),
     ]},
   ]},
@@ -203,6 +204,7 @@ FIGURAS = {
     "Composição da amostra": ["dados_contagem_instancias_classe_origem.png", "dados_duracao_gravacoes.png"],
     "A assinatura (desvio-padrão": ["assinatura_desvio_ptpt_pmonckp_cic.png", "ritmo_periodo_dominante_cic.png", "ritmo_espectro_frequencia.png", "ritmo_autocorrelacao.png", "origem_periodo_real_vs_simulado.png (opcional: real x simulado)"],
     "Disponibilidade das variáveis": ["qualidade_buracos_nan_29_variaveis.png", "qualidade_congelados_29_variaveis.png", "qualidade_selecao_variaveis_benchmark.png"],
+    "Atalho de nível: na validação": ["atalho_auc_nivel_vs_oscilacao.png"],
     "Desvio-padrão da P-TPT: mediana": ["(a gerar) boxplot do desvio-padrão da P-TPT por classe a partir das 30 features"],
     "Planejamento de experimentos: ANOVA": ["(a gerar) gráfico de efeitos principais, gráfico de interação e superfície de resposta"],
     "XGBoost × LSTM": ["(a gerar) boxplot do F1 por semente, diagrama de diferença crítica, curva precisão-recall"],

@@ -77,6 +77,7 @@ PHASES = [
             ("Bibliografia de cada etapa (bibliografia/: BibTeX + 17 fichamentos conferidos, PDFs na pasta Bibliografias)", "done"),
             ("30 features por janela (src/features_janela.py + notebook 04, blocos 1 a 6; conferido à mão e com a SciPy)", "done"),
             ("Baseline burro (dummy): o piso de comparação", "todo"),
+            ("Diagnóstico do atalho de nível: AUC de cada feature + checagem no mesmo poço (src/figura_atalho_nivel.py; guia 2, Parte 5)", "done"),
             ("XGBoost baseline (9 estatísticas de Marins et al. 2021 + amplitude = 10 × 3 sensores = 30 features)", "todo"),
             ("Ablação: XGBoost só com oscilação e forma (12 features) para medir o atalho de nível", "todo"),
             ("Exploração: z-score + PCA e distribuições das features (fora do texto principal)", "todo"),
@@ -136,8 +137,8 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (25 referências) e o porquê de cada decisão (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md) prontos no repositório; plano de DOE com chutes iniciais. Passo 1 (30 features) feito; próximo: dummy e XGBoost. Em paralelo: CIC 2026 entregue; texto no Overleaf."
-META_IMEDIATA = "Fase 4: rodar o dummy e o XGBoost sobre as 30 features (configuração atual = referência) e medir F1 nas três formas + PR-AUC na validação real; depois escolher o desenho do DOE."
+FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (27 referências) e o porquê de cada decisão (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md) prontos no repositório; plano de DOE com chutes iniciais. Passo 1 (30 features) feito; próximo: dummy e XGBoost. Em paralelo: CIC 2026 entregue; texto no Overleaf."
+META_IMEDIATA = "Fase 4: definir a margem do critério de desempate; depois rodar o dummy e o XGBoost sobre as 30 features (configuração atual = referência) e a ablação de 12, medindo F1 nas três formas + PR-AUC na validação real; depois escolher o desenho do DOE."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -145,7 +146,8 @@ ONDE_ESTAMOS = {
     "Fase atual": [
         "Fase 4 (Modelos Baseline) em andamento, começando pelo XGBoost.",
         "Passo 1 feito (30/11): 30 features por janela em data/processed/features_L1800_s60_30feat (src/features_janela.py + notebook 04). Zero faltantes; desvio da P-TPT na validação: mediana 15 kPa (normal) × 505 kPa (slugging).",
-        "Bibliografia: 25 referências em bibliografia/ (BibTeX + fichamento com página; PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
+        "Bibliografia: 27 referências em bibliografia/ (BibTeX + fichamento com página; PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
+        "Atalho de nível medido (30/11, guia 2, Parte 5): na validação e no teste classe = poço; o nível da temperatura separa ali com AUC = 1,000 (0,55 no treino), enquanto desvio e amplitude da P-TPT separam nos três conjuntos e dentro do mesmo poço (AUC ≈ 0,97). Temperatura do WELL-00001 conferida: não está travada.",
         "DOE: bibliografia pronta (Montgomery e Runger 2021, cap. 14 lido nas p. 283 a 287; Lujan-Moreno et al. 2018) e chutes iniciais em docs/dossie-metodologico/plano-doe-opcoes.md; escolha do desenho ainda em aberto.",
     ],
     "Já concluído": [
@@ -163,6 +165,7 @@ ONDE_ESTAMOS = {
         "Scaler ajustado só no treino (importa para a LSTM; árvores do XGBoost não precisam de escala).",
         "Métricas: F1 reportado de três formas (classe slugging, macro e micro; qual é a principal está em aberto), PR-AUC, precisão, recall e matriz de confusão, em várias sementes.",
         "Ablações registradas: normalização (global × por instância × por poço) e variáveis (2 × 3).",
+        "Atalho de nível (Caio, 30/11): XGBoost com 30 e com 12 features (só oscilação) lado a lado; limitação classe = poço declarada no texto; critério de desempate fixado antes (ablação vira principal se ficar perto na validação). Base: Geirhos et al. (2020); Cawley e Talbot (2010).",
         "SHAP mantido na Fase 7 para explicar cada alerta (Lundberg e Lee 2017: Kernel SHAP serve para o XGBoost e Deep SHAP para a LSTM).",
     ],
     "Próximos passos (em ordem)": [
@@ -176,6 +179,9 @@ ONDE_ESTAMOS = {
         "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
         "Baixar o PDF do Lujan-Moreno et al. (2018) (Elsevier, pede CAPTCHA no download).",
         "Quatro parâmetros ainda sem referência (congelamento 60 s, interpolação 30 s, passo 60 s, split 70/15/15): serão justificados pelo DOE.",
+        "Margem do critério de desempate (30 × 12 features): decidir antes de rodar o XGBoost.",
+        "Fase 5: a LSTM lê o nível junto e pode cair no mesmo atalho; ablação equivalente = tirar a média de cada janela.",
+        "Outra base para comparar (levantado 30/11, nada conferido): Cranfield (laboratório), simulação própria de riser, ou treino só simulado do 3W e teste no real.",
         "Qual forma de F1 é a principal: decidir na Fase 6 (avaliação).",
         "TensorFlow ainda não instalado no venv.",
         "Limitação de validade externa: praticamente um único poço real com slugging.",
@@ -186,7 +192,7 @@ ONDE_ESTAMOS = {
         "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2): https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8",
     ],
     "Onde ficam as coisas": [
-        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 4) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
+        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 5) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
         "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado). Por que de cada decisão: 00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md · referências com página: bibliografia/ · índice: docs/README.md · detalhe por fase: docs/dossie-metodologico · explicações didáticas: docs/explicacoes · memória espelhada: docs/estado-do-projeto",
         "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",

@@ -78,3 +78,75 @@ def parte4_html():  # Parte 4: da auditoria da limpeza (17/07) até as 30 featur
   {_ref("Montgomery e Runger (2021), cap. 14, p. 283 a 287; Lujan-Moreno et al. (2018), seções 1, 2.1 e 4.1; Bergstra e Bengio (2012), p. 1; Probst et al. (2019), p. 2; Demšar (2006), p. 1.")}
 </div>
 """
+
+
+def parte5_html():  # Parte 5: o atalho de nível medido nas 30 features e a decisão do Caio (30/11/2026)
+    import base64  # para embutir a figura no HTML, como as outras Partes fazem
+    from pathlib import Path  # caminho da figura
+    fig = Path(__file__).resolve().parents[1] / "results" / "reports" / "figs" / "atalho_auc_nivel_vs_oscilacao.png"  # figura gerada por src/figura_atalho_nivel.py
+    img = base64.b64encode(fig.read_bytes()).decode() if fig.exists() else ""  # figura em texto base64 (vazio se ainda não foi gerada)
+    return f"""
+<div class="card" style="background:linear-gradient(135deg,#2a9d8f,#264653);color:#fff">
+  <h2 style="color:#fff;border-left-color:#fff">🔎 PARTE 5: O atalho de nível, medido · 30/11/2026</h2>
+  <p style="opacity:.95;margin:0">Discussão do Caio sobre o primeiro resultado das 30 features. Pergunta: o modelo vai aprender o slugging ou vai aprender qual é o poço? Acrescentada sem alterar as Partes 1 a 4.</p>
+</div>
+
+<div class="card">
+  <h2>P5.1: Na validação e no teste, classe = poço</h2>
+  <p>Todo normal da validação e do teste vem do <b>WELL-00001</b>; todo slugging vem do <b>WELL-00014</b>. Os dois poços operam em níveis bem diferentes (medianas por conjunto):</p>
+  <table class="tbl"><tr><th>Conjunto</th><th>Poço</th><th>Classe</th><th>Temperatura média</th><th>P-TPT média</th><th>Desvio da P-TPT</th></tr>
+  <tr><td>treino</td><td>simulado</td><td>slugging</td><td>82 °C</td><td>10,5 MPa</td><td>665 kPa</td></tr>
+  <tr><td>treino</td><td>WELL-00001</td><td>normal</td><td>69,5 °C</td><td>14,1 MPa</td><td>22 kPa</td></tr>
+  <tr><td>treino</td><td>WELL-00001</td><td>slugging (1 arquivo)</td><td>69,3 °C</td><td>14,1 MPa</td><td>160 kPa</td></tr>
+  <tr><td>treino</td><td>WELL-00014</td><td>slugging</td><td>29 °C</td><td>14,9 MPa</td><td>388 kPa</td></tr>
+  <tr><td>validação</td><td>WELL-00001</td><td>normal</td><td>83 °C</td><td>9,7 MPa</td><td>15 kPa</td></tr>
+  <tr><td>validação</td><td>WELL-00014</td><td>slugging</td><td>29 °C</td><td>15,0 MPa</td><td>505 kPa</td></tr>
+  <tr><td>teste</td><td>WELL-00001</td><td>normal</td><td>69,5 °C</td><td>14,1 MPa</td><td>30 kPa</td></tr>
+  <tr><td>teste</td><td>WELL-00014</td><td>slugging</td><td>31 °C</td><td>14,8 MPa</td><td>396 kPa</td></tr></table>
+  {_kids("É como uma prova em que todas as respostas certas estão escritas em caneta azul e as erradas em caneta preta. Dá para tirar 10 olhando a cor da caneta, sem saber a matéria. O modelo pode tirar 10 olhando a temperatura (qual poço), sem entender o slugging.")}
+  {_ref("Geirhos et al. (2020), resumo (p. 665) e seção 4.1: relação sistemática entre classe e contexto cria oportunidade de atalho; Kapoor e Narayanan (2023) (correlação espúria).")}
+</div>
+
+<div class="card">
+  <h2>P5.2: Quanto cada feature separa sozinha (AUC)</h2>
+  <p>Medida: AUC da curva ROC usando uma única feature (0,5 = chute; 1,0 = separação perfeita). Tabela completa em <code>results/atalho_auc_por_feature.csv</code>; script <code>src/figura_atalho_nivel.py</code>.</p>
+  <table class="tbl"><tr><th>Feature</th><th>Grupo</th><th>Treino</th><th>Validação</th><th>Teste</th><th>Dentro do WELL-00001</th></tr>
+  <tr><td>amplitude da P-TPT</td><td>oscilação</td><td>0,976</td><td>1,000</td><td>0,998</td><td>0,977</td></tr>
+  <tr><td>desvio da P-TPT</td><td>oscilação</td><td>0,974</td><td>1,000</td><td>0,997</td><td>0,973</td></tr>
+  <tr><td>desvio da T-JUS-CKP</td><td>oscilação</td><td>0,945</td><td>0,917</td><td>0,957</td><td>0,775</td></tr>
+  <tr><td>Q1 da T-JUS-CKP</td><td>nível</td><td>0,545</td><td>1,000</td><td>1,000</td><td>0,727</td></tr>
+  <tr><td>média da T-JUS-CKP</td><td>nível</td><td>0,567</td><td>1,000</td><td>1,000</td><td>0,644</td></tr>
+  <tr><td>média da P-TPT</td><td>nível</td><td>0,591</td><td>0,955</td><td>0,859</td><td>0,519</td></tr></table>
+  {'<img src="data:image/png;base64,' + img + '" style="width:100%;margin-top:12px">' if img else ""}
+  <p style="font-size:.85rem;color:#555">Figura <code>atalho_auc_nivel_vs_oscilacao.png</code>. (a) Cada ponto é uma feature: as de nível (laranja) são inúteis no treino e perfeitas na validação, o desenho típico de atalho. (b) Dentro do mesmo poço, a pista do poço some e só a oscilação da P-TPT continua separando.</p>
+  {_conc("A oscilação da pressão no TPT separa as classes nos três conjuntos e também dentro de um mesmo poço (AUC ≈ 0,97). As features de nível da temperatura separam a validação e o teste com AUC = 1,000 porque reconhecem o poço, e não o slugging. O slugging é um efeito de pressão.")}
+  <div class="warn"><b>⚠️ Risco nos dois sentidos:</b> o modelo pode aprender "frio = slugging" (WELL-00014) e também pode chamar de slugging o normal da validação, que está a 83 °C e 9,7 MPa, parecido com o regime simulado. As features de nível podem inflar a nota ou derrubá-la; nenhuma das duas coisas mede o slugging.</div>
+  <div class="warn" style="margin-top:10px"><b>Limitação da checagem no mesmo poço:</b> o WELL-00001 tem só 1 arquivo de slugging (330 janelas), todo no treino. É a melhor comparação controlada que a base permite, não uma prova geral.</div>
+  {_ref("Geirhos et al. (2020), seções 4.2, 6.1 e 6.2: o aprendizado discriminativo usa qualquer pista suficiente; atalhos se revelam ao testar fora da distribuição de treino.")}
+</div>
+
+<div class="card">
+  <h2>P5.3: A temperatura do WELL-00001 não está travada</h2>
+  <p>A mediana exata de 69,5 °C levantou a suspeita de sensor travado. Checagem: nenhum dos 92 arquivos do WELL-00001 tem a temperatura parada; dentro de cada janela ela varia de 0,6 a 1,0 °C (amplitude mediana). É só um ponto de operação estável. A limpeza da Fase 2 já trata travamento (sensor congelado vira ausente).</p>
+  {_ref("Vargas et al. (2019), seção 1: variáveis congeladas são dificuldade real dos dados de poço.")}
+</div>
+
+<div class="card">
+  <h2>P5.4: Decisão do Caio (30/11/2026)</h2>
+  <ul>
+    <li><b>Seguir o plano:</b> XGBoost com as 30 features e a ablação com as 12 de oscilação e forma, avaliados lado a lado. A diferença entre os dois mede o atalho.</li>
+    <li><b>Declarar a limitação</b> no texto: na validação e no teste, classe = poço, por causa da base (praticamente um poço real com slugging).</li>
+    <li><b>Critério de desempate fixado antes de ver o resultado:</b> se a ablação ficar perto do modelo completo na validação, a ablação vira o modelo principal na Fase 6. A margem de "perto" ainda está em aberto. O teste só é usado uma vez, no fim.</li>
+    <li><b>Descartado:</b> rever o split para misturar poços (o WELL-00001 só tem 1 arquivo de slugging).</li>
+    <li><b>Para a Fase 5 (anotado):</b> a LSTM lê a série bruta, com o nível junto, e pode cair no mesmo atalho; a versão equivalente da ablação seria tirar a média de cada janela.</li>
+    <li><b>Para a Fase 7:</b> o SHAP deve mostrar se a temperatura domina o modelo de 30 features (prova visual do atalho).</li>
+  </ul>
+  {_kids("Antes do jogo, combinamos a regra: se o time só com os jogadores 'da física' empatar com o time completo, ele é o titular. Assim ninguém muda a regra depois de ver o placar.")}
+  {_ref("Geirhos et al. (2020), seções 6.1 e 6.2; Cawley e Talbot (2010), p. 2079, 2080 e 2103 (escolher o modelo olhando os dados da avaliação dá estimativa otimista); Lundberg e Lee (2017), p. 1.")}
+</div>
+
+<div class="card">
+  <h2>P5.5: Outra base para comparar? (levantado, não decidido)</h2>
+  <p>O Caio perguntou se há outra base. Pelo que se sabe, o 3W é a única pública com poços reais rotulados para esse tipo de evento. Alternativas levantadas, <b>ainda sem conferência</b>: base do circuito trifásico da Cranfield (laboratório); simulação própria com modelo simplificado de riser; dentro do 3W, treinar só no simulado e testar no real; dados abertos do Volve (diários, sem rótulo de slugging, não servem). Nenhuma entra no texto antes de ler os artigos.</p>
+</div>
+"""

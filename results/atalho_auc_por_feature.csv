@@ -1,0 +1,31 @@
+feature,estatistica,sensor,grupo,auc_treino,auc_validacao,auc_teste,auc_dentro_WELL00001
+q1__T-JUS-CKP,q1,T-JUS-CKP,nível,0.545,1.0,1.0,0.727
+mediana__T-JUS-CKP,mediana,T-JUS-CKP,nível,0.565,1.0,1.0,0.629
+q3__T-JUS-CKP,q3,T-JUS-CKP,nível,0.588,1.0,1.0,0.53
+media__T-JUS-CKP,media,T-JUS-CKP,nível,0.567,1.0,1.0,0.644
+amplitude__P-TPT,amplitude,P-TPT,oscilação e forma,0.976,1.0,0.998,0.977
+maximo__P-TPT,maximo,P-TPT,nível,0.52,1.0,0.969,0.805
+maximo__T-JUS-CKP,maximo,T-JUS-CKP,nível,0.616,1.0,1.0,0.52
+minimo__T-JUS-CKP,minimo,T-JUS-CKP,nível,0.514,1.0,1.0,0.811
+q3__P-TPT,q3,P-TPT,nível,0.514,1.0,0.939,0.681
+desvio__P-TPT,desvio,P-TPT,oscilação e forma,0.974,1.0,0.997,0.973
+media__P-TPT,media,P-TPT,nível,0.591,0.955,0.859,0.519
+assimetria__P-MON-CKP,assimetria,P-MON-CKP,oscilação e forma,0.791,0.94,0.92,0.539
+desvio__T-JUS-CKP,desvio,T-JUS-CKP,oscilação e forma,0.945,0.917,0.957,0.775
+mediana__P-TPT,mediana,P-TPT,nível,0.579,0.915,0.84,0.547
+amplitude__T-JUS-CKP,amplitude,T-JUS-CKP,oscilação e forma,0.918,0.9,0.937,0.728
+desvio__P-MON-CKP,desvio,P-MON-CKP,oscilação e forma,0.646,0.835,0.941,0.639
+q1__P-TPT,q1,P-TPT,nível,0.645,0.82,0.688,0.565
+amplitude__P-MON-CKP,amplitude,P-MON-CKP,oscilação e forma,0.683,0.81,0.92,0.646
+minimo__P-TPT,minimo,P-TPT,nível,0.709,0.735,0.544,0.61
+mediana__P-MON-CKP,mediana,P-MON-CKP,nível,0.614,0.726,0.905,0.514
+q1__P-MON-CKP,q1,P-MON-CKP,nível,0.614,0.724,0.907,0.549
+assimetria__T-JUS-CKP,assimetria,T-JUS-CKP,oscilação e forma,0.621,0.723,0.631,0.557
+assimetria__P-TPT,assimetria,P-TPT,oscilação e forma,0.695,0.658,0.606,0.525
+q3__P-MON-CKP,q3,P-MON-CKP,nível,0.607,0.654,0.893,0.624
+curtose__T-JUS-CKP,curtose,T-JUS-CKP,oscilação e forma,0.711,0.654,0.646,0.723
+curtose__P-MON-CKP,curtose,P-MON-CKP,oscilação e forma,0.501,0.652,0.512,0.814
+media__P-MON-CKP,media,P-MON-CKP,nível,0.608,0.625,0.89,0.507
+maximo__P-MON-CKP,maximo,P-MON-CKP,nível,0.584,0.563,0.703,0.733
+minimo__P-MON-CKP,minimo,P-MON-CKP,nível,0.591,0.555,0.856,0.574
+curtose__P-TPT,curtose,P-TPT,oscilação e forma,0.583,0.549,0.542,0.623
