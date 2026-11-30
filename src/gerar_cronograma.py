@@ -75,6 +75,7 @@ PHASES = [
         "sub": [
             ("Carregar as janelas no notebook 04 (xgboost instalado)", "done"),
             ("Bibliografia de cada etapa (bibliografia/: BibTeX + 17 fichamentos conferidos, PDFs na pasta Bibliografias)", "done"),
+            ("30 features por janela (src/features_janela.py + notebook 04, blocos 1 a 6; conferido à mão e com a SciPy)", "done"),
             ("Baseline burro (dummy): o piso de comparação", "todo"),
             ("XGBoost baseline (9 estatísticas de Marins et al. 2021 + amplitude = 10 × 3 sensores = 30 features)", "todo"),
             ("Ablação: XGBoost só com oscilação e forma (12 features) para medir o atalho de nível", "todo"),
@@ -135,15 +136,15 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (25 referências) e o porquê de cada decisão (DECISOES.md) prontos no repositório; plano de DOE com chutes iniciais. O notebook 04 ainda só carrega as janelas. Em paralelo: CIC 2026 entregue; texto no Overleaf."
-META_IMEDIATA = "Fase 4: extrair as 30 features por janela (9 estatísticas de Marins et al. 2021 + amplitude, × 3 sensores), rodar o baseline burro e o XGBoost e medir F1 + PR-AUC na validação real; depois instalar TensorFlow e fazer a LSTM."
+FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (25 referências) e o porquê de cada decisão (DECISOES.md) prontos no repositório; plano de DOE com chutes iniciais. Passo 1 (30 features) feito; próximo: dummy e XGBoost. Em paralelo: CIC 2026 entregue; texto no Overleaf."
+META_IMEDIATA = "Fase 4: rodar o dummy e o XGBoost sobre as 30 features (configuração atual = referência) e medir F1 nas três formas + PR-AUC na validação real; depois escolher o desenho do DOE."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
 ONDE_ESTAMOS = {
     "Fase atual": [
         "Fase 4 (Modelos Baseline) em andamento, começando pelo XGBoost.",
-        "notebooks/04_baseline.ipynb tem só a célula que carrega as janelas (treino e validação).",
+        "Passo 1 feito (30/11): 30 features por janela em data/processed/features_L1800_s60_30feat (src/features_janela.py + notebook 04). Zero faltantes; desvio da P-TPT na validação: mediana 15 kPa (normal) × 505 kPa (slugging).",
         "Bibliografia: 25 referências em bibliografia/ (BibTeX + fichamento com página; PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
         "DOE: bibliografia pronta (Montgomery e Runger 2021, cap. 14 lido nas p. 283 a 287; Lujan-Moreno et al. 2018) e chutes iniciais em docs/dossie-metodologico/plano-doe-opcoes.md; escolha do desenho ainda em aberto.",
     ],
@@ -165,12 +166,11 @@ ONDE_ESTAMOS = {
         "SHAP mantido na Fase 7 para explicar cada alerta (Lundberg e Lee 2017: Kernel SHAP serve para o XGBoost e Deep SHAP para a LSTM).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Extrair as 10 estatísticas por sensor em cada janela (9 de Marins et al. 2021 + amplitude = 30 features), com as convenções de Marins. Plano e decisões em docs/dossie-metodologico/fase-4-baseline-plano.md.",
-        "2. Baseline dummy (piso de comparação).",
-        "3. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real; depois a ablação só com oscilação e forma.",
-        "4. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",
-        "5. Análise do DOE (vai levar tempo): escolher o desenho, fatores e níveis em docs/dossie-metodologico/plano-doe-opcoes.md. Chutes iniciais: opção 3 (meio-termo), triagem fatorial fracionária com o XGBoost nos fatores de dado e janela (janela, passo, limiares de congelamento e interpolação, sensores), porque Montgomery e Runger (2021, p. 287) mostram que um fator de cada vez não enxerga interações; ablação direta nos fatores de modelo; config escolhida vai para a LSTM.",
-        "6. Rodar as ablações restantes e registrar tudo em results/.",
+        "1. Baseline dummy (piso de comparação).",
+        "2. XGBoost (scale_pos_weight = negativos/positivos) e primeiro F1/PR-AUC na validação real; depois a ablação só com oscilação e forma.",
+        "3. Instalar TensorFlow e treinar a LSTM sobre a sequência, com scaler só no treino.",
+        "4. Análise do DOE (vai levar tempo): escolher o desenho, fatores e níveis em docs/dossie-metodologico/plano-doe-opcoes.md. Chutes iniciais: opção 3 (meio-termo), triagem fatorial fracionária com o XGBoost nos fatores de dado e janela (janela, passo, limiares de congelamento e interpolação, sensores), porque Montgomery e Runger (2021, p. 287) mostram que um fator de cada vez não enxerga interações; ablação direta nos fatores de modelo; config escolhida vai para a LSTM.",
+        "5. Rodar as ablações restantes e registrar tudo em results/.",
     ],
     "Pendências e pontos em aberto": [
         "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
