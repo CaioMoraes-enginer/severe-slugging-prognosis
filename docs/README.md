@@ -3,7 +3,7 @@
 Este repositório é a **fonte única** de tudo do TCC *Prognóstico de Severe Slugging em Poços de Petróleo Offshore* (Caio Leandro de Moraes, UNESP/FEG, orientador Prof. Dr. Daniel Julien Barros da Silva Sampaio, apoio PRH-ANP/MCT nº 34 e FAPESP). Desde 28/11/2026 não há mais cofre do Obsidian: o que estava lá foi trazido para cá.
 
 ## Por onde começar
-1. **Onde estamos e o que vem agora:** [`../results/cronograma.html`](../results/cronograma.html) (painel "Onde estamos", gerado por `src/gerar_cronograma.py`).
+1. **Onde estamos e o que vem agora:** [`../00_GUIAS_DO_TCC/1_onde_estamos_progresso.html`](../00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) (painel "Onde estamos", gerado por `src/gerar_cronograma.py`).
 2. **Documento-âncora:** [briefing-mestre.md](briefing-mestre.md).
 3. **Por que cada decisão foi tomada (resumo de tudo):** [`../DECISOES.md`](../DECISOES.md). Detalhe por fase: [dossie-metodologico/00-indice.md](dossie-metodologico/00-indice.md).
 

@@ -12,7 +12,7 @@ Compreender o comportamento dos dados (classes 0 e 3) **antes** de qualquer limp
 ## 2. Ferramentas e artefatos
 - `src/eda_utils.py` (carregamento, inventário), `src/gerar_eda.py`, `src/gerar_relatorio.py`.
 - Notebook `notebooks/01_exploracao.ipynb`.
-- **Relatório de caracterização:** `results/reports/relatorio_caracterizacao.html` (Partes 1–3, 21 figuras + tabelas).
+- **Relatório de caracterização:** `00_GUIAS_DO_TCC/2_discussoes_e_resultados.html` (Partes 1–3, 21 figuras + tabelas).
 - Tabelas: `results/eda/inventario_instancias.csv`, `caracterizacao_instancias.csv`, `qualidade_por_variavel.csv`.
 
 ## 3. O que foi feito (análises)

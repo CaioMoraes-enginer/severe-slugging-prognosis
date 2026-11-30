@@ -41,7 +41,7 @@
 > - **Para:** **estudo profundo de UM poço rico em slugging (WELL-00014)** + destilar uma **"persona" generalizável do poço propenso** (fingerprint de risco: regime de pressão, gradientes, `ABER-CKP`, variabilidade), com gráficos **antes × depois**. **WELL-00001 = controle** (tem normal + 1 slugging).
 > - **Fora de escopo:** simular casos (OLGA) e provar mitigação ("zerar" o slugging) → **trabalho futuro** (bancada).
 > - **Look-back** é de **minutos–horas** (não 15–60 s): o slugging tem período de minutos e janela de referência ~5 h.
-> - **Passo a passo vivo:** `results/cronograma.html` (10 fases) e a skill `tcc-slugging/references/metodologia_fases.md`. Achado que motivou o pivô: ~97% do slugging real vem de 1 poço (ver `results/reports/relatorio_caracterizacao.html`, Parte 2).
+> - **Passo a passo vivo:** `00_GUIAS_DO_TCC/1_onde_estamos_progresso.html` (10 fases) e a skill `tcc-slugging/references/metodologia_fases.md`. Achado que motivou o pivô: ~97% do slugging real vem de 1 poço (ver `00_GUIAS_DO_TCC/2_discussoes_e_resultados.html`, Parte 2).
 
 ## 🎯 Objetivos
 
@@ -218,7 +218,7 @@ Desenvolver e comparar modelos de aprendizado de máquina (LSTM e XGBoost) para 
 > _Registro de quando este documento foi alterado de forma relevante._
 
 - **2026-05-15** — Criação do documento e definição do cronograma realista (mai/2026 → dez/2027)
-- **2026-07-04** — Pivô de direção: estudo profundo de 1 poço (WELL-00014) + persona generalizável; mitigação/simulação viram trabalho futuro; look-back corrigido p/ minutos–horas. Passo a passo vivo migrado para `results/cronograma.html` (10 fases) + `metodologia_fases.md`.
+- **2026-07-04** — Pivô de direção: estudo profundo de 1 poço (WELL-00014) + persona generalizável; mitigação/simulação viram trabalho futuro; look-back corrigido p/ minutos–horas. Passo a passo vivo migrado para `00_GUIAS_DO_TCC/1_onde_estamos_progresso.html` (10 fases) + `metodologia_fases.md`.
 
 ---
 

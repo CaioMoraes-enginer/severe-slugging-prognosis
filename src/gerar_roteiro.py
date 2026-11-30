@@ -1,7 +1,7 @@
 # =============================================================================
 # gerar_roteiro.py
 # -----------------------------------------------------------------------------
-# Gera results/roteiro_texto.html: o ROTEIRO DO TEXTO do TCC.
+# Gera 00_GUIAS_DO_TCC/3_roteiro_do_texto.html: o ROTEIRO DO TEXTO do TCC.
 # Para cada capítulo e seção, lista os parágrafos: o TÓPICO que o parágrafo
 # deve abordar e a BIBLIOGRAFIA a citar (chaves do references.bib do Overleaf).
 # O texto quem escreve é o Caio; aqui só fica o que cada parágrafo deve dizer.
@@ -17,7 +17,7 @@ from datetime import datetime  # data e hora da geração, para o rodapé
 from html import escape  # protege caracteres especiais no HTML
 from pathlib import Path  # caminhos de arquivos
 
-OUT = Path(__file__).resolve().parents[1] / "results" / "roteiro_texto.html"  # arquivo de saída
+OUT = Path(__file__).resolve().parents[1] / "00_GUIAS_DO_TCC" / "3_roteiro_do_texto.html"  # arquivo de saída
 
 # -----------------------------------------------------------------------------
 # O ROTEIRO: capítulo -> seções -> parágrafos (status, tópico, citações, observação)

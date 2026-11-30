@@ -13,7 +13,9 @@ LSTM + XGBoost + SHAP sobre o dataset publico 3W da Petrobras
 
 </div>
 
-> **Por que cada decisão do TCC:** [`DECISOES.md`](DECISOES.md) · **Documentação completa:** [`docs/README.md`](docs/README.md) · **Bibliografia com página:** [`bibliografia/`](bibliografia/) · **Onde estamos:** [`results/cronograma.html`](results/cronograma.html)
+> **📌 Guias do TCC (comece por aqui):** [`00_GUIAS_DO_TCC/`](00_GUIAS_DO_TCC/): progresso, discussões e resultados, roteiro do texto.
+>
+> **Por que cada decisão do TCC:** [`DECISOES.md`](DECISOES.md) · **Documentação completa:** [`docs/README.md`](docs/README.md) · **Bibliografia com página:** [`bibliografia/`](bibliografia/) · **Onde estamos:** [`00_GUIAS_DO_TCC/1_onde_estamos_progresso.html`](00_GUIAS_DO_TCC/1_onde_estamos_progresso.html)
 
 ## Visao geral
 
@@ -54,7 +56,7 @@ coerente com o fenomeno fisico.
 ![Espectro do sinal de slugging](results/reports/figs/ritmo_espectro_frequencia.png)
 
 O relatorio exploratorio completo esta em
-[`results/reports/relatorio_caracterizacao.html`](results/reports/relatorio_caracterizacao.html).
+[`00_GUIAS_DO_TCC/2_discussoes_e_resultados.html`](00_GUIAS_DO_TCC/2_discussoes_e_resultados.html).
 
 ## Decisoes metodologicas
 

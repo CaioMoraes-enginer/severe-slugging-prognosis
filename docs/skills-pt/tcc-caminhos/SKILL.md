@@ -10,7 +10,7 @@ description: Mapa de caminhos e regra de ONDE LER no TCC do Caio Leandro de Mora
 > GitHub: https://github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch `master`)
 
 ## Regra de leitura
-- **"Onde estamos / o que vem agora"** → `results/cronograma.html` (painel "Onde estamos", gerado por `src/gerar_cronograma.py`).
+- **"Onde estamos / o que vem agora"** → `00_GUIAS_DO_TCC/1_onde_estamos_progresso.html` (painel "Onde estamos", gerado por `src/gerar_cronograma.py`).
 - **"Por que / como foi decidido"** → `docs/dossie-metodologico/` (uma nota por fase + bibliografia).
 - **"Regras e histórico do trabalho"** → `docs/estado-do-projeto/` (espelho da memória do Claude: progresso, regras, erros a evitar).
 - **"Código / dados / resultados"** → `src/`, `notebooks/`, `data/`, `results/`.
@@ -29,7 +29,8 @@ description: Mapa de caminhos e regra de ONDE LER no TCC do Caio Leandro de Mora
 | `src/`, `notebooks/` | Scripts e notebooks (01 exploração, 02 limpeza, 04 baseline) |
 | `data/raw/3W/dataset/{0,3}` | Dataset 3W (classes 0 e 3); `data/` fica fora do git |
 | `data/processed/janelas_L1800_s60_3feat/` | Janelas da Fase 3 |
-| `results/` | Cronograma, CSVs da EDA, relatórios e figuras |
+| `00_GUIAS_DO_TCC/` | **Os 3 guias (comece por aqui):** 1 progresso, 2 discussões e resultados, 3 roteiro do texto |
+| `results/` | CSVs da EDA e figuras (`results/reports/figs/`, índice no LEIA-ME.md) |
 
 ## Onde salvar coisa nova
 Texto → `Texto_TCC`/Overleaf · código → `src/` · análises → `notebooks/` · decisões e porquês → `docs/dossie-metodologico/` · regras/progresso → memória + `docs/estado-do-projeto/`. Sempre commit e push (como Caio).

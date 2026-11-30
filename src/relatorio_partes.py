@@ -1,7 +1,7 @@
 # =============================================================================
 # relatorio_partes.py
 # -----------------------------------------------------------------------------
-# Partes incrementais do relatório de discussões (results/reports/relatorio_caracterizacao.html).
+# Partes incrementais do relatório de discussões (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html).
 # Regra do relatório: nada é apagado; cada rodada de discussão vira uma Parte nova, datada,
 # com as decisões, os resultados e a referência de cada afirmação.
 # =============================================================================

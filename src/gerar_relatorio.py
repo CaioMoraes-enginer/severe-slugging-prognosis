@@ -1183,7 +1183,7 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
     <li><b>Look-back em minutos–horas</b> (o slugging tem período de minutos; janela ref. ~5 h) — não segundos.</li>
     <li>Entregável visual: <b>gráficos antes × depois</b> da assinatura do poço propenso.</li>
   </ul>
-  {conc("O passo a passo vivo está em <code>results/cronograma.html</code> (10 fases) e na skill "
+  {conc("O passo a passo vivo está em <code>00_GUIAS_DO_TCC/1_onde_estamos_progresso.html</code> (10 fases) e na skill "
         "<code>metodologia_fases.md</code>. Toda a base de acompanhamento foi alinhada a esta direção em 04/07/2026.")}
 </div>
 
@@ -1217,7 +1217,7 @@ def main():
     blocks_deep, stats = build_figures_deep(osc, qual, sensor)
     blocks.update(blocks_deep)
     html = montar_html(carac, osc, lags, blocks, resumos, stats)
-    out = REPORTS_DIR / "relatorio_caracterizacao.html"
+    out = eu.PROJECT_ROOT / "00_GUIAS_DO_TCC" / "2_discussoes_e_resultados.html"  # guia 2: discussões e resultados
     out.write_text(html, encoding="utf-8")
     print(f"OK -> {out}")
 

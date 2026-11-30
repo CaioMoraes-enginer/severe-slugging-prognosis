@@ -4,7 +4,7 @@ Este é o documento único com **todas as decisões de método do TCC**: o que f
 
 - **Detalhe de cada fase:** [`docs/dossie-metodologico/`](docs/dossie-metodologico/)
 - **Referências com página:** [`bibliografia/fichamentos/`](bibliografia/fichamentos/) e [`bibliografia/referencias.bib`](bibliografia/referencias.bib)
-- **Onde estamos agora:** [`results/cronograma.html`](results/cronograma.html)
+- **Onde estamos agora:** [`00_GUIAS_DO_TCC/1_onde_estamos_progresso.html`](00_GUIAS_DO_TCC/1_onde_estamos_progresso.html)
 
 **Como ler o fundamento:** 📚 = referência conferida na literatura (com seção ou página) · 📊 = resultado dos nossos próprios dados (EDA) · ⚠️ = decisão nossa que ainda precisa de referência (lista no fim).
 

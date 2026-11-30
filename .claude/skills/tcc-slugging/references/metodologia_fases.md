@@ -1,6 +1,6 @@
 # Methodology — Phase Roadmap
 
-> **Current direction (decided 2026-07-04):** the work shifted from "shallow across many wells + normalization + test on unseen wells" to a **deep study of ONE slugging-rich well (WELL-00014)** + distilling a generalizable **"persona" of a slugging-prone well**. See [tcc-caminhos](../../tcc-caminhos/SKILL.md) and the schedule at `results/cronograma.html`.
+> **Current direction (decided 2026-07-04):** the work shifted from "shallow across many wells + normalization + test on unseen wells" to a **deep study of ONE slugging-rich well (WELL-00014)** + distilling a generalizable **"persona" of a slugging-prone well**. See [tcc-caminhos](../../tcc-caminhos/SKILL.md) and the schedule at `00_GUIAS_DO_TCC/1_onde_estamos_progresso.html`.
 
 Each phase has a **concrete deliverable**. When the user asks "what do I do now?", identify the phase and propose the next minimum deliverable.
 
@@ -25,7 +25,7 @@ Each phase has a **concrete deliverable**. When the user asks "what do I do now?
 ## Phase 1 — EDA / Sample Characterization 🟡
 
 **Goal:** understand the data before touching it; and **pick the key wells**.
-**Notebook:** `01_exploracao.ipynb` · **Report:** `results/reports/relatorio_caracterizacao.html`
+**Notebook:** `01_exploracao.ipynb` · **Report:** `00_GUIAS_DO_TCC/2_discussoes_e_resultados.html`
 
 **Actions:** inventory (counts, origin, wells, duration); quality (NaN/frozen across the 29 variables); slugging signature (variability, amplitude, FFT/autocorrelation, spectrum); sensor propagation; real × simulated; variable selection (benchmark rule).
 

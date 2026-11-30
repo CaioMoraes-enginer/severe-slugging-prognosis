@@ -2,7 +2,7 @@
 
 Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `ilustracao_` (desenhos), `logo_`.
 
-Renomeadas em 30/11/2026. O roteiro do texto (`results/roteiro_texto.html`) indica onde cada uma entra.
+Renomeadas em 30/11/2026. O roteiro do texto (`00_GUIAS_DO_TCC/3_roteiro_do_texto.html`) indica onde cada uma entra.
 
 | Arquivo | O que mostra | Nome antigo |
 |---|---|---|

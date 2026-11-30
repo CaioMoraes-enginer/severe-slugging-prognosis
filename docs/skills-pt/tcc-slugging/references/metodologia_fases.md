@@ -1,6 +1,6 @@
 # Metodologia — Roteiro das Fases
 
-> **Direção atual (decidida em 04/07/2026):** o trabalho deixou de ser "raso em vários poços + normalização + teste em poços inéditos" e passou a ser um **estudo profundo de UM poço rico em slugging (WELL-00014)** + a destilação de uma **"persona" generalizável do poço propenso**. Ver [tcc-caminhos](../../tcc-caminhos/SKILL.md) e o cronograma em `results/cronograma.html`.
+> **Direção atual (decidida em 04/07/2026):** o trabalho deixou de ser "raso em vários poços + normalização + teste em poços inéditos" e passou a ser um **estudo profundo de UM poço rico em slugging (WELL-00014)** + a destilação de uma **"persona" generalizável do poço propenso**. Ver [tcc-caminhos](../../tcc-caminhos/SKILL.md) e o cronograma em `00_GUIAS_DO_TCC/1_onde_estamos_progresso.html`.
 
 Cada fase tem um **entregável concreto**. Quando o usuário perguntar "o que faço agora?", identifique a fase e proponha o próximo entregável mínimo.
 
@@ -25,7 +25,7 @@ Cada fase tem um **entregável concreto**. Quando o usuário perguntar "o que fa
 ## Fase 1 — EDA / Caracterização de Amostra 🟡
 
 **Objetivo:** entender o dado antes de tocá-lo; e **escolher os poços-chave**.
-**Notebook:** `01_exploracao.ipynb` · **Relatório:** `results/reports/relatorio_caracterizacao.html`
+**Notebook:** `01_exploracao.ipynb` · **Relatório:** `00_GUIAS_DO_TCC/2_discussoes_e_resultados.html`
 
 **Ações:** inventário (contagem, origem, poços, duração); qualidade (NaN/congelados nas 29 variáveis); assinatura do slugging (variabilidade, amplitude, FFT/autocorrelação, espectro); propagação entre sensores; real × simulado; seleção de variáveis (regra do benchmark).
 

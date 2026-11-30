@@ -17,7 +17,7 @@ Caio's undergraduate thesis (TCC): "Severe Slugging Prognosis in Offshore Oil We
 **Repo layout:**
 - `DECISOES.md` (root): every methodology decision with value, why, reference and code location; update on every decision.
 - `bibliografia/` (root): `referencias.bib` + `fichamentos/` + generator; PDFs stay local in `PRH bolsa\Bibliografias`.
-- `results/cronograma.html` (from `src/gerar_cronograma.py`): "Onde estamos" panel, always complete ([feedback-cronograma-sempre-completo](feedback-cronograma-sempre-completo.md)).
+- `00_GUIAS_DO_TCC/1_onde_estamos_progresso.html` (from `src/gerar_cronograma.py`): "Onde estamos" panel, always complete ([feedback-cronograma-sempre-completo](feedback-cronograma-sempre-completo.md)).
 - `docs/README.md` index · `docs/briefing-mestre.md` (Caio's anchor doc) · `docs/dossie-metodologico/` (phase notes 0–3 + `bibliografia-metodologia-fase-4.md`) · `docs/estado-do-projeto/` (mirror of these memory files, TCC-only) · `docs/skills-pt/` (Portuguese skills) · `docs/saga-de-theo.md` · `docs/mapa-do-conhecimento.md`.
 - `.claude/skills/` (English skills Claude Code uses: tcc-slugging, tcc-caminhos, tcc-bibliografia, aprender-com-erros, saga-do-tcc). They load when the session runs in the repo folder (`Projeto\algoritmo`).
 - Code `src/`, notebooks `notebooks/`, data `data/` (gitignored), 3W at `data/raw/3W/dataset/{0,3}`, windows at `data/processed/janelas_L1800_s60_3feat/`.
