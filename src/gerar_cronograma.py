@@ -181,7 +181,7 @@ ONDE_ESTAMOS = {
         "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
         "Baixar o PDF do Lujan-Moreno et al. (2018) (Elsevier, pede CAPTCHA no download).",
         "Quatro parâmetros ainda sem referência (congelamento 60 s, interpolação 30 s, passo 60 s, split 70/15/15): serão justificados pelo DOE.",
-        "Bootstrap dos arquivos do treino, 1.000 rodadas (Caio, 30/11): conferir a página do Efron e Tibshirani (1986) sobre 1.000 rodadas para intervalo de confiança (Caio baixa o PDF) e decidir se o sorteio mantém as proporções.",
+        "Bootstrap dos arquivos do treino, 1.000 rodadas (Caio, 30/11): 1.000 conferido em Efron e Tibshirani (1986, p. 72); falta decidir se o sorteio mantém as proporções (Davison e Hinkley sem acesso pela UNESP; buscar fonte aberta).",
         "Qual forma de F1 é a principal: decidir na Fase 6 (avaliação).",
         "TensorFlow ainda não instalado no venv.",
         "Limitação de validade externa: praticamente um único poço real com slugging.",

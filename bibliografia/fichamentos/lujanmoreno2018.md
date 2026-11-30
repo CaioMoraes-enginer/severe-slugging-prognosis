@@ -4,7 +4,7 @@
 
 - **DOI:** 10.1016/j.eswa.2018.05.024 (https://doi.org/10.1016/j.eswa.2018.05.024)
 - **Acesso:** Elsevier (login UNESP)
-- **PDF local:** (baixar: LujanMoreno_2018_DOE_RSM_ML_ESWA.pdf)
+- **PDF local:** `PRH bolsa/Bibliografias/LujanMoreno_2018_DOE_RSM_ML_ESWA.pdf (versão aceita do manuscrito)`
 - **Etapa da metodologia:** DOE aplicado a machine learning (ponte)
 - **Status:** ✅ conferido (trecho lido e página anotada)
 

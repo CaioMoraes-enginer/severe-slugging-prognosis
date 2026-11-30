@@ -41,7 +41,8 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | DOE clássico (livro-texto) | [montgomery_runger2021](fichamentos/montgomery_runger2021.md) | Minha Biblioteca (login UNESP) | ✅ |
 | Atalho (shortcut learning): o modelo acerta pela pista errada | [geirhos2020](fichamentos/geirhos2020.md) | Pago (Nature); PDF obtido pelo Caio pela UNESP | ✅ |
 | Seleção de modelo sem viés: critério fixado antes, avaliação separada | [cawley2010](fichamentos/cawley2010.md) | Aberto (JMLR) | ✅ |
+| Bootstrap: número de rodadas para erro-padrão e intervalo de confiança | [efron1986](fichamentos/efron1986.md) | Aberto (Project Euclid; versão escaneada do JSTOR); PDF obtido pelo Caio | ✅ |
+| Mudança de distribuição entre treino e validação (dataset shift) | [morenotorres2012](fichamentos/morenotorres2012.md) | Elsevier (login UNESP); PDF obtido pelo Caio | ✅ |
 
 ## PDFs que ainda faltam baixar
-- lujanmoreno2018: (baixar: LujanMoreno_2018_DOE_RSM_ML_ESWA.pdf)
 - montgomery_runger2021: (e-book na Minha Biblioteca, não baixável)
