@@ -230,7 +230,7 @@ ol.pars li{{background:var(--card);border:1px solid var(--line);border-radius:10
 <div class="wrap">
 <div class="card"><b>Como usar:</b> cada item é um parágrafo. Leia a referência indicada (fichamentos com página em <code>bibliografia/fichamentos/</code>) e escreva o parágrafo com as suas palavras no Overleaf. As chaves de citação são as do seu <code>references.bib</code>.
 <div class="legend" style="margin-top:8px"><span>✅ escrito: {cont['escrito']}</span><span>✏️ a escrever: {cont['escrever']}</span><span>⏳ aguarda resultado: {cont['aguarda']}</span><span>total: {total} parágrafos</span></div>
-<div style="margin-top:8px;font-size:.9rem;color:var(--muted)">Base do texto lido: versão local de abril/2026 (Texto_TCC/main.tex). Conferir com a versão atual do Overleaf.</div></div>
+<div style="margin-top:8px;font-size:.9rem;color:var(--muted)">Base do texto lido: a cópia do TCC em Texto_TCC/main.tex (introdução, objetivos, revisão e metodologia escritos pelo Caio).</div></div>
 {''.join(partes)}
 </div><footer>Gerado por <code>src/gerar_roteiro.py</code> · atualizar sempre que o texto ou a metodologia mudarem · PRH-ANP/MCT nº 34 · UNESP</footer>
 </body></html>"""
