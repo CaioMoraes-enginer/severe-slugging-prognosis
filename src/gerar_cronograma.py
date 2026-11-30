@@ -186,6 +186,7 @@ ONDE_ESTAMOS = {
         "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2): https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8",
     ],
     "Onde ficam as coisas": [
+        "Os 3 guias em HTML: este painel (results/cronograma.html) · discussões, decisões e resultados com referência (results/reports/relatorio_caracterizacao.html, Partes 1 a 4) · roteiro do texto, parágrafo por parágrafo com o que citar (results/roteiro_texto.html)",
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
         "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado). Por que de cada decisão: DECISOES.md · referências com página: bibliografia/ · índice: docs/README.md · detalhe por fase: docs/dossie-metodologico · explicações didáticas: docs/explicacoes · memória espelhada: docs/estado-do-projeto",
         "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",

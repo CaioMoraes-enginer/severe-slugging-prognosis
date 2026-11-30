@@ -12,6 +12,7 @@ Não modifica nada em data/raw/.
 """
 from __future__ import annotations
 
+from relatorio_partes import parte4_html  # Partes incrementais novas (Parte 4 em diante), em arquivo próprio
 import base64
 import io
 import warnings
@@ -1186,8 +1187,9 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
         "<code>metodologia_fases.md</code>. Toda a base de acompanhamento foi alinhada a esta direção em 04/07/2026.")}
 </div>
 
+{parte4_html()}
 </div>
-<footer>Relatório gerado automaticamente para o TCC de Caio Leandro de Moraes · PRH-ANP/MCT nº 34 · UNESP · Parte 1 + Parte 2 + Parte 3</footer>
+<footer>Relatório gerado automaticamente para o TCC de Caio Leandro de Moraes · PRH-ANP/MCT nº 34 · UNESP · Partes 1 a 4</footer>
 </body></html>"""
     return html
 

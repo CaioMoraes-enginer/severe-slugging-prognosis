@@ -1,0 +1,246 @@
+# =============================================================================
+# gerar_roteiro.py
+# -----------------------------------------------------------------------------
+# Gera results/roteiro_texto.html: o ROTEIRO DO TEXTO do TCC.
+# Para cada capítulo e seção, lista os parágrafos: o TÓPICO que o parágrafo
+# deve abordar e a BIBLIOGRAFIA a citar (chaves do references.bib do Overleaf).
+# O texto quem escreve é o Caio; aqui só fica o que cada parágrafo deve dizer.
+#
+# Status de cada parágrafo:
+#   "escrito"  = já existe no texto (Overleaf);
+#   "escrever" = pode ser escrito agora (o conteúdo já existe no projeto);
+#   "aguarda"  = depende de resultado que ainda vai sair.
+# Rodar: python src/gerar_roteiro.py   (a partir da pasta algoritmo)
+# =============================================================================
+
+from datetime import datetime  # data e hora da geração, para o rodapé
+from html import escape  # protege caracteres especiais no HTML
+from pathlib import Path  # caminhos de arquivos
+
+OUT = Path(__file__).resolve().parents[1] / "results" / "roteiro_texto.html"  # arquivo de saída
+
+# -----------------------------------------------------------------------------
+# O ROTEIRO: capítulo -> seções -> parágrafos (status, tópico, citações, observação)
+# citações = chaves do references.bib; "pag" diz onde está o trecho que sustenta
+# -----------------------------------------------------------------------------
+ROTEIRO = [
+  {"cap": "1. Introdução", "secoes": [
+    {"sec": "Contexto e problema", "pars": [
+      ("escrito", "Contexto da produção offshore em águas profundas e o severe slugging como problema que ameaça a segurança e a continuidade da operação.",
+       ["ANP2024Anuario", "Theyab2018Slug", "Vargas2019Dataset"],
+       "Atenção: o ANP2024Anuario sustenta números de produção, não o slugging. Para descrever o severe slugging, use Vargas2019Dataset (seção 2.1) e Theyab2018Slug."),
+      ("escrito", "A detecção atual é reativa: experiência operacional e limites fixos avisam tarde e geram falsos alarmes.",
+       ["FernandesJr2022", "FernandesJr2024OneClass", "Tariq2021Review"],
+       "Sugestão: somar o artigo publicado FernandesJr2024OneClass à dissertação FernandesJr2022."),
+      ("escrito", "Aprendizado de máquina como resposta, com a ressalva da generalização entre poços (cada poço tem seu comportamento); ferramenta de apoio à decisão.",
+       ["Tariq2021Review", "Vargas2019Dataset"],
+       "Conferir se o Vargas2019Dataset de fato fala em 'apoio à decisão'; se não, trocar a citação dessa frase."),
+    ]},
+    {"sec": "Lacuna e proposta", "pars": [
+      ("escrito", "A maioria dos trabalhos detecta ou classifica depois do impacto; antecipar é pouco explorado.",
+       ["FernandesJr2022", "Vargas2019PhD", "Rolim2024TCC"],
+       "Reforço sugerido: o trabalho anterior do mesmo grupo descartou a classe 3 por não ter período normal (Rolim2024TCC, p. 42). É a lacuna exata que este TCC ocupa."),
+      ("escrito", "O repositório 3W como base da proposta, com sensores ao longo do tempo e eventos de slugging; modelos para antecipar com confiabilidade.",
+       ["Vargas2019Dataset", "GitHub3W2019", "Vargas2026Dataset2"],
+       "Atualizar para a versão 2.0.0 do 3W, que é a usada (Vargas2026Dataset2, p. 11: 2.228 instâncias, 1.119 reais)."),
+      ("escrever", "Contribuição do trabalho: comparar XGBoost (estatísticas da janela) e LSTM (sequência), explicar cada alerta com SHAP e justificar os parâmetros com planejamento de experimentos.",
+       ["Grinsztajn2022Trees", "Hochreiter1997LSTM", "Lundberg2017", "MontgomeryRunger2021"],
+       "Parágrafo novo: fecha a introdução dizendo o que é original aqui."),
+    ]},
+    {"sec": "Objetivos", "pars": [
+      ("escrito", "Objetivo geral: desenvolver e comparar modelos para o prognóstico do severe slugging, da detecção reativa à predição proativa.", [], ""),
+      ("escrever", "Revisar os objetivos específicos: (c) métricas passam a incluir F1 em três formas (classe slugging, macro e micro) e PR-AUC; (d) 'generalização entre poços' fica limitada pelos dados (praticamente um poço real com slugging); (f) novo: justificar os parâmetros de pré-processamento com planejamento de experimentos.",
+       ["Sokolova2009Metrics", "Saito2015PR", "MontgomeryRunger2021"],
+       "O item (d) promete mais do que os dados permitem; reescrever com honestidade (ver limitação na Conclusão)."),
+    ]},
+  ]},
+  {"cap": "2. Revisão bibliográfica", "secoes": [
+    {"sec": "2.1 Severe slugging em poços offshore", "pars": [
+      ("escrito", "O que é o severe slugging: acúmulo de líquido na base do riser, compressão do gás, expulsão do tampão e recomeço do ciclo.",
+       ["Theyab2018Slug", "Vargas2019Dataset", "Marins2021RF"], "Vargas2019Dataset, seção 2.1; Marins2021RF, seção 2.2 (descrição da classe 3)."),
+      ("escrever", "As duas marcas do fenômeno: periodicidade bem definida (cerca de 30, 45 ou 60 min) e intensidade alta.",
+       ["Vargas2019Dataset"], "Vargas2019Dataset, seção 2.1. Este parágrafo prepara a justificativa da janela de 30 min."),
+      ("escrever", "Consequências: produção instável, golpes de pressão, desgaste de equipamentos e paradas.",
+       ["Theyab2018Slug", "DiMeglio2012Slugging"], ""),
+      ("escrever", "Formas de controle e mitigação (ex.: atuação na choke) e por que antecipar ajuda.",
+       ["DiMeglio2012Slugging", "Vargas2019Dataset"], "Vargas2019Dataset, seção 2.1: prognosticar a instabilidade evita os efeitos do evento mais severo."),
+    ]},
+    {"sec": "2.2 A base de dados 3W", "pars": [
+      ("escrito", "Antes do 3W faltavam dados públicos; o 3W mudou isso.", ["Vargas2019PhD", "Vargas2019Dataset"], ""),
+      ("escrever", "Composição do 3W 2.0.0: instâncias reais, simuladas (OLGA) e desenhadas; variáveis e rótulos.",
+       ["Vargas2026Dataset2", "OLGA2019"], "Vargas2026Dataset2, p. 11, Tabela 6."),
+      ("escrever", "Dificuldades reais dos dados: valores faltantes e sensores congelados.",
+       ["Vargas2019Dataset", "Rolim2024TCC"], "Vargas2019Dataset, seção 1."),
+      ("escrever", "O benchmark proposto: regras de avaliação, F1 como métrica principal, média e desvio entre rodadas.",
+       ["Vargas2019Dataset"], "Vargas2019Dataset, seção 4.1, Regra 4."),
+      ("escrever", "Trabalhos que usaram o 3W e o que cada um fez; a classe 3 ficou de fora em trabalhos anteriores.",
+       ["Marins2021RF", "Turan2021Classification", "FernandesJr2024OneClass", "Bayazitova2024DNN", "Rolim2024TCC"], "Rolim2024TCC, p. 42."),
+    ]},
+    {"sec": "2.3 Janela deslizante e extração de características", "pars": [
+      ("escrever", "A janela deslizante transforma a série temporal em exemplos de classificação; o tamanho da janela é um hiperparâmetro.",
+       ["Turan2021Classification", "Han2011DM"], "Turan2021Classification, p. 2."),
+      ("escrever", "Estatísticas por janela usadas no 3W: média, desvio-padrão, assimetria, curtose, mínimo, máximo, mediana e quartis.",
+       ["Marins2021RF", "Turan2021Classification"], "Marins2021RF, seção 3.1."),
+      ("escrever", "Extração de características × sequência crua: quando cada abordagem é usada.",
+       ["FernandesJr2024OneClass", "Bayazitova2024DNN"], "FernandesJr2024OneClass, p. 1; Bayazitova2024DNN, p. 13."),
+    ]},
+    {"sec": "2.4 Árvores de decisão e XGBoost", "pars": [
+      ("escrever", "Boosting de árvores e o XGBoost (objetivo regularizado, dados esparsos, uso em competições).",
+       ["Chen2016XGBoost", "Breiman1996Bagging"], "Chen2016XGBoost, p. 1 e 2. Corrigir no texto atual: a frase de que o XGBoost domina competições está citando Pedregosa2011Sklearn; a fonte certa é Chen2016XGBoost."),
+      ("escrever", "Por que árvores em dados tabulares de porte médio.", ["Grinsztajn2022Trees"], "Grinsztajn2022Trees, p. 1."),
+      ("escrever", "Propriedades úteis: insensíveis à escala das entradas, lidam com faltantes e com entradas irrelevantes.",
+       ["Hastie2009ESL"], "Hastie2009ESL, seção 10.7, Tabela 10.1, p. 351."),
+    ]},
+    {"sec": "2.5 Redes recorrentes e LSTM", "pars": [
+      ("escrito", "Redes recorrentes e LSTM para sequências temporais.", ["Goodfellow2016DL", "Hochreiter1997LSTM"],
+       "Somar a fonte original da LSTM (Hochreiter1997LSTM, p. 1) ao livro."),
+      ("escrever", "A LSTM padrão: portões e a importância do portão de esquecimento.", ["Greff2017LSTM"], "Greff2017LSTM, p. 1."),
+      ("escrever", "LSTM em classificação de séries temporais e aplicada ao 3W.", ["Karim2018LSTMFCN", "Bayazitova2024DNN"], ""),
+    ]},
+    {"sec": "2.6 Avaliação de classificadores", "pars": [
+      ("escrever", "Precisão, recall e F1; médias micro e macro (a micro favorece a classe maior).",
+       ["Sokolova2009Metrics", "Rolim2024TCC"], "Sokolova2009Metrics, seção 1 e p. 430; Rolim2024TCC, p. 46."),
+      ("escrever", "Curva precisão-recall em dados desbalanceados.", ["Saito2015PR"], "Saito2015PR, p. 1."),
+      ("escrever", "Desbalanceamento de classes e aprendizagem sensível ao custo.", ["Johnson2019Imbalance"], "Johnson2019Imbalance, p. 1."),
+      ("escrever", "Vazamento de dados: pré-processamento com o teste e falta de independência entre treino e teste.",
+       ["Kapoor2023Leakage"], "Kapoor2023Leakage, L1.2 e L3.2."),
+      ("escrever", "Comparação estatística entre classificadores (Wilcoxon, Friedman, diagrama CD).", ["Demsar2006Stats"], "Demsar2006Stats, p. 1 e 8."),
+    ]},
+    {"sec": "2.7 Planejamento de experimentos", "pars": [
+      ("escrever", "Experimento fatorial, efeito principal e interação; por que mudar um fator de cada vez pode enganar.",
+       ["MontgomeryRunger2021"], "MontgomeryRunger2021, p. 285 e 287."),
+      ("escrever", "Fase exploratória (screening) e fase de otimização; fatorial fracionário e superfície de resposta.",
+       ["MontgomeryRunger2021", "LujanMoreno2018DOE"], "MontgomeryRunger2021, p. 283 e 284; LujanMoreno2018DOE, seções 1 e 4."),
+      ("escrever", "Ajuste de parâmetros em aprendizado de máquina: busca aleatória e peso de cada hiperparâmetro.",
+       ["Bergstra2012Random", "Probst2019Tunability", "Bartz2023Tuning"], ""),
+    ]},
+    {"sec": "2.8 Inteligência artificial explicável", "pars": [
+      ("escrito", "SHAP: contribuição de cada variável para cada previsão.", ["Lundberg2017"], "Lundberg2017, p. 1."),
+      ("escrever", "Kernel SHAP (qualquer modelo) e Deep SHAP (redes neurais): o que permite explicar o XGBoost e a LSTM.", ["Lundberg2017"], "Lundberg2017, p. 5."),
+    ]},
+  ]},
+  {"cap": "3. Metodologia", "secoes": [
+    {"sec": "3.1 Ambiente e base de dados", "pars": [
+      ("escrever", "Ambiente reprodutível (Python, versões travadas) e o recorte do 3W: classes 0 e 3, com o inventário (594 normais; 106 de slugging, 32 reais e 74 simuladas).",
+       ["Vargas2026Dataset2", "Pedregosa2011Sklearn", "Rolim2024TCC"], "Números da Fase 0 e 1 (docs/dossie-metodologico)."),
+    ]},
+    {"sec": "3.2 Caracterização dos dados", "pars": [
+      ("escrever", "Assinatura do slugging pela variabilidade das pressões (desvio-padrão), não pelo nível.", ["Vargas2019Dataset"], "Fase 1."),
+      ("escrever", "Periodicidade pela FFT e pela autocorrelação: mediana de cerca de 41 min, dentro da faixa de 30 a 60 min.", ["Vargas2019Dataset"], "Vargas2019Dataset, seção 2.1."),
+    ]},
+    {"sec": "3.3 Limpeza", "pars": [
+      ("escrever", "P-PDG zerado vira ausente; sensores congelados (≥ 60 s) viram ausentes; só lacunas de até 30 s são interpoladas; variável com mais de 50% ausente fica indisponível na instância.",
+       ["Vargas2019Dataset", "Rolim2024TCC"], "Os limiares de 30 e 60 s ainda serão justificados pelo planejamento de experimentos."),
+    ]},
+    {"sec": "3.4 Janelamento e divisão dos dados", "pars": [
+      ("escrever", "Janela de 30 min (1.800 amostras) e passo de 60 s, com a justificativa da periodicidade.",
+       ["Vargas2019Dataset", "Turan2021Classification", "Marins2021RF"], "Vargas2019Dataset, seção 2.1; Marins2021RF, seção 5."),
+      ("escrever", "Escolha dos 3 sensores por disponibilidade nas duas classes e para evitar vazamento.", ["Kapoor2023Leakage"], ""),
+      ("escrever", "Rótulo por instância; divisão por instância; validação e teste só com dados reais.",
+       ["Kapoor2023Leakage", "Vargas2019Dataset"], "Kapoor2023Leakage, L3.2."),
+    ]},
+    {"sec": "3.5 Extração de características", "pars": [
+      ("escrever", "As 10 estatísticas por sensor (9 de Marins + amplitude), as convenções de cálculo e o cálculo em precisão dupla.",
+       ["Marins2021RF"], "Marins2021RF, seção 3.1; teste de bolso e conferência com a SciPy no notebook 04."),
+    ]},
+    {"sec": "3.6 Modelos", "pars": [
+      ("escrever", "Baseline dummy como piso de comparação.", ["Pedregosa2011Sklearn", "Rolim2024TCC"], "Rolim2024TCC, p. 40."),
+      ("escrever", "XGBoost sobre as 30 features, sem normalização, com peso maior para a classe minoritária.",
+       ["Chen2016XGBoost", "Hastie2009ESL", "Johnson2019Imbalance"], ""),
+      ("escrever", "LSTM sobre a sequência (entrada 3D), normalização ajustada só no treino.",
+       ["Hochreiter1997LSTM", "Greff2017LSTM", "Bayazitova2024DNN", "Kapoor2023Leakage"], ""),
+    ]},
+    {"sec": "3.7 Planejamento de experimentos", "pars": [
+      ("aguarda", "Fatores, níveis, desenho escolhido (fatorial fracionário ou outro), réplicas por semente e ANOVA.",
+       ["MontgomeryRunger2021", "LujanMoreno2018DOE"], "Depende da escolha do desenho (docs/dossie-metodologico/plano-doe-opcoes.md)."),
+    ]},
+    {"sec": "3.8 Avaliação e explicabilidade", "pars": [
+      ("escrever", "F1 em três formas, PR-AUC, matriz de confusão e várias sementes; teste estatístico para comparar os modelos.",
+       ["Vargas2019Dataset", "Sokolova2009Metrics", "Saito2015PR", "Demsar2006Stats"], ""),
+      ("escrever", "SHAP no melhor modelo.", ["Lundberg2017"], ""),
+    ]},
+  ]},
+  {"cap": "4. Resultados e discussão", "secoes": [
+    {"sec": "4.1 Caracterização", "pars": [
+      ("escrever", "Composição da amostra e a concentração do slugging real num único poço (cerca de 97% no WELL-00014).", ["Vargas2026Dataset2"], "Relatório de discussões, Partes 1 a 3."),
+      ("escrever", "A assinatura (desvio-padrão das pressões) e a periodicidade de cerca de 41 min, comparadas com a literatura.", ["Vargas2019Dataset"], "Figuras do pôster do CIC."),
+    ]},
+    {"sec": "4.2 Qualidade e limpeza", "pars": [
+      ("escrever", "Disponibilidade das variáveis depois da limpeza e por que P-PDG e ABER-CKP ficaram de fora; a correção da interpolação.", ["Vargas2019Dataset", "Kapoor2023Leakage"], "Relatório, P4.1."),
+    ]},
+    {"sec": "4.3 Janelamento", "pars": [
+      ("escrever", "Composição dos conjuntos; slugging como maioria das janelas; 87% simulado; validação e teste só reais.", [], "Relatório, P4.2."),
+    ]},
+    {"sec": "4.4 Características por janela", "pars": [
+      ("escrever", "Desvio-padrão da P-TPT: mediana de 15 kPa no normal e 505 kPa no slugging (validação); o achado da precisão numérica.", ["Marins2021RF"], "Relatório, P4.5."),
+    ]},
+    {"sec": "4.5 Em diante (depende dos experimentos)", "pars": [
+      ("aguarda", "Baseline: dummy e XGBoost na configuração de referência.", ["Pedregosa2011Sklearn", "Chen2016XGBoost"], ""),
+      ("aguarda", "Planejamento de experimentos: ANOVA, efeitos, interações e superfície de resposta.", ["MontgomeryRunger2021", "LujanMoreno2018DOE"], ""),
+      ("aguarda", "Atalho de nível: 30 features × só oscilação e forma.", ["Kapoor2023Leakage"], ""),
+      ("aguarda", "XGBoost × LSTM com teste estatístico.", ["Demsar2006Stats", "Grinsztajn2022Trees"], ""),
+      ("aguarda", "SHAP: qual sensor e qual estatística explicam os alertas.", ["Lundberg2017"], ""),
+    ]},
+  ]},
+  {"cap": "5. Conclusão", "secoes": [
+    {"sec": "Conclusão", "pars": [
+      ("aguarda", "Síntese dos resultados frente a cada objetivo.", [], ""),
+      ("escrever", "Limitações: praticamente um poço real com slugging; a versão 2.0.0 manteve 32 instâncias reais de slugging.", ["Vargas2026Dataset2"], ""),
+      ("escrever", "Trabalhos futuros: implantação em tempo real, mitigação pela choke, mais poços reais.", ["DiMeglio2012Slugging"], ""),
+    ]},
+  ]},
+]
+
+ROTULO = {"escrito": ("✅ escrito", "#2a9d8f"), "escrever": ("✏️ a escrever", "#e9a72c"), "aguarda": ("⏳ aguarda resultado", "#8895a7")}  # texto e cor de cada status
+
+
+def montar_html():  # monta a página inteira a partir do ROTEIRO
+    total = sum(len(s["pars"]) for c in ROTEIRO for s in c["secoes"])  # total de parágrafos do roteiro
+    cont = {k: sum(1 for c in ROTEIRO for s in c["secoes"] for p in s["pars"] if p[0] == k) for k in ROTULO}  # quantos em cada status
+    partes = []  # lista de pedaços de HTML
+    for cap in ROTEIRO:  # percorre os capítulos
+        partes.append(f'<h2>{escape(cap["cap"])}</h2>')  # título do capítulo
+        for sec in cap["secoes"]:  # percorre as seções
+            partes.append(f'<h3>{escape(sec["sec"])}</h3><ol class="pars">')  # título da seção e início da lista de parágrafos
+            for status, topico, cites, obs in sec["pars"]:  # percorre os parágrafos
+                rot, cor = ROTULO[status]  # rótulo e cor do status
+                cit = " ".join(f"<code>\\cite{{{escape(c)}}}</code>" for c in cites) or "<i>sem citação obrigatória</i>"  # chaves para citar
+                obs_html = f'<div class="obs">💡 {escape(obs)}</div>' if obs else ""  # observação, se houver
+                partes.append(f'<li><span class="st" style="background:{cor}">{rot}</span> <b>Tópico:</b> {escape(topico)}'
+                              f'<div class="cit"><b>Citar:</b> {cit}</div>{obs_html}</li>')  # um parágrafo do roteiro
+            partes.append("</ol>")  # fim da lista de parágrafos da seção
+    agora = datetime.now().strftime("%d/%m/%Y %H:%M")  # data da geração
+    return f"""<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roteiro do Texto</title><style>
+:root{{--bg:#f6f8fb;--card:#fff;--ink:#1c2433;--muted:#5b6677;--line:#e2e7ef;--navy:#1d3557;--soft:#eef6f5}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme=light]){{--bg:#0f141c;--card:#171e29;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3443;--navy:#8fb3e0;--soft:#16302d}}}}
+:root[data-theme=dark]{{--bg:#0f141c;--card:#171e29;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3443;--navy:#8fb3e0;--soft:#16302d}}
+*{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Segoe UI',system-ui,sans-serif}}
+header{{background:linear-gradient(135deg,#1d3557,#2a9d8f);color:#fff;padding:28px 16px;text-align:center}} header h1{{margin:0}} header p{{opacity:.92;margin:.4rem 0 0}}
+.wrap{{max-width:980px;margin:0 auto;padding:20px 16px 50px}}
+.card{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}}
+h2{{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:34px}} h3{{color:var(--navy);margin:20px 0 6px}}
+ol.pars li{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}}
+.st{{color:#fff;border-radius:20px;padding:1px 9px;font-size:.75rem;margin-right:4px;white-space:nowrap}}
+.cit{{margin-top:6px;font-size:.92rem}} .cit code{{background:var(--soft);border-radius:5px;padding:1px 5px;margin-right:4px;font-size:.85rem}}
+.obs{{margin-top:6px;font-size:.88rem;color:var(--muted)}}
+.legend span{{margin-right:12px}} footer{{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}}
+</style></head><body>
+<header><h1>✍️ Roteiro do Texto do TCC</h1><p>O que cada parágrafo deve dizer e o que citar · o texto quem escreve é o Caio · atualizado em {agora}</p></header>
+<div class="wrap">
+<div class="card"><b>Como usar:</b> cada item é um parágrafo. Leia a referência indicada (fichamentos com página em <code>bibliografia/fichamentos/</code>) e escreva o parágrafo com as suas palavras no Overleaf. As chaves de citação são as do seu <code>references.bib</code>.
+<div class="legend" style="margin-top:8px"><span>✅ escrito: {cont['escrito']}</span><span>✏️ a escrever: {cont['escrever']}</span><span>⏳ aguarda resultado: {cont['aguarda']}</span><span>total: {total} parágrafos</span></div>
+<div style="margin-top:8px;font-size:.9rem;color:var(--muted)">Base do texto lido: versão local de abril/2026 (Texto_TCC/main.tex). Conferir com a versão atual do Overleaf.</div></div>
+{''.join(partes)}
+</div><footer>Gerado por <code>src/gerar_roteiro.py</code> · atualizar sempre que o texto ou a metodologia mudarem · PRH-ANP/MCT nº 34 · UNESP</footer>
+</body></html>"""
+
+
+def main():  # ponto de entrada
+    OUT.parent.mkdir(parents=True, exist_ok=True)  # garante que a pasta results existe
+    OUT.write_text(montar_html(), encoding="utf-8")  # grava o HTML
+    print("OK ->", OUT)  # confirma o caminho
+
+
+if __name__ == "__main__":  # só roda quando chamado direto
+    main()  # gera a página
