@@ -1,0 +1,28 @@
+                     count                 min                 max
+poco       y papel                                                
+WELL-00001 0 teste      23 2017-08-23 14:00:00 2017-08-28 09:00:00
+             treino     54 2017-02-01 01:02:07 2017-08-23 09:21:46
+           1 treino      1 2017-03-20 12:00:25 2017-03-20 12:00:25
+WELL-00014 1 teste       8 2017-09-25 15:02:18 2017-10-28 17:00:38
+             treino     19 2017-09-17 14:00:00 2017-09-25 10:01:24
+treino: 77586 janelas | teste: 4353 janelas (1879 normais, 2474 slugging)
+30 features: pronto
+12 features (oscilação): pronto
+modelo       dummy (sempre a classe mais comum)  30 features  12 features (oscilação)
+f1_slugging                               0.725        0.998                    0.972
+f1_macro                                  0.362        0.998                    0.969
+pr_auc                                    0.568        1.000                    0.998
+roc_auc                                   0.500        1.000                    0.997
+precisao                                  0.568        0.997                    0.988
+recall                                    1.000        1.000                    0.957
+VN                                        0.000     1871.000                 1850.000
+FP                                     1879.000        8.000                   29.000
+FN                                        0.000        0.000                  106.000
+VP                                     2474.000     2474.000                 2368.000
+                                                erro_30 features  erro_12 features (oscilação)
+arquivo                           poco       y                                                
+WELL-00001_20170825160000.parquet WELL-00001 0                 8                            28
+WELL-00001_20170827030000.parquet WELL-00001 0                 0                             1
+WELL-00014_20171028070000.parquet WELL-00014 1                 0                            99
+WELL-00014_20171028120000.parquet WELL-00014 1                 0                             7
+figura salva
