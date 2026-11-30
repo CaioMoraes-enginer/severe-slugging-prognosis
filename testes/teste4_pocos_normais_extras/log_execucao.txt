@@ -1,0 +1,25 @@
+poços extras: {'WELL-00004': 1791, 'WELL-00005': 12600, 'WELL-00006': 7997, 'WELL-00007': 300}
+rodada 0 pronta
+30 features: WELL-00004 pronto
+30 features: WELL-00005 pronto
+30 features: WELL-00006 pronto
+30 features: WELL-00007 pronto
+12 features (oscilação): WELL-00004 pronto
+12 features (oscilação): WELL-00005 pronto
+12 features (oscilação): WELL-00006 pronto
+12 features (oscilação): WELL-00007 pronto
+                                                       alarme_falso            f1        recall      roc_auc       
+                                                               mean    std   mean    std   mean  std    mean    std
+rodada                         versao                                                                              
+0 (sem poços extras no treino) 12 features (oscilação)        0.453  0.510  0.842  0.174    1.0  0.0   0.997  0.003
+                               30 features                    0.868  0.264  0.702  0.070    1.0  0.0   1.000  0.000
+deixa um poço de fora          12 features (oscilação)        0.123  0.241  0.951  0.096    1.0  0.0   1.000  0.001
+                               30 features                    0.361  0.475  0.872  0.161    1.0  0.0   1.000  0.000
+rodada     0 (sem poços extras no treino)               deixa um poço de fora            
+versao            12 features (oscilação) 30 features 12 features (oscilação) 30 features
+poco_novo                                                                                
+WELL-00004                          0.000       0.472                   0.000       0.000
+WELL-00005                          0.816       1.000                   0.002       0.000
+WELL-00006                          0.966       1.000                   0.485       0.443
+WELL-00007                          0.030       1.000                   0.007       1.000
+figura salva
