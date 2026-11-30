@@ -445,6 +445,9 @@ REFS = [
   status="conferido",
   sustenta=["p. 56 (seção 2): algoritmo do bootstrap (sortear B amostras com reposição, recalcular a estatística, tirar o desvio-padrão); para o erro-padrão, B entre 50 e 200 é suficiente na maioria das situações.",
             "p. 72 (seção 9, Bootstrap sample sizes): para o erro-padrão há pouca melhora acima de B = 100; para intervalos de confiança, B = 1000 é um mínimo aproximado para os intervalos BC e BCa; B = 250 já dá um intervalo percentil útil. Intervalos de confiança exigem mais rodadas que o erro-padrão.",
+            "p. 62 (fim da seção 4): intervalos de confiança pedem da ordem de B = 1000 rodadas, contra 50 ou 100 para o erro-padrão (segunda confirmação do número).",
+            "p. 62 (seção 5, More complicated data sets): quando os dados vêm de duas amostras independentes (F e G), o bootstrap sorteia cada amostra separadamente, mantendo os tamanhos m e n. Base para sortear separadamente os arquivos de cada grupo (bootstrap estratificado).",
+            "p. 63 (seção 5, Fig. 8): o passo crucial é gerar os conjuntos bootstrap pelas mesmas regras que geraram os dados originais.",
             "Uso no TCC: 1.000 rodadas do bootstrap dos arquivos do treino (decisão do Caio, 30/11), para o erro-padrão da regra de desempate e para o intervalo de confiança de 95% da diferença de F1."]),
  dict(key="morenotorres2012", etapa="Mudança de distribuição entre treino e validação (dataset shift)",
   bib="""@article{morenotorres2012,
@@ -460,8 +463,11 @@ REFS = [
   abnt="MORENO-TORRES, J. G. et al. A unifying view on dataset shift in classification. **Pattern Recognition**, v. 45, n. 1, p. 521-530, 2012.",
   doi="10.1016/j.patcog.2011.06.019", acesso="Elsevier (login UNESP); PDF obtido pelo Caio", pdf="MorenoTorres_2012_dataset_shift_PatternRecognition.pdf",
   status="conferido",
-  sustenta=["p. 523 (seção 4.2, Definição 3): mudança de prioris (prior probability shift): a proporção das classes muda entre treino e teste, P_tr(y) ≠ P_tst(y), enquanto o sinal de cada classe fica igual. No nosso caso: 93,6% de slugging no treino e 53,8% na validação.",
-            "p. 526 e 527 (seção 6.1): viés de seleção de amostra; quando a inclusão no treino depende da classe, ele pode produzir mudança de prioris. No 3W, o simulado é quase todo slugging, o que infla a classe slugging no treino.",
+  sustenta=["p. 522 (seção 2): problemas Y→X são aqueles em que a classe causa as variáveis (como uma doença causa os sintomas). O slugging é desse tipo: o regime de escoamento causa a oscilação da pressão.",
+            "p. 523 (seção 4.2, Definição 3): mudança de prioris (prior probability shift), definida para problemas Y→X: a proporção das classes muda entre treino e teste, P_tr(y) ≠ P_tst(y), enquanto o sinal de cada classe fica igual. No nosso caso: 93,6% de slugging no treino e 53,8% na validação.",
+            "p. 523 (fim da seção 4.2): as probabilidades a priori estão ligadas à aprendizagem sensível ao custo, cujas técnicas também se aplicam. Base para o peso das classes (scale_pos_weight) tratar a mudança de prioris.",
+            "p. 525 (seção 5, Fig. 5): se as proporções das classes diferem das assumidas no treino, a fronteira de decisão aprendida se desloca e o desempenho do classificador fica abaixo do ótimo.",
+            "p. 526 e 527 (seção 6.1, Definições 5 a 9): viés de seleção de amostra. Quando a entrada no treino depende só da classe (MARC, Definição 9, p. 527), ele produz mudança de prioris; quando depende da classe e das variáveis (MNAR, Definição 8), pode produzir também mudança nas variáveis e no conceito. No 3W, o simulado é quase todo slugging e tem sinal diferente do real, então o nosso caso está mais perto do MNAR.",
             "p. 528: duas estratégias para mudança de prioris: adaptativas (ajustar o classificador à proporção de quem vai ser avaliado) e robustas (escolher por medidas pouco sensíveis à proporção, como a curva ROC). Base para discutir o peso das classes no XGBoost."]),
 ]
 
