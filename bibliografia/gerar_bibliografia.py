@@ -137,6 +137,7 @@ REFS = [
   sustenta=[
    "Seção 10.7, Tabela 10.1 (p. 351 do livro): árvores são boas em ser insensíveis a transformações monótonas das entradas, e redes neurais são ruins nisso. Base de não normalizar no XGBoost e de normalizar na LSTM.",
    "Mesma tabela: árvores lidam bem com valores faltantes e com entradas irrelevantes.",
+   "Seção 7.10, p. 244 (e p. 61): regra do um erro-padrão; escolhe-se o modelo mais simples cujo erro não passe de um erro-padrão acima do erro do melhor. Base da margem do critério de desempate entre o XGBoost de 30 e o de 12 features (decisão do Caio, 30/11).",
   ]),
  dict(key="hochreiter1997", etapa="LSTM",
   bib="""@article{hochreiter1997,

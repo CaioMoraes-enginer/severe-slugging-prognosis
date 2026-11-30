@@ -178,7 +178,7 @@ ROTEIRO = [
     {"sec": "4.5 Em diante (depende dos experimentos)", "pars": [
       ("aguarda", "Baseline: dummy e XGBoost na configuração de referência.", ["Pedregosa2011Sklearn", "Chen2016XGBoost"], ""),
       ("aguarda", "Planejamento de experimentos: ANOVA, efeitos, interações e superfície de resposta.", ["MontgomeryRunger2021", "LujanMoreno2018DOE"], ""),
-      ("aguarda", "Atalho de nível: 30 features × só oscilação e forma, com o critério de desempate fixado antes (a ablação vira principal se ficar perto).", ["Geirhos2020Shortcut", "Cawley2010Overfitting", "Kapoor2023Leakage"], "Relatório, P5.4."),
+      ("aguarda", "Atalho de nível: 30 features × só oscilação e forma, com o critério de desempate fixado antes (a ablação vira principal se o F1 ficar a até 1 erro-padrão do de 30, regra do um erro-padrão, seção 7.10, p. 244). LSTM em duas versões: com o sinal original e com a média da janela subtraída.", ["Geirhos2020Shortcut", "Cawley2010Overfitting", "Hastie2009ESL", "Kapoor2023Leakage"], "Relatório, P5.4."),
       ("aguarda", "XGBoost × LSTM com teste estatístico.", ["Demsar2006Stats", "Grinsztajn2022Trees"], ""),
       ("aguarda", "SHAP: qual sensor e qual estatística explicam os alertas.", ["Lundberg2017"], ""),
     ]},

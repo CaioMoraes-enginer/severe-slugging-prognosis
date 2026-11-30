@@ -149,4 +149,17 @@ def parte5_html():  # Parte 5: o atalho de nível medido nas 30 features e a dec
   <h2>P5.5: Outra base para comparar? (levantado, não decidido)</h2>
   <p>O Caio perguntou se há outra base. Pelo que se sabe, o 3W é a única pública com poços reais rotulados para esse tipo de evento. Alternativas levantadas, <b>ainda sem conferência</b>: base do circuito trifásico da Cranfield (laboratório); simulação própria com modelo simplificado de riser; dentro do 3W, treinar só no simulado e testar no real; dados abertos do Volve (diários, sem rótulo de slugging, não servem). Nenhuma entra no texto antes de ler os artigos.</p>
 </div>
+
+<div class="card">
+  <h2>P5.6: Respostas do Caio (30/11/2026): margem, LSTM e outra base</h2>
+  <ul>
+    <li><b>Margem do desempate: regra do um erro-padrão.</b> A versão de 12 features vira a principal se o F1 dela na validação ficar a até 1 erro-padrão do F1 da versão de 30. Nenhum valor fixo (0,02 ou 0,05) tinha fonte; o livro de Hastie et al. (2009) manda escolher o modelo mais simples dentro de um erro-padrão do melhor, e a versão de 12 é a mais simples. O erro-padrão vem das rodadas repetidas, que precisam variar os dados e não só a semente do XGBoost (senão sai pequeno demais); como variar fica para definir junto com o DOE.</li>
+    <li><b>Alternativa considerada e não adotada:</b> margem fixa de 0,01 (Benavoli et al., 2017, JMLR, p. 12), definida para acurácia e não para F1.</li>
+    <li><b>LSTM:</b> duas versões lado a lado, com o sinal original e com a média de cada janela subtraída (só sobra a oscilação). Espelha a ablação 30 × 12 do XGBoost.</li>
+    <li><b>Outra base:</b> não entra; fica em trabalhos futuros.</li>
+    <li><b>Correção sobre a P5.3 (dentro do WELL-00001):</b> as 330 janelas vêm de um único arquivo e se sobrepõem (janela de 30 min, passo de 60 s); cobrem cerca de 6 h, o que dá umas 12 janelas independentes. No texto, essa comparação entra como estudo de caso ilustrativo, não como prova estatística.</li>
+  </ul>
+  {_kids("Combinamos que empate é quando a diferença é menor que o tamanho do sorteio: se jogar de novo pode inverter o placar, os dois times estão empatados, e fica o mais simples.")}
+  {_ref("Hastie, Tibshirani e Friedman (2009), seção 7.10, p. 244, e p. 61 (regra do um erro-padrão); Benavoli et al. (2017), p. 12 (alternativa não adotada); Geirhos et al. (2020), p. 667 a 670.")}
+</div>
 """
