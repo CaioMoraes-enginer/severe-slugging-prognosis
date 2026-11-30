@@ -138,7 +138,7 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 (Baseline) EM ANDAMENTO. Bibliografia (27 referências) e o porquê de cada decisão (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md) prontos no repositório; plano de DOE com chutes iniciais. Passo 1 (30 features) feito; próximo: dummy e XGBoost. Em paralelo: CIC 2026 entregue; texto no Overleaf."
-META_IMEDIATA = "Fase 4: definir como as rodadas repetidas variam os dados (erro-padrão da regra de desempate); depois rodar o dummy e o XGBoost sobre as 30 features (configuração atual = referência) e a ablação de 12, medindo F1 nas três formas + PR-AUC na validação real; depois escolher o desenho do DOE."
+META_IMEDIATA = "Fase 4: rodar o dummy (feito 30/11, discutir) e e o XGBoost sobre as 30 features (configuração atual = referência) e a ablação de 12, medindo F1 nas três formas + PR-AUC na validação real; depois escolher o desenho do DOE."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -181,7 +181,7 @@ ONDE_ESTAMOS = {
         "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
         "Baixar o PDF do Lujan-Moreno et al. (2018) (Elsevier, pede CAPTCHA no download).",
         "Quatro parâmetros ainda sem referência (congelamento 60 s, interpolação 30 s, passo 60 s, split 70/15/15): serão justificados pelo DOE.",
-        "Como as rodadas repetidas variam os dados (para o erro-padrão da regra de desempate): definir junto com o DOE, antes de rodar o XGBoost.",
+        "Bootstrap dos arquivos do treino, 1.000 rodadas (Caio, 30/11): conferir a página do Efron e Tibshirani (1986) sobre 1.000 rodadas para intervalo de confiança (Caio baixa o PDF) e decidir se o sorteio mantém as proporções.",
         "Qual forma de F1 é a principal: decidir na Fase 6 (avaliação).",
         "TensorFlow ainda não instalado no venv.",
         "Limitação de validade externa: praticamente um único poço real com slugging.",

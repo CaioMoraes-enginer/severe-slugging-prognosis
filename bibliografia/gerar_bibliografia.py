@@ -240,7 +240,7 @@ REFS = [
   abnt="SAITO, T.; REHMSMEIER, M. The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. **PLOS ONE**, v. 10, n. 3, e0118432, 2015.",
   doi="10.1371/journal.pone.0118432", acesso="Aberto (PLOS)", pdf="Saito_Rehmsmeier_2015_PR_vs_ROC_PLOS_ONE.pdf",
   status="conferido",
-  sustenta=["p. 1: com classes desbalanceadas, a curva precisão-recall é mais informativa que a ROC (base do PR-AUC)."]),
+  sustenta=["p. 1: com classes desbalanceadas, a curva precisão-recall é mais informativa que a ROC (base do PR-AUC).", "p. 7: a linha de base da curva PR é P / (P + N); a PR-AUC de um classificador aleatório é a proporção de positivos (piso do dummy: 0,538 na validação)."]),
  dict(key="johnson2019", etapa="Desbalanceamento de classes",
   bib="""@article{johnson2019,
   author  = {Johnson, Justin M. and Khoshgoftaar, Taghi M.},

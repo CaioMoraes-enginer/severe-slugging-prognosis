@@ -11,3 +11,4 @@
 ## O que sustenta no TCC
 
 - p. 1: com classes desbalanceadas, a curva precisão-recall é mais informativa que a ROC (base do PR-AUC).
+- p. 7: a linha de base da curva PR é P / (P + N); a PR-AUC de um classificador aleatório é a proporção de positivos (piso do dummy: 0,538 na validação).
