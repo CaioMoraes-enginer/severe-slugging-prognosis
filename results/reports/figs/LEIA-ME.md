@@ -1,0 +1,36 @@
+# Figuras do TCC
+
+Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `ilustracao_` (desenhos), `logo_`.
+
+Renomeadas em 30/11/2026. O roteiro do texto (`results/roteiro_texto.html`) indica onde cada uma entra.
+
+| Arquivo | O que mostra | Nome antigo |
+|---|---|---|
+| `assinatura_amplitude_pico_a_pico.png` | Amplitude pico a pico da pressão: normal x slugging | `f08_amplitude.png` |
+| `assinatura_desvio_padrao_pressoes.png` | Desvio-padrão das pressões: normal x slugging (versão do relatório) | `f05_std.png` |
+| `assinatura_desvio_ptpt_pmonckp_cic.png` | Desvio-padrão da P-TPT e da P-MON-CKP: normal x slugging (versão do pôster do CIC) | `figura1_cic.png` |
+| `assinatura_detector_janela_5min.png` | Coeficiente de variação numa janela de 5 min separa as classes | `f11_detector.png` |
+| `assinatura_detector_janelas_3e5min.png` | Detector com janelas de 3 e 5 min (comparação com o benchmark) | `f21_detector_180.png` |
+| `assinatura_distribuicao_ptpt.png` | Distribuição dos valores de P-TPT: normal x slugging | `f06_dist.png` |
+| `dados_contagem_instancias_classe_origem.png` | Quantas instâncias há de cada classe e origem (real, simulada) | `f01_contagem.png` |
+| `dados_duracao_gravacoes.png` | Duração das gravações por classe | `f02_duracao.png` |
+| `ilustracao_ciclo_severe_slugging_ia.png` | Ilustração do ciclo do severe slugging no riser (gerada com IA para fins didáticos; declarar na legenda) | `(nova)` |
+| `ilustracao_sensores_3w_ia.png` | Ilustração da posição dos sensores do 3W (gerada com IA para fins didáticos; declarar na legenda) | `(nova)` |
+| `logo_prh_anp.jpg` | Logo do PRH-ANP | `prh_extraida_1_Im1.jpg` |
+| `metodo_fluxograma_pipeline.png` | Fluxograma do pipeline do trabalho | `figura_fluxograma.png` |
+| `metodo_janela_deslizante_30min.png` | Janela deslizante de 30 min sobre a pressão real | `figura2_metodo.png` |
+| `origem_amplitude_real_vs_simulado.png` | Amplitude do slugging: poços reais x instâncias simuladas | `f16_amplitude_origem.png` |
+| `origem_periodo_real_vs_simulado.png` | Período do slugging: poços reais x instâncias simuladas | `f15_periodo_origem.png` |
+| `qualidade_buracos_nan_29_variaveis.png` | Valores faltantes nas 29 variáveis do 3W | `f17_nan_todas.png` |
+| `qualidade_buracos_nan_sensores_principais.png` | Percentual de valores faltantes (NaN) nos sensores principais | `f03_nan.png` |
+| `qualidade_congelados_29_variaveis.png` | Sensores travados nas 29 variáveis do 3W | `f18_frozen_todas.png` |
+| `qualidade_selecao_variaveis_benchmark.png` | Seleção de variáveis pela regra do benchmark (NaN > 10% ou CV < 1%) | `f19_selecao_variaveis.png` |
+| `qualidade_sensores_congelados_principais.png` | Percentual de tempo com sensor travado nos sensores principais | `f04_frozen.png` |
+| `ritmo_autocorrelacao.png` | Autocorrelação: picos regulares confirmam a periodicidade | `f10_autocorr.png` |
+| `ritmo_checagem_fft_banda_larga.png` | Checagem da FFT com banda larga (até 3 h) | `f20_fft_checagem.png` |
+| `ritmo_crescendo_envelope_ptpt.png` | Envelope da P-TPT: a oscilação do slugging crescendo ao longo das horas | `f14_crescendo.png` |
+| `ritmo_espectro_frequencia.png` | Espectro de frequência: pico do slugging na faixa de 30 a 60 min | `f09_espectro.png` |
+| `ritmo_periodo_dominante_cic.png` | Período dominante das oscilações, mediana de 41 min (versão do pôster do CIC) | `figura_periodo.png` |
+| `ritmo_periodo_dominante_fft.png` | Período dominante de cada instância de slugging (FFT) | `f07_periodo.png` |
+| `sensores_correlacao_por_classe.png` | Correlação entre sensores dentro de cada instância, por classe | `f13_correlacao.png` |
+| `sensores_propagacao_fundo_superficie.png` | Defasagem entre o sensor de fundo (P-PDG) e o de superfície (P-MON-CKP) | `f12_propagacao.png` |

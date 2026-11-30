@@ -255,7 +255,7 @@ def build_figures(carac, osc, lags):
     ax.set_title("Quantas amostras temos de cada tipo?")
     ax.set_xlabel("classe"); ax.set_ylabel("nº de instâncias")
     ax.set_xticklabels([f"{c}" for c in tab.index], rotation=0)
-    blocks["contagem"] = fig_to_html(fig, "f01_contagem.png",
+    blocks["contagem"] = fig_to_html(fig, "dados_contagem_instancias_classe_origem.png",
         "Barras = quantos arquivos de cada classe e origem. Classe 0 = poço calmo; classe 3 = poço com golfadas.")
 
     # F2 duracao
@@ -265,7 +265,7 @@ def build_figures(carac, osc, lags):
                 label=f"classe {cls}")
     ax.set_xlabel("duração (horas)"); ax.set_ylabel("nº de instâncias")
     ax.set_title("Quanto tempo dura cada gravação?"); ax.legend()
-    blocks["duracao"] = fig_to_html(fig, "f02_duracao.png",
+    blocks["duracao"] = fig_to_html(fig, "dados_duracao_gravacoes.png",
         "Cada gravação é um pedaço da vida do poço. A maioria dura poucas horas.")
 
     # F3 NaN por variavel
@@ -277,7 +277,7 @@ def build_figures(carac, osc, lags):
     ax.set_title("Buracos nos dados (% de valores faltando)")
     ax.set_ylabel("% faltando (NaN)"); ax.set_xlabel("sensor")
     ax.legend(title="classe"); plt.xticks(rotation=0)
-    blocks["nan"] = fig_to_html(fig, "f03_nan.png",
+    blocks["nan"] = fig_to_html(fig, "qualidade_buracos_nan_sensores_principais.png",
         "Quando o sensor não anota o valor, fica um 'buraco'. Na classe 3 (slugging) quase não há buracos; na classe 0, alguns sensores faltam bastante.")
 
     # F4 frozen
@@ -289,7 +289,7 @@ def build_figures(carac, osc, lags):
     ax.set_title("Sensores 'travados' (valor congelado)")
     ax.set_ylabel("% do tempo travado"); ax.set_xlabel("sensor")
     ax.legend(title="classe"); plt.xticks(rotation=0)
-    blocks["frozen"] = fig_to_html(fig, "f04_frozen.png",
+    blocks["frozen"] = fig_to_html(fig, "qualidade_sensores_congelados_principais.png",
         "Às vezes o sensor 'trava' e repete o mesmo número (como um relógio parado). Isso é diferente de um buraco e precisa ser tratado na limpeza.")
 
     # F5 std boxplot (variabilidade) - a assinatura do slugging
@@ -304,7 +304,7 @@ def build_figures(carac, osc, lags):
             patch.set_facecolor(cor)
         ax.set_yscale("log"); ax.set_title(var); ax.set_ylabel("desvio-padrão (log)")
     fig.suptitle("A 'assinatura' do slugging: a variabilidade das pressões salta (P-PDG removido — morto em Normal)", y=1.02)
-    blocks["std"] = fig_to_html(fig, "f05_std.png",
+    blocks["std"] = fig_to_html(fig, "assinatura_desvio_padrao_pressoes.png",
         "Desvio-padrão = o quanto o sinal sobe e desce. Nas pressões confiáveis (P-TPT e P-MON-CKP), o slugging balança MUITO mais que a operação normal — a marca registrada da golfada. O P-PDG foi removido porque está morto (=0) nos poços normais reais e o eixo log apagaria esses zeros (era a caixa 'vazia' de Normal).")
 
     # F6 distribuicao de valores normal vs slugging (P-TPT)
@@ -322,7 +322,7 @@ def build_figures(carac, osc, lags):
             ax.hist(allv, bins=60, alpha=.55, density=True, color=cor, label=f"classe {cls}")
     ax.set_title("Como se espalham os valores de pressão P-TPT?")
     ax.set_xlabel("P-TPT"); ax.set_ylabel("densidade"); ax.legend()
-    blocks["dist"] = fig_to_html(fig, "f06_dist.png",
+    blocks["dist"] = fig_to_html(fig, "assinatura_distribuicao_ptpt.png",
         "Normal: valores concentrados (poço estável). Slugging: valores espalhados, porque a pressão vive subindo e descendo.")
 
     # F7 periodo dominante
@@ -332,7 +332,7 @@ def build_figures(carac, osc, lags):
     ax.axvline(d.median(), color="k", ls="--", label=f"mediana = {d.median():.0f} min")
     ax.set_title("De quanto em quanto tempo vem cada golfada?")
     ax.set_xlabel("período dominante (minutos)"); ax.set_ylabel("nº de instâncias"); ax.legend()
-    blocks["periodo"] = fig_to_html(fig, "f07_periodo.png",
+    blocks["periodo"] = fig_to_html(fig, "ritmo_periodo_dominante_fft.png",
         "Cada instância de slugging tem um 'ritmo'. Aqui vemos quantos minutos, em média, separam uma golfada da próxima.")
 
     # F8 amplitude
@@ -343,7 +343,7 @@ def build_figures(carac, osc, lags):
             ax.hist(np.log10(a.replace(0, np.nan).dropna()), bins=25, alpha=.6, color=cor, label=f"classe {cls}")
     ax.set_title("Tamanho do 'tranco' de pressão (amplitude)")
     ax.set_xlabel("log10(amplitude pico-a-pico)"); ax.set_ylabel("nº"); ax.legend()
-    blocks["amplitude"] = fig_to_html(fig, "f08_amplitude.png",
+    blocks["amplitude"] = fig_to_html(fig, "assinatura_amplitude_pico_a_pico.png",
         "Amplitude = diferença entre o pico e o vale da pressão. No slugging o tranco é bem maior.")
 
     # F9 espectro (PSD) normal vs slugging
@@ -359,7 +359,7 @@ def build_figures(carac, osc, lags):
     ax.set_xlim(0, 10)
     ax.set_title("Espectro (zoom 0–10 ciclos/h): o slugging tem um pico de ritmo; o normal não")
     ax.set_xlabel("ciclos por hora"); ax.set_ylabel("potência (norm., log)"); ax.legend()
-    blocks["espectro"] = fig_to_html(fig, "f09_espectro.png",
+    blocks["espectro"] = fig_to_html(fig, "ritmo_espectro_frequencia.png",
         "Ampliado na faixa onde a golfada vive (~1–2 ciclos/h = período de ~30–60 min): o slugging mostra um PICO nítido; o normal é chiado sem pico. (Corrigido — antes o eixo ia até 120 ciclos/h e o pico do slugging sumia, dando a falsa impressão de que o Normal tinha mais potência.)")
 
     # F10 autocorrelacao
@@ -376,7 +376,7 @@ def build_figures(carac, osc, lags):
     ax.axhline(0, color="k", lw=.6)
     ax.set_title("Autocorrelação: o padrão se repete em intervalos regulares")
     ax.set_xlabel("defasagem (horas)"); ax.set_ylabel("correlação")
-    blocks["autocorr"] = fig_to_html(fig, "f10_autocorr.png",
+    blocks["autocorr"] = fig_to_html(fig, "ritmo_autocorrelacao.png",
         "A curva sobe e desce em intervalos iguais — prova matemática de que a golfada é ritmada (periódica).")
 
     # F11 simulação do detector (rolling CV) — boxplot log (no histograma o Normal, muito baixo, sumia)
@@ -388,7 +388,7 @@ def build_figures(carac, osc, lags):
     ax.set_yscale("log")
     ax.set_title("Simulando o 'detector': variabilidade na janela de 5 min (CV)")
     ax.set_ylabel("CV na janela de 5 min (log)")
-    blocks["detector"] = fig_to_html(fig, "f11_detector.png",
+    blocks["detector"] = fig_to_html(fig, "assinatura_detector_janela_5min.png",
         "Uma 'janelinha' de 5 min desliza pelo sinal medindo o quanto ele treme (coeficiente de variação). O slugging treme cerca de uma ordem de grandeza mais que o Normal — ótimo sinal para o modelo. (Corrigido para boxplot em log: no histograma anterior o Normal, muito baixo, colapsava no primeiro bin e ficava invisível.)")
 
     # F12 propagacao — MAGNITUDE da defasagem; sinal periódico => ambígua módulo o período
@@ -400,7 +400,7 @@ def build_figures(carac, osc, lags):
         ax.legend()
     ax.set_title("Defasagem entre P-PDG e P-MON-CKP (magnitude)")
     ax.set_xlabel("|defasagem| P-PDG ↔ P-MON-CKP (s)"); ax.set_ylabel("nº de instâncias")
-    blocks["propagacao"] = fig_to_html(fig, "f12_propagacao.png",
+    blocks["propagacao"] = fig_to_html(fig, "sensores_propagacao_fundo_superficie.png",
         "Há uma defasagem consistente (~200 s) entre o sensor de fundo (P-PDG) e o de superfície (P-MON-CKP) — coerente com a onda de pressão viajando pelo poço, candidata a <i>feature</i>. ⚠️ Corrigido: como o sinal é PERIÓDICO (~40 min), a correlação cruzada só dá a defasagem <b>módulo o período</b>; por isso mostramos a MAGNITUDE, sem afirmar o sentido (fundo→superfície) só com este gráfico.")
 
     # F13 correlacao
@@ -411,7 +411,7 @@ def build_figures(carac, osc, lags):
                     ax=ax, cbar=False, annot_kws={"size": 7})
         ax.set_title(titulo)
     fig.suptitle("Os sensores 'andam juntos'? (correlação média POR INSTÂNCIA)", y=1.03)
-    blocks["correlacao"] = fig_to_html(fig, "f13_correlacao.png",
+    blocks["correlacao"] = fig_to_html(fig, "sensores_correlacao_por_classe.png",
         "Correlação calculada DENTRO de cada instância (ao longo do tempo) e depois promediada por classe — não mais concatenando poços. Corrigido: a versão anterior juntava amostras de 15 poços, medindo covariação de NÍVEL entre poços (correlação 'ecológica'), o que enganava. Agora mostra como as variáveis se movem juntas no tempo, em cada regime.")
 
     # F14 crescendo (envelope) numa instancia simulada
@@ -425,7 +425,7 @@ def build_figures(carac, osc, lags):
     ax.plot(t, env_lo, color="#457b9d", lw=1, label="envelope (mín)")
     ax.set_title("O slugging pode ir 'ganhando força' com o tempo (crescendo)")
     ax.set_xlabel("tempo (horas)"); ax.set_ylabel("P-TPT"); ax.legend()
-    blocks["crescendo"] = fig_to_html(fig, "f14_crescendo.png",
+    blocks["crescendo"] = fig_to_html(fig, "ritmo_crescendo_envelope_ptpt.png",
         "As linhas coloridas mostram o 'teto' e o 'chão' da oscilação. Veja como a distância entre elas cresce: a golfada fica cada vez mais forte.")
 
     return blocks
@@ -445,7 +445,7 @@ def build_figures_deep(osc, qual, sensor):
             ax.hist(v, bins=20, alpha=.65, color=cores[org], label=f"{org} (mediana {v.median():.0f} min)")
     ax.set_title("Ritmo da golfada: REAL vs SIMULADO")
     ax.set_xlabel("período dominante (min)"); ax.set_ylabel("nº de instâncias"); ax.legend()
-    blocks["periodo_origem"] = fig_to_html(fig, "f15_periodo_origem.png",
+    blocks["periodo_origem"] = fig_to_html(fig, "origem_periodo_real_vs_simulado.png",
         "O período das instâncias simuladas pode diferir do dos poços reais. Para escolher o look-back, o que vale é o período dos poços REAIS.")
     stats["per_real"] = d3[d3.origem == "REAL"]["periodo_min"].median()
     stats["per_sim"] = d3[d3.origem == "SIMULADO"]["periodo_min"].median()
@@ -458,7 +458,7 @@ def build_figures_deep(osc, qual, sensor):
         p.set_facecolor(c)
     ax.set_title("Amplitude do tranco de pressão: REAL vs SIMULADO")
     ax.set_ylabel("log10(amplitude pico-a-pico)")
-    blocks["amp_origem"] = fig_to_html(fig, "f16_amplitude_origem.png",
+    blocks["amp_origem"] = fig_to_html(fig, "origem_amplitude_real_vs_simulado.png",
         "Amplitude (tamanho do tranco) por origem. Ajuda a julgar se o simulador exagera ou suaviza o fenômeno.")
 
     # F17 — NaN% por variável (todas as 29), por classe
@@ -469,7 +469,7 @@ def build_figures_deep(osc, qual, sensor):
     ax.set_title("Dados faltantes por variável (todas as 29)")
     ax.set_xlabel("% NaN (média entre instâncias)"); ax.set_ylabel("")
     ax.legend(title="classe", labels=["0 Normal", "3 Slugging"])
-    blocks["na_full"] = fig_to_html(fig, "f17_nan_todas.png",
+    blocks["na_full"] = fig_to_html(fig, "qualidade_buracos_nan_29_variaveis.png",
         "Panorama completo dos buracos. Variáveis no topo quase não faltam; as de baixo faltam muito e provavelmente serão descartadas.")
 
     # F18 — congelamento% por variável
@@ -480,7 +480,7 @@ def build_figures_deep(osc, qual, sensor):
     ax.set_title("Congelamento por variável (todas as 29)")
     ax.set_xlabel("% do tempo congelado (média)"); ax.set_ylabel("")
     ax.legend(title="classe", labels=["0 Normal", "3 Slugging"])
-    blocks["frozen_full"] = fig_to_html(fig, "f18_frozen_todas.png",
+    blocks["frozen_full"] = fig_to_html(fig, "qualidade_congelados_29_variaveis.png",
         "Sensores que ficam 'travados' repetindo o mesmo valor. Isso engana o modelo e precisa ser detectado na limpeza.")
 
     # F19 — taxa de sobrevivência pela regra do benchmark (NaN<=10% e CV>=1%)
@@ -493,7 +493,7 @@ def build_figures_deep(osc, qual, sensor):
     ax.set_title("Quais variáveis 'sobrevivem' à regra do benchmark?")
     ax.set_xlabel("% de instâncias em que a variável é mantida"); ax.set_ylabel("")
     ax.legend(title="classe", labels=["0 Normal", "3 Slugging"])
-    blocks["keep"] = fig_to_html(fig, "f19_selecao_variaveis.png",
+    blocks["keep"] = fig_to_html(fig, "qualidade_selecao_variaveis_benchmark.png",
         "Regra do Ian/benchmark: descartar variável com NaN>10% OU quase constante (CV<1%). As barras longas são as variáveis confiáveis para modelar.")
     keep3 = keep_piv[3].sort_values(ascending=False)
     stats["keep_top"] = [(v, keep3[v]) for v in keep3.index[:6]]
@@ -505,7 +505,7 @@ def build_figures_deep(osc, qual, sensor):
     ax.axvline(60, color="k", ls="--", lw=.8, label="teto antigo (60 min)")
     ax.set_title("Checagem da FFT: o período não está 'batendo no teto'?")
     ax.set_xlabel("período dominante (min)"); ax.set_ylabel("nº"); ax.legend()
-    blocks["fft_check"] = fig_to_html(fig, "f20_fft_checagem.png",
+    blocks["fft_check"] = fig_to_html(fig, "ritmo_checagem_fft_banda_larga.png",
         "Refizemos a FFT com uma banda mais larga (até 3 h). Se muitos períodos aparecessem além dos 60 min, o valor anterior estaria 'clipado'.")
     stats["n_wide_gt60"] = int((d3["periodo_min_wide"] > 60).sum())
     stats["n_d3"] = int(d3["periodo_min_wide"].notna().sum())
@@ -520,7 +520,7 @@ def build_figures_deep(osc, qual, sensor):
             p.set_facecolor(c)
         ax.set_title(titulo); ax.set_ylabel("variabilidade na janela (CV)")
     fig.suptitle("Detector deslizante: 3 min separa tão bem quanto 5 min?", y=1.02)
-    blocks["detector_180"] = fig_to_html(fig, "f21_detector_180.png",
+    blocks["detector_180"] = fig_to_html(fig, "assinatura_detector_janelas_3e5min.png",
         "Comparação das duas janelas. A de 3 min é a do benchmark do Ian; a de 5 min é a que testamos. Se ambas separam Normal de Slugging, temos flexibilidade.")
 
     # agregados de qualidade em dados REAIS, restritos às variáveis-padrão do Vargas

@@ -191,6 +191,24 @@ ROTEIRO = [
   ]},
 ]
 
+# -----------------------------------------------------------------------------
+# FIGURAS: onde cada imagem entra (chave = começo do tópico do parágrafo).
+# Arquivos em results/reports/figs/ (índice em results/reports/figs/LEIA-ME.md).
+# -----------------------------------------------------------------------------
+FIGURAS = {
+    "O que é o severe slugging": ["ilustracao_ciclo_severe_slugging_ia.png (declarar na legenda: ilustração gerada com IA)"],
+    "Ambiente reprodutível": ["metodo_fluxograma_pipeline.png"],
+    "Escolha dos 3 sensores": ["ilustracao_sensores_3w_ia.png (declarar na legenda: ilustração gerada com IA)"],
+    "Janela de 30 min (1.800 amostras)": ["metodo_janela_deslizante_30min.png"],
+    "Composição da amostra": ["dados_contagem_instancias_classe_origem.png", "dados_duracao_gravacoes.png"],
+    "A assinatura (desvio-padrão": ["assinatura_desvio_ptpt_pmonckp_cic.png", "ritmo_periodo_dominante_cic.png", "ritmo_espectro_frequencia.png", "ritmo_autocorrelacao.png", "origem_periodo_real_vs_simulado.png (opcional: real x simulado)"],
+    "Disponibilidade das variáveis": ["qualidade_buracos_nan_29_variaveis.png", "qualidade_congelados_29_variaveis.png", "qualidade_selecao_variaveis_benchmark.png"],
+    "Desvio-padrão da P-TPT: mediana": ["(a gerar) boxplot do desvio-padrão da P-TPT por classe a partir das 30 features"],
+    "Planejamento de experimentos: ANOVA": ["(a gerar) gráfico de efeitos principais, gráfico de interação e superfície de resposta"],
+    "XGBoost × LSTM": ["(a gerar) boxplot do F1 por semente, diagrama de diferença crítica, curva precisão-recall"],
+    "SHAP: qual sensor": ["(a gerar) importância SHAP"],
+}
+
 ROTULO = {"escrito": ("✅ escrito", "#2a9d8f"), "escrever": ("✏️ a escrever", "#e9a72c"), "aguarda": ("⏳ aguarda resultado", "#8895a7")}  # texto e cor de cada status
 
 
@@ -206,8 +224,10 @@ def montar_html():  # monta a página inteira a partir do ROTEIRO
                 rot, cor = ROTULO[status]  # rótulo e cor do status
                 cit = " ".join(f"<code>\\cite{{{escape(c)}}}</code>" for c in cites) or "<i>sem citação obrigatória</i>"  # chaves para citar
                 obs_html = f'<div class="obs">💡 {escape(obs)}</div>' if obs else ""  # observação, se houver
+                figs = [f for chave, lista in FIGURAS.items() if topico.startswith(chave) for f in lista]  # figuras indicadas para este parágrafo
+                fig_html = (f'<div class="fig">🖼️ <b>Figura:</b> ' + " · ".join(f"<code>{escape(f)}</code>" for f in figs) + "</div>") if figs else ""  # linha das figuras
                 partes.append(f'<li><span class="st" style="background:{cor}">{rot}</span> <b>Tópico:</b> {escape(topico)}'
-                              f'<div class="cit"><b>Citar:</b> {cit}</div>{obs_html}</li>')  # um parágrafo do roteiro
+                              f'<div class="cit"><b>Citar:</b> {cit}</div>{fig_html}{obs_html}</li>')  # um parágrafo do roteiro
             partes.append("</ol>")  # fim da lista de parágrafos da seção
     agora = datetime.now().strftime("%d/%m/%Y %H:%M")  # data da geração
     return f"""<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -223,6 +243,7 @@ h2{{color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:6px;mar
 ol.pars li{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}}
 .st{{color:#fff;border-radius:20px;padding:1px 9px;font-size:.75rem;margin-right:4px;white-space:nowrap}}
 .cit{{margin-top:6px;font-size:.92rem}} .cit code{{background:var(--soft);border-radius:5px;padding:1px 5px;margin-right:4px;font-size:.85rem}}
+.fig{{margin-top:6px;font-size:.92rem}} .fig code{{background:#fff4e0;color:#7a4b00;border-radius:5px;padding:1px 5px;font-size:.85rem}}
 .obs{{margin-top:6px;font-size:.88rem;color:var(--muted)}}
 .legend span{{margin-right:12px}} footer{{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}}
 </style></head><body>

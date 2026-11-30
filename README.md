@@ -51,7 +51,7 @@ A analise exploratoria mostrou que a **variabilidade e a amplitude das pressoes*
 niveis absolutos, sao os principais sinais de separacao. A analise espectral encontrou periodicidade
 coerente com o fenomeno fisico.
 
-![Espectro do sinal de slugging](results/reports/figs/f09_espectro.png)
+![Espectro do sinal de slugging](results/reports/figs/ritmo_espectro_frequencia.png)
 
 O relatorio exploratorio completo esta em
 [`results/reports/relatorio_caracterizacao.html`](results/reports/relatorio_caracterizacao.html).
