@@ -1,0 +1,9 @@
+,,f1,f1,precisao,precisao,recall,recall,roc_auc,roc_auc
+,,mean,std,mean,std,mean,std,mean,std
+versao,pipeline,,,,,,,,
+12 features (oscilação),P1 só real,0.99,0.022,1.0,0.0,0.982,0.042,0.999,0.003
+12 features (oscilação),P2 só simulado,0.908,0.233,1.0,0.0,0.884,0.262,0.996,0.015
+12 features (oscilação),P4 real + simulado,0.991,0.03,1.0,0.0,0.983,0.054,1.0,0.002
+30 features,P1 só real,0.964,0.189,0.964,0.189,0.964,0.189,0.999,0.006
+30 features,P2 só simulado,0.985,0.081,1.0,0.0,0.979,0.113,0.998,0.01
+30 features,P4 real + simulado,0.984,0.083,1.0,0.0,0.978,0.116,0.998,0.01

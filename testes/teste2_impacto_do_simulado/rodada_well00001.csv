@@ -1,0 +1,6 @@
+,f1,f1,recall,recall
+versao,12 features (oscilação),30 features,12 features (oscilação),30 features
+pipeline,,,,
+P1 só real,0.934,0.0,0.876,0.0
+P2 só simulado,0.791,0.571,0.655,0.4
+P4 real + simulado,0.941,0.559,0.888,0.388
