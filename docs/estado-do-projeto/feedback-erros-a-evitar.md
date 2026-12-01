@@ -89,7 +89,7 @@ Running log of mistakes actually hit while working on Caio's Severe Slugging the
    - Regra: **antes de contestar um número já estabelecido/validado no projeto, reproduza o método ORIGINAL exatamente** (mesma função, banda, dados). Só depois, se ainda divergir, levantar a bandeira. Uma divergência de método não é prova de que o original errou. (Observação real e legítima: existe um envelope lento ~70 min além da golfada ~41 min = possível "duas escalas de tempo" para explorar no futuro, sem invalidar os 41 min.)
 
 18. **O nº 17 estava errado: os 41 min ERAM a harmônica (tira-teima de 30/11/2026).** A função original reproduzida dá 41,3 min, mas a autocorrelação (independente de faixa) concorda com a FFT larga em 100% dos arquivos do WELL-00014 (≈ 80–89 min); em 55% a FFT estreita é exatamente a metade (harmônica de ciclo em dente de serra); a mediana 41 era puxada pelo simulado. O 'envelope ~70 min' era o próprio ciclo.
-   - Regra: **escala/período se confirma com ≥ 2 métodos independentes** (FFT larga + autocorrelação + picos); nunca com faixa que exclui a resposta. Reproduzir o original é obrigatório mas não basta (só prova que foi calculado igual). Corrigir com transparência e errata (CIC).
+   - Regra: **escala/período se confirma com ≥ 2 métodos independentes** (FFT larga + autocorrelação + picos); nunca com faixa que exclui a resposta. Reproduzir o original é obrigatório mas não basta (só prova que foi calculado igual). Corrigir com transparência.
 
 ## TCC (2026-11)
 

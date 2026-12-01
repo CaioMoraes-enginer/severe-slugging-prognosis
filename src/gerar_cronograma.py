@@ -83,7 +83,9 @@ PHASES = [
             ("Testes de generalização 1 a 6 (testes/; compilado em testes/RESULTADOS_COMPILADOS.md)", "done"),
             ("🚩 MARCO: rótulos do 3W conferidos (classe 3 sem o antes) e decisão A + B (docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md)", "done"),
             ("Camada B, passo 0a: referência de erro de previsão (Hyndman e Koehler, 2006) lida e fichada", "done"),
-            ("Camada B, passo 0b: fichar pelo Docling a física do ciclo do slugging (Pedersen 2017; Banjara 2024; Alameedy 2024; De Maman; Casolo 2022)", "todo"),
+            ("Camada B, passo 0b: física do ciclo fichada pelo Docling (Pedersen 2017; Banjara 2025; Alameedy 2025; De Maman 2024; Casolo 2022; Xu 2023; Chen 2025): 40 referências", "done"),
+            ("Plano pós-tira-teima: janela com método, desenho da camada B e poços extras (docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md)", "done"),
+            ("Poços normais extras no pipeline oficial: novo split (decisão do Caio sobre a divisão) e refazer dummy e XGBoost", "todo"),
             ("Tira-teima do período: 41 min era harmônica; WELL-00014 ≈ 80 a 89 min (src/analise_periodo_ciclos.py)", "done"),
             ("Camada B, passo 1: montar o alvo (minutos até o próximo pico) com a detecção de picos validada pela autocorrelação", "todo"),
             ("Camada B, passo 2: XGBoost × regra simples (um período depois do último pico), por arquivo", "todo"),
@@ -146,7 +148,7 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 EM ANDAMENTO, depois do 🚩 MARCO de 30/11: o 3W só permite reconhecer o slugging em andamento (classe 3 sem o antes), então o TCC passa a ter duas camadas: A (detecção precoce com 30 min × 5 h dos especialistas) e B (prognóstico: minutos até o próximo pico). Próximo: camada B com o XGBoost. Testes de generalização 1 a 6 feitos (o modelo de 12 features é o mais equilibrado)."
-META_IMEDIATA = "Camada B (prognóstico do próximo pico) com o XGBoost: passo 0 (fichar a física do ciclo pelo Docling + referência de erro de previsão), passo 1 (detectar os ciclos e montar o alvo), passo 2 (XGBoost × regra simples, por arquivo). Antes: decidir o tratamento da primeira hora sem rótulo e comunicar o marco ao Prof. Daniel."
+META_IMEDIATA = "Decisões do Caio no plano pós-tira-teima (níveis da janela; divisão dos poços extras; hiperparâmetros e variantes da camada B). Depois: novo split com os poços normais extras e camada B passos 1 e 2 (alvo; XGBoost × regra periódica simples, MAE e MAE relativo)."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -178,7 +180,7 @@ ONDE_ESTAMOS = {
         "Atalho de nível (Caio, 30/11): XGBoost com 30 e com 12 features (só oscilação) lado a lado; limitação classe = poço declarada no texto; critério de desempate fixado antes: a ablação vira principal se o F1 dela na validação ficar a até 1 erro-padrão do de 30 (regra do um erro-padrão, Hastie et al. 2009, p. 244). Base: Geirhos et al. (2020); Cawley e Talbot (2010).",
         "LSTM (Caio, 30/11): duas versões lado a lado, com o sinal original e com a média de cada janela subtraída (mesma ideia da ablação 30 × 12).",
         "Outra base de dados (Caio, 30/11): não entra; fica em trabalhos futuros.",
-        "🚩 MARCO (Caio, 30/11): A + B, com B agora; prever minutos até o próximo pico, sempre contra a regra simples; título mantido (refinamento a comunicar ao Prof. Daniel). Base: Vargas et al. (2019), p. 3, 4, 5 e 6.",
+        "🚩 MARCO (Caio, 30/11): A + B, com B agora; prever minutos até o próximo pico, sempre contra a regra simples; título mantido. Base: Vargas et al. (2019), p. 3, 4, 5 e 6.",
         "Hiperparâmetros do XGBoost (Caio, 30/11): padrões ótimos para AUC de Probst et al. (2019, Tabela 3, p. 15).",
         "Caso de uso (Caio, 30/11): poços novos e monitoramento dos mesmos poços.",
         "SHAP mantido na Fase 7 para explicar cada alerta (Lundberg e Lee 2017: Kernel SHAP serve para o XGBoost e Deep SHAP para a LSTM).",
@@ -200,11 +202,9 @@ ONDE_ESTAMOS = {
         "Limitação de validade externa: praticamente um único poço real com slugging.",
         "🚩 Resolvido pelo marco: não há início de slugging nos arquivos; o prognóstico passa a ser o próximo pico (camada B).",
         "Daqui para frente, os experimentos usam as tabelas *_sem1h (primeira hora Desconhecida retirada; decisão do Caio, 30/11).",
-        "Errata do CIC 2026: o pôster e o resumo citaram 41 min (harmônica); período real do WELL-00014 ≈ 80 a 89 min.",
-        "Níveis da janela no DOE (por exemplo, 30, 45, 60 e 90 min), à luz do ciclo real de cerca de 85 min: decisão do Caio.",
-        "Comunicar o marco ao Prof. Daniel (figura + nota do dossiê).",
-        "Poços normais extras no pipeline oficial (teste 4: alarme falso 45% → 12%): levar ao Prof. Daniel.",
-        "Versão com 6 features (desvio e amplitude); calibração do limiar; onde aplicar o bootstrap; métricas por arquivo.",
+        "Decisões do Caio (plano pós-tira-teima): níveis da janela (recomendação 10, 30, 45 e 90 min); divisão dos poços extras (recomendação por poço inteiro); hiperparâmetros da regressão na camada B; variantes B1 e B2.",
+        "Poços normais extras ENTRAM no pipeline oficial (decisão do Caio, 30/11): plano em docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md.",
+        "Calibração do limiar (ainda não feita; opcional, depois); onde aplicar o bootstrap; métricas por arquivo. Versão com 6 features descartada (Caio, 30/11).",
 
     ],
     "Trabalho paralelo (fora do núcleo)": [

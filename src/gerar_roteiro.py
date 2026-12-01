@@ -57,13 +57,13 @@ ROTEIRO = [
   {"cap": "2. Revisão bibliográfica", "secoes": [
     {"sec": "2.1 Severe slugging em poços offshore", "pars": [
       ("escrito", "O que é o severe slugging: acúmulo de líquido na base do riser, compressão do gás, expulsão do tampão e recomeço do ciclo.",
-       ["Theyab2018Slug", "Vargas2019Dataset", "Marins2021RF"], "Vargas2019Dataset, seção 2.1; Marins2021RF, seção 2.2 (descrição da classe 3)."),
-      ("escrever", "As duas marcas do fenômeno: periodicidade bem definida (cerca de 30, 45 ou 60 min) e intensidade alta.",
+       ["Theyab2018Slug", "Vargas2019Dataset", "Marins2021RF", "Pedersen2017SlugReview", "Banjara2025SevereSlug", "Alameedy2025SlugReview"], "Vargas2019Dataset, p. 3; Pedersen2017SlugReview, p. 271 e 272 (4 etapas); Banjara2025SevereSlug, p. 1 e 2 (etapas lentas e rápidas); Alameedy2025SlugReview, p. 78 e 82."),
+      ("escrever", "As duas marcas do fenômeno: periodicidade bem definida (cerca de 30, 45 ou 60 min na literatura; cerca de 85 min no WELL-00014) e intensidade alta. O ciclo tem 4 etapas (formação da golfada, produção, expulsão e surto de gás ou retorno do líquido), as duas primeiras lentas e as duas últimas rápidas, o que dá o dente de serra da pressão.",
        ["Vargas2019Dataset"], "Vargas2019Dataset, seção 2.1. Este parágrafo prepara a justificativa da janela de 30 min."),
       ("escrever", "Consequências: produção instável, golpes de pressão, desgaste de equipamentos e paradas.",
        ["Theyab2018Slug", "DiMeglio2012Slugging"], ""),
-      ("escrever", "Formas de controle e mitigação (ex.: atuação na choke) e por que antecipar ajuda.",
-       ["DiMeglio2012Slugging", "Vargas2019Dataset"], "Vargas2019Dataset, seção 2.1: prognosticar a instabilidade evita os efeitos do evento mais severo."),
+      ("escrever", "Formas de controle e mitigação (ex.: atuação na choke) e por que antecipar ajuda; detecção precoce e do início do slugging na literatura (De Maman et al., 2024; Casolo, 2022).",
+       ["DiMeglio2012Slugging", "Vargas2019Dataset", "Alameedy2025SlugReview", "Chen2025SlugMitigation", "DeMaman2024EarlySlug", "Casolo2022Topological"], "Vargas2019Dataset, p. 3 e 4; Alameedy2025SlugReview, p. 87 e 88 (choke); Chen2025SlugMitigation, p. 6; DeMaman2024EarlySlug, p. 1 e 2; Casolo2022Topological, p. 1 e 10 (início do slugging)."),
     ]},
     {"sec": "2.2 A base de dados 3W", "pars": [
       ("escrito", "Antes do 3W faltavam dados públicos; o 3W mudou isso.", ["Vargas2019PhD", "Vargas2019Dataset"], ""),
@@ -207,11 +207,11 @@ ROTEIRO = [
     ]},
     {"sec": "4.8 Camada A: detecção precoce", "pars": [
       ("aguarda", "Acerto em função do tamanho da janela (5, 10, 15 e 30 min), dentro do DOE: com quantos minutos o modelo reconhece o slugging, frente às 5 h dos especialistas.",
-       ["Vargas2019Dataset", "MontgomeryRunger2021", "LujanMoreno2018DOE"], "Vargas2019Dataset, seção 2.3, Tabela 1, p. 4."),
+       ["Vargas2019Dataset", "MontgomeryRunger2021", "LujanMoreno2018DOE", "Xu2023SignalSelection", "Casolo2022Topological", "Turan2021Classification"], "Níveis propostos 10, 30, 45 e 90 min (frações e múltiplos do período): Xu2023SignalSelection, p. 8 e 15; Casolo2022Topological, p. 6; Turan2021Classification, p. 4; Vargas2019Dataset, Tabela 1, p. 4. Plano: dossiê fase-4-plano-pos-tira-teima.md, seção 1."),
     ]},
     {"sec": "4.9 Camada B: prognóstico do próximo pico", "pars": [
       ("aguarda", "Minutos até o próximo pico: XGBoost contra a regra simples (um período depois do último pico), por arquivo, real e simulado.",
-       ["Pedersen2017SlugReview", "Hyndman2006Forecast", "Vargas2019Dataset"], "A fazer agora (camada B)."),
+       ["Pedersen2017SlugReview", "Banjara2025SevereSlug", "Alameedy2025SlugReview", "Hyndman2006Forecast", "Vargas2019Dataset"], "Desenho: dossiê fase-4-plano-pos-tira-teima.md, seção 2 (alvo, regra periódica simples, B1 e B2, MAE e MAE relativo: Hyndman2006Forecast, p. 684 e 687)."),
     ]},
     {"sec": "4.10 XGBoost × LSTM nas duas camadas", "pars": [
       ("aguarda", "As duas camadas com a LSTM e a comparação estatística.", ["Hochreiter1997LSTM", "Demsar2006Stats", "Grinsztajn2022Trees"], ""),

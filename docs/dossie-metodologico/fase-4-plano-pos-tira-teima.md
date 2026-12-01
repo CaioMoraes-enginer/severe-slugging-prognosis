@@ -1,0 +1,114 @@
+# Plano da Fase 4 depois do tira-teima (30/11/2026)
+
+> Planejamento pedido pelo Caio: janela com método, camada B (prognóstico do próximo pico) e poços normais extras no pipeline oficial. **Nada aqui é decisão: as decisões são do Caio** (seção 5). Sem pressa: a publicação é por volta de maio de 2027.
+
+---
+
+## 1. Tamanho da janela: recomendação com método
+
+### O que mudou
+O período real do slugging no WELL-00014 é de **cerca de 85 min** (tira-teima, dossiê do marco, seção 8.1). A janela de 30 min cobre só cerca de 1/3 do ciclo, e a justificativa antiga ("cobre 2/3 do ciclo de 41 min") caiu.
+
+### O que a bibliografia diz
+
+| Fonte | O que diz | Página |
+|---|---|---|
+| Xu et al. (2023), *Ocean Eng.* | Duração da amostra definida em **múltiplos do período característico** do escoamento; com duração igual ao menor período, o reconhecimento fica abaixo de 90%, e melhora com durações maiores | p. 8 e 15 |
+| Casolo (2022), *Digital Chem. Eng.* | Janela deslizante "um pouco maior que o evento de slugging esperado" | p. 6 |
+| Turan e Jäschke (2021) | Janela tratada como hiperparâmetro: 5, 10 e 15 min; com desempenho igual, prefere-se a menor | p. 4 |
+| Marins et al. (2021) | Janelas de 100 a 1.000 s; o tamanho não teve impacto forte | p. 6 e 7 |
+| Rolim (2024); Fernandes Jr. et al. (2024) | Janelas de 180 observações (3 min) | p. 43; p. 16 |
+| Vargas et al. (2019) | Os especialistas confirmam o severe slugging com 5 h | p. 4 |
+| Montgomery e Runger (2021); Lujan-Moreno et al. (2018) | Níveis de fator definidos de antemão e testados juntos (DOE) | p. 284 e 287; seção 2.1 |
+
+### O método proposto
+Definir os níveis da janela como **frações e múltiplos do período medido P** (cerca de 85 min no WELL-00014), seguindo Xu et al. (2023, p. 8), e cobrir também a faixa curta usada na literatura do 3W.
+
+| Nível | Fração do ciclo | Por quê |
+|---|---|---|
+| **10 min** | cerca de 0,12 P | Faixa da literatura do 3W (3 a 17 min: Turan, Marins, Rolim). Testa a detecção bem cedo (camada A) |
+| **30 min** | cerca de 0,35 P | A configuração atual; mantém a comparação com tudo o que já foi feito |
+| **45 min** | cerca de 0,5 P | Meio ciclo: vê a subida inteira da pressão (as etapas lentas do ciclo, Banjara et al., 2025, p. 2) |
+| **90 min** | cerca de 1 P | Um ciclo inteiro (Casolo, 2022, p. 6; Xu et al., 2023, p. 15) |
+
+**Restrição prática:** cada arquivo real tem cerca de 6 h, e 1 h é Desconhecida, o que deixa cerca de 5 h úteis. Com janela de 90 min e passo de 1 min, sobram cerca de 210 janelas por arquivo. Com 180 min (2 P), sobram cerca de 120. O nível de 180 min é possível, mas opcional.
+
+**O que se espera medir:** em quanto tempo o modelo reconhece o slugging (camada A, contra as 5 h dos especialistas). Se 10 ou 30 min empatarem com 90, fica a menor, pelo argumento da antecipação (Turan e Jäschke, 2021, p. 4).
+
+**Ressalva:** o simulado tem período de cerca de 53 min, então 90 min equivalem a cerca de 1,7 dos ciclos dele. Isso fica declarado.
+
+**Minha recomendação: os níveis 10, 30, 45 e 90 min,** com 180 min opcional.
+
+---
+
+## 2. Camada B: prever os minutos até o próximo pico
+
+### 2.1 Base física (passo 0b, fichado)
+- O ciclo tem 4 etapas: formação da golfada, produção, expulsão (blowout) e surto de gás ou retorno do líquido (Pedersen et al., 2017, p. 271 e 272; Banjara et al., 2025, p. 1 e 2).
+- As duas primeiras etapas são **lentas** e as duas últimas **rápidas** (Banjara et al., 2025, p. 2). Isso dá o dente de serra da P-TPT e a harmônica que enganou a FFT.
+- A pressão na base sobe durante o acúmulo e cai no blowout (Alameedy et al., 2025, p. 82): **o pico é um marco físico do ciclo**.
+- O período é uma grandeza física do sistema, com modelos próprios (Pedersen et al., 2017, p. 274).
+- Uso prático: atuar no choke antes da golfada (Alameedy et al., 2025, p. 87 e 88; De Maman et al., 2024, p. 1).
+
+### 2.2 O desenho
+
+| Item | Proposta | Base |
+|---|---|---|
+| **Sinal** | P-TPT suavizada em 1 min; picos com distância mínima de meio período do arquivo e proeminência de 30% da amplitude | detecção validada pela autocorrelação (tira-teima) |
+| **Alvo** | Para cada janela, os **minutos entre o fim da janela e o próximo pico** | marco |
+| **Dados** | Arquivos de slugging reais e simulados, **sem a primeira hora Desconhecida**; só janelas com um pico depois delas no mesmo arquivo | Vargas et al. (2026), p. 5 |
+| **Divisão** | Por arquivo, a mesma do split oficial; o arquivo do WELL-00001 como teste de poço novo | Kapoor e Narayanan (2023), L3.2; Saeb et al. (2017), p. 2 |
+| **Referência (piso)** | **Regra periódica simples:** próximo pico = último pico + último período observado (ingênuo sazonal) | Hyndman e Koehler (2006), p. 684 |
+| **Modelo** | XGBoost em regressão | Chen e Guestrin (2016) |
+| **Medidas** | **MAE em minutos** e **MAE relativo à regra simples** (abaixo de 1, o modelo é melhor); por arquivo e no total; real e simulado separados | Hyndman e Koehler (2006), p. 684 e 687 |
+
+### 2.3 Duas variantes de entrada (para ser justo com a regra simples)
+- **B1:** só as features da janela (oscilação e forma, 12). O modelo não sabe onde estava o último pico.
+- **B2:** B1 mais "minutos desde o último pico" e "último período observado". Recebe a mesma informação que a regra simples e pode superá-la usando a forma da oscilação.
+
+### 2.4 O que ainda precisa de referência
+- **Hiperparâmetros do XGBoost em regressão:** os padrões do Probst et al. (2019) foram calculados para classificação (AUC). Para regressão, ou se usam os valores de fábrica, declarando a limitação, ou se busca uma referência. É decisão do Caio, e posso procurar.
+
+### 2.5 Riscos já conhecidos
+- **A regra simples pode ganhar,** porque os ciclos do WELL-00014 variam só 4%. Isso também é resultado: a física periódica basta, e o aprendizado de máquina ajuda só nos casos irregulares (o WELL-00001 varia 16%).
+- **Poucos ciclos reais:** são cerca de 3 a 4 picos por arquivo de 5 h, ou seja, cerca de 100 ciclos reais ao todo.
+
+---
+
+## 3. Poços normais extras no pipeline oficial (decidido pelo Caio)
+
+### 3.1 O que entra
+Os poços com os 3 sensores: **WELL-00004, 00005, 00006 e 00007**, com 16.782 janelas depois de tirar a primeira hora. O WELL-00003 e o WELL-00019 só têm as pressões e ficam fora enquanto o modelo usar a T-JUS-CKP.
+
+### 3.2 A pergunta em aberto: como dividir esses poços entre treino, validação e teste
+
+| Opção | Como | Prós | Contras |
+|---|---|---|---|
+| **(a) Por poço inteiro** *(recomendação)* | Ex.: WELL-00005 e WELL-00006 no treino, WELL-00004 na validação, WELL-00007 no teste | Validação e teste com poço normal nunca visto; mede o uso em poço novo (Saeb et al., 2017, p. 2; Roberts et al., 2017, p. 916) | Poucos poços: cada conjunto fica com 1 ou 2 |
+| (b) Por arquivo, dentro de cada poço | 70/15/15 dos arquivos de cada poço | Mais equilibrado | O mesmo poço fica nos dois lados: classe = poço de novo, só que agora no normal |
+
+**Consequência:** o split oficial muda, e a validação deixa de ser só WELL-00001 × WELL-00014. **Isso deve resolver o teto da validação** (F1 = 1,000), que motivou o marco.
+
+### 3.3 Passos
+1. Reaproveitar a limpeza já feita no teste 4 (mesmas regras da Fase 2).
+2. Janelar e extrair as features (mesmas da Fase 3 e da Fase 4).
+3. Montar o novo split conforme a decisão (a) ou (b).
+4. Refazer o dummy, o XGBoost de 30 e de 12 e a regra de desempate.
+
+---
+
+## 4. Outras pendências
+- **Calibração do limiar:** ainda não foi feita. É opcional, depois.
+- **Onde o bootstrap de 1.000 rodadas faz sentido:** depois do novo split.
+- **Métricas por arquivo** (evento detectado ou não).
+- **LSTM:** TensorFlow com GPU no Windows exige WSL2 (Fase 5).
+- **Descartados pelo Caio (30/11):** a versão com 6 features; o CIC; comunicar ao Prof. Daniel.
+
+---
+
+## 5. Decisões que dependem do Caio
+
+1. **Níveis da janela no DOE:** recomendação 10, 30, 45 e 90 min (180 opcional).
+2. **Divisão dos poços normais extras:** recomendação por poço inteiro (opção a), e qual poço vai para cada conjunto.
+3. **Camada B, hiperparâmetros da regressão:** valores de fábrica declarados, ou buscar uma referência.
+4. **Camada B, variantes:** rodar B1 e B2 (recomendação) ou só uma.

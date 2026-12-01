@@ -43,8 +43,8 @@ Na validação original, com classe = poço, o XGBoost acertou **100% com 30 e c
 ## Pontos para discussão com o Caio (nenhum decidido)
 
 1. **Modelo principal.** A regra fixada antes continua valendo (um erro-padrão na validação, com o bootstrap). Os testes são evidência para o texto, não troca de regra. Mesmo assim, já indicam com força o modelo de 12.
-2. **Trazer os poços normais extras para o pipeline oficial.** É a melhoria com maior efeito medido (alarme falso de 45% → 12%). Revê o escopo da Fase 2 e merece levar ao Prof. Daniel.
-3. **Uma versão só com desvio e amplitude (6 features)**, por causa do WELL-00006 e do WELL-00019. Seria mais um teste, não uma decisão. O teste 6 já mostrou que tirar a temperatura inteira não ajuda: o atalho é o nível dela, que a versão de 12 já exclui, e a oscilação da temperatura ajuda a reconhecer o normal.
+2. **Trazer os poços normais extras para o pipeline oficial.** É a melhoria com maior efeito medido (alarme falso de 45% → 12%). **Decidido pelo Caio (30/11): entram no pipeline oficial.**
+3. ❌ **Descartada pelo Caio (30/11): versão só com desvio e amplitude (6 features)**, por causa do WELL-00006 e do WELL-00019. Seria mais um teste, não uma decisão. O teste 6 já mostrou que tirar a temperatura inteira não ajuda: o atalho é o nível dela, que a versão de 12 já exclui, e a oscilação da temperatura ajuda a reconhecer o normal.
 4. **Calibrar o limiar** em vez de usar 0,5 fixo, já que a separação (ROC-AUC) está alta. Precisa de referência e de um desenho que não gaste a validação.
 5. **Os primeiros 40 minutos do arquivo do teste 1** e os slugging fracos de 28/10/2017: olhar o sinal da P-TPT para confirmar se é começo ou fim de episódio.
 6. **Bootstrap de 1.000 rodadas:** em qual teste ele faz sentido agora, já que a validação original não separa os modelos.

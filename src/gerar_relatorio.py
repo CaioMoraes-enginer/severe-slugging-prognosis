@@ -12,7 +12,7 @@ Não modifica nada em data/raw/.
 """
 from __future__ import annotations
 
-from relatorio_partes import parte4_html, parte5_html, parte6_html, parte7_html  # Partes incrementais novas (Parte 4 em diante), em arquivo próprio
+from relatorio_partes import parte4_html, parte5_html, parte6_html, parte7_html, parte8_html  # Partes incrementais novas (Parte 4 em diante), em arquivo próprio
 import base64
 import io
 import warnings
@@ -1191,8 +1191,9 @@ def montar_html(carac, osc, lags, blocks, resumos, stats):
 {parte5_html()}
 {parte6_html()}
 {parte7_html()}
+{parte8_html()}
 </div>
-<footer>Relatório gerado automaticamente para o TCC de Caio Leandro de Moraes · PRH-ANP/MCT nº 34 · UNESP · Partes 1 a 7</footer>
+<footer>Relatório gerado automaticamente para o TCC de Caio Leandro de Moraes · PRH-ANP/MCT nº 34 · UNESP · Partes 1 a 8</footer>
 </body></html>"""
     return html
 

@@ -239,7 +239,7 @@ def parte6_html():  # Parte 6: testes de generalização e o MARCO da mudança d
     <li><b>A. Detecção precoce:</b> reconhecer o slugging com 30 min de sinal, contra a janela de <b>5 h</b> dos especialistas (Vargas et al., 2019, seção 2.3, Tabela 1, p. 4). O tamanho da janela (5, 10, 15 e 30 min) entra no DOE.</li>
     <li><b>B. Prognóstico, feito agora com o XGBoost:</b> durante o slugging, prever <b>quantos minutos faltam para o próximo pico de pressão</b>, sempre contra a regra simples "um período depois do último pico". Os ciclos são regulares: variação de 4% no WELL-00014, período mediano de 80 min, 129 picos em 184 h.</li>
     <li><b>Descartado:</b> prever o início a partir de outros eventos (o 3W não rotula essa passagem). Fica como trabalho futuro.</li>
-    <li><b>Mantido:</b> "prognóstico" no título. O refinamento será levado ao Prof. Daniel.</li>
+    <li><b>Mantido:</b> "prognóstico" no título.</li>
     <li><b>Nova ordem:</b> camada B → DOE com a janela → LSTM nas duas camadas → SHAP nas duas → teste oficial → escrita.</li>
   </ul>
   {_conc("O TCC sai mais forte: em vez de prometer o que os dados não permitem, ele mede o que é possível (detecção precoce e previsão do próximo ciclo) e mostra, com evidência, por que o início do slugging não é previsível no 3W.")}
@@ -254,8 +254,7 @@ def parte6_html():  # Parte 6: testes de generalização e o MARCO da mudança d
     <li>Fichar pelo Docling os artigos de física do slugging e obter a referência de erro de previsão.</li>
     <li>Gerar as figuras das camadas: B (previsão × regra simples), A (acerto × janela) e a comparação XGBoost × LSTM nas duas.</li>
     <li>Métricas por arquivo (evento detectado ou não), além de por janela.</li>
-    <li>Pendências dos testes: poços normais extras no pipeline oficial, a versão com 6 features, a calibração do limiar e onde aplicar o bootstrap.</li>
-    <li>Comunicar ao Prof. Daniel o refinamento, com a figura do marco.</li>
+    <li>Poços normais extras no pipeline oficial (decidido); calibração do limiar e onde aplicar o bootstrap (depois). A versão com 6 features foi descartada.</li>
   </ol>
 </div>
 """
@@ -289,7 +288,7 @@ def parte7_html():  # Parte 7: o tira-teima do período e da primeira hora sem r
     <li>Em 55% deles, a FFT da Fase 1 dá <b>exatamente a metade</b>: é a harmônica do ciclo em dente de serra, porque a faixa tinha teto de 60 min.</li>
     <li>A mediana de 41 min era puxada pelo simulado (74 de 106 arquivos).</li>
     <li><b>A interpretação antiga ("golfada de 41 min + envelope de 70 min") estava errada:</b> o envelope era o próprio ciclo.</li>
-    <li><b>Consequências:</b> a janela de 30 min cobre cerca de 1/3 do ciclo real, não 2/3, então ela vira fator do DOE com níveis maiores; e é preciso uma <b>errata</b> do pôster do CIC, que usou 41 min.</li>
+    <li><b>Consequências:</b> a janela de 30 min cobre cerca de 1/3 do ciclo real, não 2/3, então ela vira fator do DOE com níveis maiores</li>
   </ul>
   {_img("results/reports/figs/ritmo_tira_teima_periodo.png")}
   {_kids("O pulso do poço parecia bater a cada 41 minutos, mas o aparelho só media pulsos de até 60. O coração batia a cada 85, e o aparelho contava duas batidas por pulso.")}
@@ -313,5 +312,64 @@ def parte7_html():  # Parte 7: o tira-teima do período e da primeira hora sem r
   {_img("results/reports/figs/rotulo_antes_depois_primeira_hora.png")}
   {_conc("Nenhuma conclusão se inverteu: todas ficaram mais nítidas. Sem a hora desconhecida, o modelo de 12 features acerta 100% do slugging no poço novo, e o de 30 continua preso ao atalho. O alarme falso em poços normais novos é outro problema, a falta de diversidade de poços normais no treino.")}
   {_ref("Vargas et al. (2026), p. 5 e 12; Vargas et al. (2019), p. 6; results/comparacao_primeira_hora.csv.")}
+</div>
+"""
+
+
+def parte8_html():  # Parte 8: planejamento depois do tira-teima (30/11/2026)
+    return f"""
+<div class="card" style="background:linear-gradient(135deg,#2a9d8f,#e9c46a);color:#fff">
+  <h2 style="color:#fff;border-left-color:#fff">🧭 PARTE 8: Planejamento depois do tira-teima · 30/11/2026</h2>
+  <p style="opacity:.95;margin:0">Janela com método, desenho da camada B (prognóstico do próximo pico), poços normais extras no pipeline oficial e a física do ciclo fichada. Acrescentada sem alterar as Partes 1 a 7. Plano completo: <code>docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md</code>.</p>
+</div>
+
+<div class="card">
+  <h2>P8.1: Decisões do Caio nesta rodada</h2>
+  <ul>
+    <li><b>Os poços normais extras ENTRAM no pipeline oficial</b> (WELL-00004 a 00007, que têm os 3 sensores).</li>
+    <li><b>Descartados:</b> a versão com 6 features e as tarefas sobre o CIC e o Prof. Daniel.</li>
+    <li><b>A calibração do limiar</b> ainda não foi feita; fica opcional, para depois.</li>
+    <li><b>Sem pressa:</b> a publicação é por volta de maio de 2027.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>P8.2: A física do ciclo (base da camada B)</h2>
+  <ul>
+    <li>O ciclo tem 4 etapas: formação da golfada, produção, expulsão (blowout) e surto de gás ou retorno do líquido (Pedersen et al., 2017, p. 271 e 272; Banjara et al., 2025, p. 1).</li>
+    <li>As duas primeiras são lentas e as duas últimas rápidas (Banjara et al., 2025, p. 2). Isso dá o <b>dente de serra</b> da P-TPT e explica a harmônica que enganou a FFT da Fase 1.</li>
+    <li>A pressão na base sobe no acúmulo e cai no blowout: <b>o pico é um marco físico</b> do ciclo (Alameedy et al., 2025, p. 82).</li>
+    <li>Saber quando vem o próximo pico ajuda a atuar no choke antes da golfada (Alameedy et al., 2025, p. 87 e 88; De Maman et al., 2024, p. 1).</li>
+    <li>Na literatura, o início do slugging é identificado quando há o regime antes do evento (Casolo, 2022, p. 1 e 10). No 3W, a classe 3 não tem esse regime, o que reforça o marco.</li>
+  </ul>
+  {_kids("O slugging é como uma caixa d'água que enche devagar e esvazia de uma vez. Se a gente sabe quanto tempo ela leva para encher, dá para avisar antes de ela despejar tudo.")}
+</div>
+
+<div class="card">
+  <h2>P8.3: Tamanho da janela com método (decisão pendente)</h2>
+  <p>Proposta: níveis em frações e múltiplos do período medido (cerca de 85 min): <b>10, 30, 45 e 90 min</b>, com 180 opcional.</p>
+  <ul>
+    <li><b>Duração em múltiplos do período característico.</b> Com duração igual ao menor período, o reconhecimento fica abaixo de 90%, e melhora acima disso (Xu et al., 2023, p. 8 e 15).</li>
+    <li><b>Janela um pouco maior que o evento esperado</b> (Casolo, 2022, p. 6).</li>
+    <li><b>Faixa da literatura do 3W:</b> de 3 a 17 min, e com empate fica a janela menor (Turan e Jäschke, 2021, p. 4; Marins et al., 2021, p. 6 e 7).</li>
+    <li><b>Limite prático:</b> cerca de 5 h úteis por arquivo real.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>P8.4: Camada B (desenho proposto)</h2>
+  <ul>
+    <li><b>Alvo:</b> os minutos entre o fim da janela e o próximo pico de pressão.</li>
+    <li><b>Referência (piso):</b> a regra periódica simples, "próximo pico = último pico + último período" (um ingênuo sazonal, Hyndman e Koehler, 2006, p. 684).</li>
+    <li><b>Medidas:</b> o MAE em minutos e o MAE relativo à regra simples (abaixo de 1, o modelo é melhor), por arquivo (Hyndman e Koehler, 2006, p. 684 e 687).</li>
+    <li><b>Variantes:</b> B1 usa só a janela; B2 usa a janela mais os minutos desde o último pico e o último período.</li>
+    <li><b>Risco:</b> a regra simples pode ganhar, porque o ciclo do WELL-00014 varia só 4%. Isso também seria resultado.</li>
+  </ul>
+  {_ref("Pedersen et al. (2017); Banjara et al. (2025); Alameedy et al. (2025); De Maman et al. (2024); Casolo (2022); Xu et al. (2023); Chen et al. (2025); Hyndman e Koehler (2006); Turan e Jäschke (2021); Marins et al. (2021).")}
+</div>
+
+<div class="card">
+  <h2>P8.5: Poços normais extras no pipeline (decisão pendente: como dividir)</h2>
+  <p>Recomendação: dividir <b>por poço inteiro</b>, para que validação e teste tenham poço normal nunca visto (Saeb et al., 2017, p. 2; Roberts et al., 2017, p. 916). Isso também deve resolver o teto da validação (F1 = 1,000), que motivou o marco.</p>
 </div>
 """

@@ -42,6 +42,13 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Atalho (shortcut learning): o modelo acerta pela pista errada | [geirhos2020](fichamentos/geirhos2020.md) | Pago (Nature); PDF obtido pelo Caio pela UNESP | ✅ |
 | Seleção de modelo sem viés: critério fixado antes, avaliação separada | [cawley2010](fichamentos/cawley2010.md) | Aberto (JMLR) | ✅ |
 | Avaliação com dados agrupados (validação em blocos) | [roberts2017](fichamentos/roberts2017.md) | Versão dos autores no site da Univ. de Freiburg (acesso aberto) | ✅ |
+| Física do ciclo do severe slugging (camada B) | [pedersen2017](fichamentos/pedersen2017.md) | Elsevier (login UNESP) | ✅ |
+| Física do ciclo do severe slugging (camada B) | [banjara2025](fichamentos/banjara2025.md) | Elsevier (login UNESP); ⚠️ volume e ano a conferir na página da revista | ✅ |
+| Física e mitigação do severe slugging | [alameedy2025](fichamentos/alameedy2025.md) | Elsevier (login UNESP) | ✅ |
+| Identificar o início do severe slugging (diálogo com o marco) | [casolo2022](fichamentos/casolo2022.md) | Aberto (Elsevier) | ✅ |
+| Detecção precoce de slugging (camada A) | [demaman2024](fichamentos/demaman2024.md) | Elsevier (login UNESP) | ✅ |
+| Tamanho da janela em múltiplos do período (DOE) | [xu2023](fichamentos/xu2023.md) | Elsevier (login UNESP) | ✅ |
+| Critérios e mitigação do severe slugging | [chen2025](fichamentos/chen2025.md) | Elsevier (login UNESP); ⚠️ volume e ano a conferir na página da revista | ✅ |
 | Camada B: medir o erro da previsão do próximo pico | [hyndman2006](fichamentos/hyndman2006.md) | Elsevier (login UNESP); PDF obtido pelo Caio | ✅ |
 | Avaliação por sujeito (por poço) e caso de uso | [saeb2017](fichamentos/saeb2017.md) | Aberto (CC BY, Oxford); PDF obtido pelo Caio | ✅ |
 | Avaliação deixando uma fonte de fora | [leinonen2024](fichamentos/leinonen2024.md) | Aberto (CC BY); lido na versão dos autores do arXiv (2403.15012v2), páginas desta versão | ✅ |

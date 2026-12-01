@@ -98,7 +98,7 @@ Validação original: F1 = 1,000 com 30 e com 12 features. Os testes (`testes/RE
 | **A** | Detecção precoce: reconhecer com 30 min, contra a janela de 5 h dos especialistas (Vargas et al., 2019, seção 2.3, Tabela 1, p. 4) | Honesta, tem referência e usa o fator janela que já estava no DOE | Não é "prever antes do início" | **sim** |
 | **B** | Prever o próximo pico de pressão durante o slugging | É prognóstico de verdade, combina com o título e é útil ao operador (agir no choke antes da golfada) | Problema novo (regressão); precisa de bibliografia de previsão; a regra periódica simples pode ganhar | **sim, agora** |
 | C | Procurar a transição em outros eventos (hidrato → slugging; instabilidade → slugging, Vargas et al., 2019, p. 4) | Prognóstico do início | O 3W não rotula essa passagem; especulativo | não (trabalho futuro) |
-| D | Trocar "prognóstico" por "detecção" no título | Simples | Mexe no título aprovado; com a B, deixa de ser necessário | não, mas o refinamento será **comunicado ao Prof. Daniel** |
+| D | Trocar "prognóstico" por "detecção" no título | Simples | Mexe no título aprovado; com a B, deixa de ser necessário | não |
 
 **Na camada B, o que prever (proposto e aceito):** **minutos até o próximo pico**. Comparar sempre com a regra simples "o próximo pico vem um período depois do último", porque os ciclos são muito regulares. É a mesma lógica do dummy.
 
@@ -155,9 +155,9 @@ Ver o guia 3, a seção "Marco: da detecção ao prognóstico". Em resumo:
 6. ⏳ **Figura da camada A (DOE):** acerto em função da janela (5, 10, 15 e 30 min).
 7. ⏳ **LSTM (Fase 5):** repetir as duas camadas e montar a figura comparando XGBoost e LSTM nelas.
 8. ⏳ **SHAP (Fase 7):** o que explica a detecção e o que explica a previsão do pico.
-9. ⏳ **Comunicar ao Prof. Daniel** o refinamento (A + B), com esta nota e a figura.
+9. ❌ (retirado pelo Caio em 30/11)
 10. ⏳ **Métricas por arquivo** (evento detectado ou não), além de por janela (Marins et al., 2021, p. 8).
-11. ⏳ **Pendências dos testes**, ainda abertas: poços normais extras no pipeline oficial, a versão com 6 features, a calibração do limiar e onde o bootstrap faz sentido.
+11. ⏳ **Pendências dos testes:** poços normais extras no pipeline oficial (DECIDIDO: entram), a versão com 6 features (DESCARTADA), a calibração do limiar e onde o bootstrap faz sentido.
 
 ---
 
@@ -185,12 +185,11 @@ O Caio pediu a "prova da verdade" dos dois problemas encontrados, sem induzir a 
 
 **Conclusão:**
 - O período real do WELL-00014 é de **cerca de 80 a 89 min**; o do simulado, de cerca de 48 a 53 min.
-- Os "41 min" da Fase 1 e do pôster do CIC são **um artefato de método** (harmônica).
+- Os "41 min" da Fase 1 são **um artefato de método** (harmônica).
 - A interpretação registrada antes ("golfada de 41 min mais envelope de 70 min", erro nº 17) estava errada: o "envelope" era o próprio ciclo.
 
 **Consequências:**
 1. A justificativa da janela de 30 min ("cobre cerca de 2/3 do ciclo de 41 min") **cai**: no poço real, 30 min cobrem cerca de 1/3 do ciclo. A janela vira fator do DOE com níveis maiores (por exemplo, 30, 45, 60 e 90 min), e é decisão do Caio.
-2. **Errata:** o pôster e o resumo do CIC 2026 citaram 41 min.
 3. A camada B usa o período por picos no tempo, confirmado pela autocorrelação.
 
 **Figura:** `results/reports/figs/ritmo_tira_teima_periodo.png` · **Tabela:** `results/periodo_ciclos_por_arquivo.csv`

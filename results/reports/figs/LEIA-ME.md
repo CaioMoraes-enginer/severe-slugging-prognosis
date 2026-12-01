@@ -35,7 +35,7 @@ Renomeadas em 30/11/2026. O roteiro do texto (`00_GUIAS_DO_TCC/3_roteiro_do_text
 | `ritmo_checagem_fft_banda_larga.png` | Checagem da FFT com banda larga (até 3 h) | `f20_fft_checagem.png` |
 | `ritmo_crescendo_envelope_ptpt.png` | Envelope da P-TPT: a oscilação do slugging crescendo ao longo das horas | `f14_crescendo.png` |
 | `ritmo_espectro_frequencia.png` | Espectro de frequência: pico do slugging na faixa de 30 a 60 min | `f09_espectro.png` |
-| `ritmo_periodo_dominante_cic.png` | ⚠️ ERRATA (30/11/2026): mostra 41 min, que é a harmônica; o período real do WELL-00014 é de cerca de 80 a 89 min (ver `ritmo_tira_teima_periodo.png`). Versão do pôster do CIC | `figura_periodo.png` |
+| `ritmo_periodo_dominante_cic.png` | ⚠️ Mostra 41 min, que é a harmônica; o período real do WELL-00014 é de cerca de 80 a 89 min (ver `ritmo_tira_teima_periodo.png`). Não usar no texto | `figura_periodo.png` |
 | `ritmo_periodo_dominante_fft.png` | Período dominante de cada instância de slugging (FFT) | `f07_periodo.png` |
 | `sensores_correlacao_por_classe.png` | Correlação entre sensores dentro de cada instância, por classe | `f13_correlacao.png` |
 | `sensores_propagacao_fundo_superficie.png` | Defasagem entre o sensor de fundo (P-PDG) e o de superfície (P-MON-CKP) | `f12_propagacao.png` |
