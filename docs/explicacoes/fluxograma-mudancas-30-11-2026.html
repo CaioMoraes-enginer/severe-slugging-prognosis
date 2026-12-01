@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxograma das mudanças</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1d2329; --muted:#5b6670; --line:#c9c2b4;
+    --teal:#2a9d8f; --orange:#e76f51; --red:#9b2226; --gold:#e9c46a; --navy:#264653; --gray:#adb5bd;
+    --tealbg:#e6f4f2; --orangebg:#fbece7; --redbg:#f6e3e4; --goldbg:#fbf3dc; --graybg:#eef0f2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14181c; --card:#1d2329; --ink:#e8e6e1; --muted:#a3acb4; --line:#3a434b;
+      --tealbg:#173430; --orangebg:#3a2520; --redbg:#3a1d20; --goldbg:#372f19; --graybg:#262c32;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14181c; --card:#1d2329; --ink:#e8e6e1; --muted:#a3acb4; --line:#3a434b;
+    --tealbg:#173430; --orangebg:#3a2520; --redbg:#3a1d20; --goldbg:#372f19; --graybg:#262c32;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:1.6rem;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 24px}
+  h2{font-size:1.2rem;margin:40px 0 12px;border-left:5px solid var(--navy);padding-left:10px}
+  .legenda{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+  .tag{font-size:.78rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+  .flow{display:flex;flex-direction:column;align-items:stretch}
+  .node{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:10px;padding:14px 16px}
+  .node h3{margin:0 0 6px;font-size:1.02rem}
+  .node p{margin:4px 0}
+  .node ul{margin:6px 0 0;padding-left:20px}
+  .node .f{font-size:.82rem;color:var(--muted);margin-top:8px}
+  .node .f code{font-size:.8rem}
+  .t-passo{border-left-color:var(--navy)}
+  .t-achado{border-left-color:var(--orange);background:var(--orangebg)}
+  .t-marco{border-left-color:var(--red);background:var(--redbg)}
+  .t-decisao{border-left-color:var(--teal);background:var(--tealbg)}
+  .t-erro{border-left-color:var(--gold);background:var(--goldbg)}
+  .t-aberto{border-left-color:var(--gray);background:var(--graybg);border-style:dashed}
+  .arrow{align-self:center;width:2px;height:26px;background:var(--line);position:relative;margin:2px 0}
+  .arrow::after{content:"";position:absolute;bottom:-2px;left:-5px;border:6px solid transparent;border-top:8px solid var(--line)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:700px){.split{grid-template-columns:1fr}}
+  .num{font-weight:700}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.9rem}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--graybg)}
+  .tblwrap{overflow-x:auto}
+  .old{color:var(--muted);text-decoration:line-through}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>O que mudou no TCC em 30/11/2026</h1>
+  <p class="sub">Do primeiro resultado do XGBoost até o plano de amanhã, passando pelo marco e pelo tira-teima do período, que corrigiu o meu erro da mediana. Cada caixa traz o que aconteceu, a prova e onde está no repositório.</p>
+
+  <div class="legenda">
+    <span class="tag" style="border-left:5px solid var(--navy)">passo executado</span>
+    <span class="tag" style="border-left:5px solid var(--orange)">achado</span>
+    <span class="tag" style="border-left:5px solid var(--red)">marco</span>
+    <span class="tag" style="border-left:5px solid var(--gold)">erro corrigido</span>
+    <span class="tag" style="border-left:5px solid var(--teal)">decisão do Caio</span>
+    <span class="tag" style="border-left:5px dashed var(--gray)">em aberto</span>
+  </div>
+
+  <h2>1. Do primeiro resultado ao marco</h2>
+  <div class="flow">
+    <div class="node t-decisao"><h3>Hiperparâmetros do XGBoost: padrões do Probst</h3>
+      <p>4.168 árvores, taxa 0,018, profundidade 13 (Probst et al., 2019, Tabela 3, p. 15). Vêm de 38 conjuntos de fora e não gastam a validação (Cawley e Talbot, 2010, p. 2102).</p></div>
+    <div class="arrow"></div>
+    <div class="node t-passo"><h3>Passo 1: dummy (o piso)</h3>
+      <p>Na validação: F1 de slugging <span class="num">0,70</span>, PR-AUC <span class="num">0,538</span>.</p>
+      <p class="f"><code>src/baseline_dummy.py</code></p></div>
+    <div class="arrow"></div>
+    <div class="node t-achado"><h3>Passo 2: XGBoost com 30 e com 12 features → F1 = 1,000 nas duas</h3>
+      <p>A validação ficou fácil demais: nela, normal = WELL-00001 e slugging = WELL-00014 (classe = poço). Não separava os modelos, então o bootstrap de 1.000 rodadas foi pausado.</p>
+      <p class="f"><code>src/xgboost_passo2.py</code></p></div>
+    <div class="arrow"></div>
+    <div class="node t-decisao"><h3>Caso de uso: poços novos e monitoramento dos mesmos poços</h3>
+      <p>Base para escolher os testes: Saeb et al. (2017, p. 2), Roberts et al. (2017, p. 916 e 924) e Leinonen et al. (2024, p. 1).</p></div>
+    <div class="arrow"></div>
+    <div class="node t-passo"><h3>Seis testes de generalização (pasta <code>testes/</code>)</h3>
+      <ul>
+        <li>1. Poço novo: recall de 0,43 (30) contra 0,89 (12).</li>
+        <li>2. Impacto do simulado: no poço novo, treinando só com real, F1 de 0,00 (30) contra 0,93 (12).</li>
+        <li>3. Adivinhar a origem: real e simulado são distinguíveis (0,97 a 0,98).</li>
+        <li>4. Normal de poço novo: alarme falso de 45% para 12% (12) ao pôr outros poços normais no treino.</li>
+        <li>5. Futuro do mesmo poço: F1 de 0,998 (30) contra 0,972 (12).</li>
+        <li>6. Só pressões: tirar toda a temperatura não ajuda; o atalho é o nível dela.</li>
+      </ul></div>
+    <div class="arrow"></div>
+    <div class="node t-marco"><h3>🚩 MARCO: cadê o prognóstico?</h3>
+      <p>Nenhuma das <span class="num">32</span> instâncias reais de slugging tem período normal ou transitório antes do evento. As classes 1, 2, 5, 6, 7, 8 e 9 têm. O 3W foi rotulado para que o transitório fosse o pré-evento (Vargas et al., 2019, p. 5). Com qualquer modelo, só dá para reconhecer o slugging em andamento.</p>
+      <p class="f"><code>src/figura_marco_rota.py</code> · <code>results/marco_rotulos_por_classe.csv</code> · figura <code>marco_mudanca_de_rota.png</code></p></div>
+    <div class="arrow"></div>
+    <div class="node t-decisao"><h3>Decisão: duas camadas</h3>
+      <div class="split">
+        <div><b>A. Detecção precoce:</b> reconhecer o slugging com uma janela curta, contra as 5 h que os especialistas usam para confirmar (Vargas et al., 2019, Tabela 1, p. 4).</div>
+        <div><b>B. Prognóstico:</b> prever os minutos até o próximo pico de pressão, contra a regra periódica simples.</div>
+      </div>
+      <p class="f">"Prognóstico" mantido no título · dossiê <code>fase-4-marco-mudanca-de-rota.md</code></p></div>
+  </div>
+
+  <h2>2. Os dois achados e o tira-teima</h2>
+  <div class="split">
+    <div class="flow">
+      <div class="node t-achado"><h3>Achado 1: o período não batia</h3>
+        <p>A Fase 1 dizia <span class="num">41 min</span>; a detecção de picos dava <span class="num">80 a 86 min</span> no WELL-00014.</p></div>
+      <div class="arrow"></div>
+      <div class="node t-erro"><h3>⚠️ O meu erro da mediana</h3>
+        <p>Numa sessão anterior, eu tinha concluído que os 41 min estavam certos e que os 70 a 80 min eram um "envelope lento". Registrei isso como "falso alarme" no registro de erros (nº 17). <b>Estava errado.</b></p></div>
+      <div class="arrow"></div>
+      <div class="node t-passo"><h3>Tira-teima: 4 métodos independentes</h3>
+        <ul>
+          <li>A FFT da Fase 1 (de 1 a 60 min), reproduzida exatamente, dá 41,3.</li>
+          <li>FFT de 1 a 180 min: 89; autocorrelação: 80; picos no tempo: 81 (WELL-00014).</li>
+          <li>A autocorrelação concorda com a FFT larga em <b>100%</b> dos arquivos.</li>
+          <li>Em 55% dos arquivos, a FFT estreita dá <b>a metade</b>: é a harmônica do ciclo em dente de serra, e a faixa tinha teto de 60 min.</li>
+        </ul>
+        <p class="f"><code>src/analise_periodo_ciclos.py</code> · figura <code>ritmo_tira_teima_periodo.png</code></p></div>
+      <div class="arrow"></div>
+      <div class="node t-decisao"><h3>Resultado</h3>
+        <p>O período real do WELL-00014 é de <b>cerca de 85 min</b>; o do simulado, de cerca de 53. Os 41 min eram harmônica, e o erro nº 17 foi revertido no nº 18 (a regra agora é confirmar sempre com 2 métodos independentes).</p></div>
+    </div>
+    <div class="flow">
+      <div class="node t-achado"><h3>Achado 2: a primeira hora sem rótulo</h3>
+        <p>Em <b>todo</b> arquivo real do 3W, normal ou de slugging, os primeiros 60 min estão sem rótulo, que é a classe <b>"Desconhecido"</b> (Vargas et al., 2026, p. 5). O pipeline tinha rotulado essas janelas pelo arquivo.</p></div>
+      <div class="arrow"></div>
+      <div class="node t-passo"><h3>O que tem nessa hora?</h3>
+        <p>No WELL-00014, a oscilação é igual ao resto do arquivo. No <b>WELL-00001</b> (poço novo), a oscilação ainda está crescendo (41% e depois 71% da típica), e é ali que o modelo de 12 "errava".</p>
+        <p class="f"><code>src/analise_primeira_hora.py</code> · figura <code>rotulo_primeira_hora_desconhecida.png</code></p></div>
+      <div class="arrow"></div>
+      <div class="node t-decisao"><h3>Tirar a hora e refazer TUDO</h3>
+        <p>Saíram 2.318 janelas do treino e 513 da validação. A validação e os testes 1 a 6 foram rodados de novo, com os originais mantidos.</p>
+        <p class="f"><code>src/filtrar_primeira_hora.py</code> · opção <code>--sem-primeira-hora</code> · subpastas <code>sem_primeira_hora/</code></p></div>
+      <div class="arrow"></div>
+      <div class="node t-decisao"><h3>Antes × depois</h3>
+        <ul>
+          <li>Poço novo, 12 features: recall de 0,89 → <b>1,00</b>.</li>
+          <li>Poço novo, 30 features: de 0,43 → 0,71, e treinando só com real continua em 0. O atalho continua.</li>
+          <li>Alarme falso em normal novo: igual (12%).</li>
+          <li>Nenhuma conclusão se inverteu.</li>
+        </ul>
+        <p class="f"><code>src/comparar_primeira_hora.py</code> · figura <code>rotulo_antes_depois_primeira_hora.png</code></p></div>
+    </div>
+  </div>
+
+  <h2>3. O que mudou em parâmetros e decisões</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Item</th><th>Antes</th><th>Agora</th><th>Prova ou base</th></tr>
+    <tr><td>Período do slugging (WELL-00014)</td><td class="old">≈ 41 min</td><td><b>≈ 80 a 89 min</b> (simulado ≈ 53)</td><td>4 métodos; autocorrelação = FFT larga em 100%</td></tr>
+    <tr><td>Justificativa da janela de 30 min</td><td class="old">cobre ~2/3 do ciclo</td><td>cobre ~1/3 do ciclo; <b>em revisão</b> no DOE</td><td>período corrigido</td></tr>
+    <tr><td>Primeira hora de cada arquivo real</td><td class="old">rotulada pelo arquivo</td><td><b>retirada</b> (tabelas <code>*_sem1h</code>)</td><td>Vargas et al. (2026), p. 5; (2019), p. 6</td></tr>
+    <tr><td>O que o TCC entrega</td><td class="old">classificar janela normal × slugging</td><td><b>A</b>: detecção precoce + <b>B</b>: minutos até o próximo pico</td><td>marco: classe 3 sem o antes</td></tr>
+    <tr><td>Modelo que generaliza</td><td>indefinido (validação deu 1,000 nos dois)</td><td>12 features (oscilação) muito mais robusto em poço novo</td><td>testes 1, 2, 4 e 6</td></tr>
+    <tr><td>Poços normais</td><td>só o WELL-00001</td><td><b>+ WELL-00004 a 00007</b> no pipeline oficial (a implementar)</td><td>teste 4: alarme falso de 45% → 12%</td></tr>
+    <tr><td>Hiperparâmetros do XGBoost</td><td>não definidos</td><td>padrões do Probst para AUC</td><td>Probst et al. (2019), p. 15</td></tr>
+    <tr><td>Bibliografia</td><td>27 referências</td><td><b>40</b> (física do ciclo, validação por grupo, erro de previsão)</td><td>todas lidas pelo Docling</td></tr>
+    <tr><td>Descartados</td><td colspan="3">versão com 6 features; tarefas do CIC; comunicar ao Prof. Daniel</td></tr>
+  </table></div>
+
+  <h2>4. Amanhã: as 4 decisões</h2>
+  <div class="flow">
+    <div class="node t-aberto"><h3>1. Tamanhos de janela no DOE</h3><p>Recomendação: 10, 30, 45 e 90 min (180 opcional), em frações do ciclo de cerca de 85 min (Xu et al., 2023, p. 8 e 15; Casolo, 2022, p. 6; Turan e Jäschke, 2021, p. 4).</p></div>
+    <div class="arrow"></div>
+    <div class="node t-aberto"><h3>2. Como dividir os poços normais extras</h3><p>Recomendação: por poço inteiro, para que validação e teste tenham poço normal nunca visto. Deve acabar com o teto da validação.</p></div>
+    <div class="arrow"></div>
+    <div class="node t-aberto"><h3>3. Hiperparâmetros da regressão (camada B)</h3><p>Os padrões do Probst são de classificação. Opções: valores de fábrica declarados, ou buscar referência (apêndice do Grinsztajn et al., 2022).</p></div>
+    <div class="arrow"></div>
+    <div class="node t-aberto"><h3>4. Variantes da camada B</h3><p>B1 (só a janela) e B2 (janela + minutos desde o último pico + último período). Recomendação: as duas, sempre contra a regra simples, com MAE e MAE relativo (Hyndman e Koehler, 2006, p. 684 e 687).</p></div>
+  </div>
+
+  <p class="sub" style="margin-top:32px">Onde está tudo: <code>docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md</code> (marco e tira-teima) · <code>docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md</code> (plano) · guia 2, Partes 6, 7 e 8 · guia 4 · <code>testes/RESULTADOS_COMPILADOS.md</code>.</p>
+</div>
+</body>
+</html>
