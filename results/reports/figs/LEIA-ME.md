@@ -1,11 +1,15 @@
 # Figuras do TCC
 
-Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `rotulo_` (rótulos do 3W), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `atalho_` (pista errada: nível × oscilação), `marco_` (marco da mudança de rota), `ilustracao_` (desenhos), `logo_`.
+Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `rotulo_` (rótulos do 3W), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `atalho_` (pista errada: nível × oscilação), `marco_` (marco da mudança de rota), `desempate_` (regra de desempate 30 × 12), `ilustracao_` (desenhos), `logo_`.
 
-Renomeadas em 30/11/2026. O roteiro do texto (`00_GUIAS_DO_TCC/3_roteiro_do_texto.html`) indica onde cada uma entra.
+Renomeadas em 30/11/2026. Regra das figuras (Caio, 02/12/2026): nome com o prefixo do tema e o conteúdo; cada figura mostra UMA ideia e, quando apoia uma decisão, o título já diz a decisão. O roteiro do texto (`00_GUIAS_DO_TCC/3_roteiro_do_texto.html`) indica onde cada uma entra.
 
 | Arquivo | O que mostra | Nome antigo |
 |---|---|---|
+| `desempate_regra_um_erro_padrao.png` | 🏁 Decisão de 02/12: (a) F1 ± 1 erro-padrão e a faixa de empate da regra (Hastie et al., 2009, p. 244), o 12 fica fora; (b) as 1.000 rodadas; (c) a diferença e o IC de 95%. Gerada por `src/figura_desempate.py` (02/12/2026) | `(nova)` |
+| `desempate_separacao_perfeita_limiar.png` | Achado: o modelo de 12 separa as classes sempre (PR-AUC = 1); os erros vêm do limiar 0,5 (ajuste completo × pior rodada). Gerada por `src/figura_desempate.py` (02/12/2026) | `(nova)` |
+| `desempate_bootstrap_1000_rodadas.png` | Saída direta do bootstrap: F1 por rodada e diferença 30 − 12. Gerada por `src/bootstrap_desempate.py` (02/12/2026) | `bootstrap_desempate.png` |
+| `metodo_bootstrap_por_grupo.png` | Esquema do bootstrap por grupo (poço × classe) com a rodada 0 real: quais arquivos entram e quantas vezes (Efron e Tibshirani, 1986, p. 62 e 63). Gerada por `src/figura_desempate.py` (02/12/2026) | `(nova)` |
 | `ritmo_tira_teima_periodo.png` | Tira-teima do período: FFT da Fase 1 (teto 60 min) × FFT larga × autocorrelação × picos; os 41 min eram harmônica; WELL-00014 ≈ 80 a 89 min. Gerada por `src/analise_periodo_ciclos.py` (30/11/2026) | `(nova)` |
 | `rotulo_primeira_hora_desconhecida.png` | A primeira hora Desconhecida: oscilação ao longo do arquivo e probabilidade do modelo no WELL-00001. Gerada por `src/analise_primeira_hora.py` (30/11/2026) | `(nova)` |
 | `rotulo_antes_depois_primeira_hora.png` | Antes × depois de tirar a primeira hora, em todos os experimentos. Gerada por `src/comparar_primeira_hora.py` (30/11/2026) | `(nova)` |

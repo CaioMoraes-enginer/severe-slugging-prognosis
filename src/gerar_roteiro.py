@@ -105,6 +105,12 @@ ROTEIRO = [
       ("escrever", "Vazamento de dados: pré-processamento com o teste e falta de independência entre treino e teste.",
        ["Kapoor2023Leakage"], "Kapoor2023Leakage, L1.2 e L3.2."),
       ("escrever", "Comparação estatística entre classificadores (Wilcoxon, Friedman, diagrama CD).", ["Demsar2006Stats"], "Demsar2006Stats, p. 1 e 8."),
+      ("escrever", "Bootstrap: sortear de novo, com reposição, os dados de treino para medir quanto o resultado varia; erro-padrão como desvio das rodadas e intervalo de confiança pelos percentis; com dados de origens diferentes, sortear cada grupo separadamente; quantas rodadas usar.",
+       ["Efron1986Bootstrap", "Hastie2009ESL"], "Efron1986Bootstrap, p. 56 (eq. 2.4), p. 62 e 63 (grupos) e p. 72 (1.000 rodadas para intervalos); Hastie2009ESL, seção 7.11, p. 249. Método com nome usado no TCC: explicar aqui antes de usar na Metodologia."),
+      ("escrever", "Regra do um erro-padrão: entre modelos que empatam dentro do erro da medida, ficar com o mais simples.",
+       ["Hastie2009ESL", "Cawley2010Overfitting"], "Hastie2009ESL, seção 7.10, p. 244; Cawley2010Overfitting, p. 2080 (variância da estimativa de desempenho)."),
+      ("escrever", "Separação e limiar: a PR-AUC mede se o modelo ordena as classes, sem limiar; F1, precisão e recall dependem do limiar escolhido.",
+       ["Saito2015PR", "Sokolova2009Metrics"], "Saito2015PR, p. 1 e 7. Prepara a leitura do achado da Parte 9 (separação perfeita, erro só no limiar)."),
     ]},
     {"sec": "2.7 Planejamento de experimentos", "pars": [
       ("escrever", "Experimento fatorial, efeito principal e interação; por que mudar um fator de cada vez pode enganar.",
@@ -157,6 +163,8 @@ ROTEIRO = [
     {"sec": "3.8 Avaliação e explicabilidade", "pars": [
       ("escrever", "F1 em três formas, PR-AUC, matriz de confusão e várias sementes; teste estatístico para comparar os modelos.",
        ["Vargas2019Dataset", "Sokolova2009Metrics", "Saito2015PR", "Demsar2006Stats"], ""),
+      ("escrever", "Regra de desempate fixada antes de ver os resultados: o modelo de 12 features (só oscilação) vira o principal se ficar a até 1 erro-padrão do de 30; erro-padrão por bootstrap de 1.000 rodadas, sorteando os arquivos do treino dentro de cada grupo (poço × classe); intervalo de 95% da diferença pelos percentis.",
+       ["Hastie2009ESL", "Efron1986Bootstrap", "Cawley2010Overfitting"], "Hastie2009ESL, p. 244 e 249; Efron1986Bootstrap, p. 56, 62, 63 e 72. Decisões do Caio de 30/11 e 01/12 (guia 4). Dizer que a regra foi fixada ANTES, por isso é aplicada mesmo com a validação no teto."),
       ("escrever", "SHAP no melhor modelo.", ["Lundberg2017"], ""),
     ]},
     {"sec": "3.9 Reformulação do problema a partir dos dados (MARCO da Fase 4)", "pars": [
@@ -186,6 +194,8 @@ ROTEIRO = [
     {"sec": "4.5 Baseline e o teto da validação", "pars": [
       ("escrever", "Baseline: o dummy tira F1 de slugging 0,70 e PR-AUC 0,538 (piso); o XGBoost (padrões de Probst et al.) tira 1,000 com 30 e com 12 features: a validação satura porque nela classe = poço.",
        ["Pedregosa2011Sklearn", "Chen2016XGBoost", "Probst2019Tunability", "Saito2015PR"], "results/baseline_dummy.csv e results/xgboost_passo2.csv; Saito2015PR, p. 7 (piso da PR-AUC)."),
+      ("escrever", "Desempate 30 × 12 (resultado e limitação): com os poços normais extras (split v2) a validação continua no teto (F1 1,000 e 0,999); pelo bootstrap, erro-padrão 0,0001 (30) e 0,0165 (12), e a regra mantém o de 30 como principal NA VALIDAÇÃO; IC 95% da diferença de 0,000 a 0,047. O 12 separa as classes em todas as rodadas (PR-AUC = 1) e erra só pelo limiar. Limitação: o slugging da validação é do mesmo poço do treino, então ela não discrimina as versões; a diferença aparece nos testes de poço novo (4.6).",
+       ["Hastie2009ESL", "Efron1986Bootstrap", "Saito2015PR", "Geirhos2020Shortcut"], "results/bootstrap_desempate_resumo.csv; relatório de discussões, Parte 9; guia 4, seção do resultado do desempate."),
     ]},
     {"sec": "4.6 Testes de generalização (poço novo, origem, simulado, tempo, normais novos)", "pars": [
       ("escrever", "Teste 1 (poço novo, sem a pista do poço): recall 0,43 com 30 features contra 0,89 com 12, sem falso alarme.",
@@ -242,6 +252,10 @@ FIGURAS = {
     "A assinatura (desvio-padrão": ["assinatura_desvio_ptpt_pmonckp_cic.png", "ritmo_periodo_dominante_cic.png", "ritmo_espectro_frequencia.png", "ritmo_autocorrelacao.png", "origem_periodo_real_vs_simulado.png (opcional: real x simulado)"],
     "Disponibilidade das variáveis": ["qualidade_buracos_nan_29_variaveis.png", "qualidade_congelados_29_variaveis.png", "qualidade_selecao_variaveis_benchmark.png"],
     "Atalho de nível: na validação": ["atalho_auc_nivel_vs_oscilacao.png"],
+    "Bootstrap: sortear de novo": ["metodo_bootstrap_por_grupo.png (esquema com uma rodada real)"],
+    "Regra de desempate fixada antes": ["metodo_bootstrap_por_grupo.png"],
+    "Desempate 30 × 12": ["desempate_regra_um_erro_padrao.png (a decisão)", "desempate_separacao_perfeita_limiar.png (o achado do limiar)", "results/bootstrap_desempate_resumo.csv (tabela)"],
+    "Separação e limiar": ["desempate_separacao_perfeita_limiar.png (como exemplo)"],
     "MARCO. A sequência": ["marco_mudanca_de_rota.png (painéis a1 e a2: o antes × só o durante)"],
     "Evidência do marco": ["marco_mudanca_de_rota.png (todos os painéis)", "results/marco_rotulos_por_classe.csv (tabela)", "rotulo_primeira_hora_desconhecida.png", "rotulo_antes_depois_primeira_hora.png", "ritmo_tira_teima_periodo.png"],
     "Periodicidade medida por 4 métodos": ["ritmo_tira_teima_periodo.png"],

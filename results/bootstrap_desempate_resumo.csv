@@ -1,0 +1,2 @@
+rodadas,F1_30_ajuste_completo,F1_12_ajuste_completo,erro_padrao_F1_30,erro_padrao_F1_12,limite_regra (F1_30 - 1 EP),12_vira_principal,diferenca_media_30_menos_12,IC95_dif_inferior,IC95_dif_superior
+1000,1.0,0.999,9e-05,0.01653,0.99991,False,0.00618,0.0,0.04724

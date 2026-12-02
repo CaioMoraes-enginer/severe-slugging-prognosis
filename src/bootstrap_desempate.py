@@ -25,7 +25,7 @@
 # O teste oficial NÃO é tocado.
 # Saídas: results/bootstrap_desempate_rodadas.csv (uma linha por rodada; retomável)
 #         results/bootstrap_desempate_resumo.csv
-#         results/reports/figs/bootstrap_desempate.png
+#         results/reports/figs/desempate_bootstrap_1000_rodadas.png
 # Uso: python src/bootstrap_desempate.py            (roda o que falta e resume)
 #      python src/bootstrap_desempate.py --resumo   (só resume o que já rodou)
 # =============================================================================
@@ -49,7 +49,7 @@ RAIZ = Path(__file__).resolve().parents[1]  # raiz do repositório
 FEAT = RAIZ / "data" / "processed" / "features_L1800_s60_30feat_v2"  # split v2
 SAIDA_RODADAS = RAIZ / "results" / "bootstrap_desempate_rodadas.csv"  # uma linha por rodada
 SAIDA_RESUMO = RAIZ / "results" / "bootstrap_desempate_resumo.csv"  # resumo da regra
-SAIDA_FIG = RAIZ / "results" / "reports" / "figs" / "bootstrap_desempate.png"  # figura
+SAIDA_FIG = RAIZ / "results" / "reports" / "figs" / "desempate_bootstrap_1000_rodadas.png"  # figura
 B = 1000  # número de rodadas (Efron e Tibshirani, 1986, p. 72)
 SEMENTE = 42  # semente do sorteio
 OSC = ["desvio", "assimetria", "curtose", "amplitude"]  # estatísticas de oscilação e forma

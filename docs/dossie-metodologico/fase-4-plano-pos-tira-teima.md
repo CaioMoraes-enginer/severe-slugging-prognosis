@@ -137,3 +137,35 @@ Os poços com os 3 sensores: **WELL-00004, 00005, 00006 e 00007**, com 16.782 ja
 - O XGBoost de 30 features tira F1 **1,000**, e o de 12 tira **0,999** (2 alarmes falsos).
 - **O teto continua**, ao contrário do que o plano esperava. O lado de slugging da validação ainda é o WELL-00014, o mesmo poço do treino. O WELL-00004 é um normal fácil (no teste 4, nenhum modelo deu alarme falso nele).
 - Conclusão: o teto vem do slugging de um poço só. O único slugging real de outro poço é o arquivo do WELL-00001, e é o teste 1 que mede esse caso.
+
+## 7. Resultado do desempate 30 × 12 (bootstrap de 1.000 rodadas, 02/12/2026)
+
+**Como foi feito** (`src/bootstrap_desempate.py`):
+- 1.000 rodadas (Efron e Tibshirani, 1986, p. 72).
+- Em cada rodada, os arquivos do treino do split v2 são sorteados com reposição DENTRO de cada grupo (poço × classe), mantendo o tamanho do grupo (p. 62 e 63).
+- Treinam-se o XGBoost de 30 e o de 12 (padrões de Probst et al., 2019) e mede-se o F1 de slugging na validação.
+- Erro-padrão = desvio dos 1.000 F1, sem dividir por raiz de 1.000 (eq. 2.4, p. 56).
+
+**Resultado** (`results/bootstrap_desempate_resumo.csv`):
+
+| | 30 features | 12 features |
+|---|---|---|
+| F1 com o treino completo | 1,000 | 0,999 |
+| Erro-padrão | 0,0001 | 0,0165 |
+| Pior rodada | 0,998 | 0,775 |
+
+- **Limite da regra:** 0,9999. O 12 ficou 0,0009 abaixo, então **a regra deu NÃO e o 30 continua o principal na validação.**
+- **Diferença F1(30) − F1(12):** IC 95% de 0,000 a 0,047 e mediana de 0,002. O 12 nunca superou o 30.
+- **Achado:** PR-AUC = 1,000 em todas as rodadas, nas duas versões. Os erros do 12 vêm do limiar 0,5, não do reconhecimento. Na pior rodada, um limiar de 0,98 acertaria tudo.
+
+**Leitura aceita pelo Caio (02/12): entra no texto como resultado e limitação.**
+- A regra foi aplicada como pré-registrada.
+- A validação do 3W não discrimina as versões, porque o slugging dela é do mesmo poço do treino.
+- A diferença aparece nos testes de poço novo (testes 1, 4 e 6).
+
+**Figuras** (`src/figura_desempate.py`):
+- `metodo_bootstrap_por_grupo.png`;
+- `desempate_regra_um_erro_padrao.png`;
+- `desempate_separacao_perfeita_limiar.png`.
+
+**Próximo:** camada B, passo 1 (o alvo: minutos até o próximo pico).

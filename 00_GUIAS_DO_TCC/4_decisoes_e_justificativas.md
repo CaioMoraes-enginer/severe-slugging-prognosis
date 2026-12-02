@@ -184,8 +184,8 @@ Decisões que são nossas e ainda não têm artigo que as sustente diretamente. 
 4. ✅ **Fechada (Caio, 30/11): tirar a primeira hora Desconhecida** (Vargas et al., 2026, p. 5) e refazer tudo; antes × depois no marco, seção 8.2; daqui para frente as tabelas `*_sem1h`. Texto antigo: 🚩 **Primeira hora sem rótulo** (achado do marco): em todos os 32 arquivos reais de slugging, os primeiros 60 min não têm rótulo, e o pipeline os tratou como slugging. Decidir se essas janelas saem do treino e da avaliação (Vargas et al., 2019, p. 6) e refazer os testes 1 e 2.
 5. ✅ **Decidido (Caio, 30/11): os poços normais extras ENTRAM no pipeline oficial** (teste 4: alarme falso 45% → 12%). Revê o escopo da Fase 2 só para o normal; plano em `docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md`.
 6. ❌ **Descartada (Caio, 30/11): versão com 6 features** (só desvio e amplitude), por causa do WELL-00006 e do WELL-00019 (forma que engana em sinal quase parado).
-7. **Calibração do limiar** em poço novo, sem gastar a validação.
-8. **Onde o bootstrap de 1.000 rodadas faz sentido** depois do teto da validação.
+7. **Calibração do limiar** em poço novo, sem gastar a validação. Achado de 02/12 que reforça o tema: o modelo de 12 teve PR-AUC = 1,000 nas 1.000 rodadas do bootstrap; os erros dele vêm só do limiar 0,5 (figura `desempate_separacao_perfeita_limiar.png`). Continua opcional; se for promovida, levantar a referência antes.
+8. ✅ **Fechada (Caio, 01/12): usado na regra de desempate, aplicada como combinada** (resultado na seção abaixo).
 9. ✅ **Fechada:** período real do WELL-00014 de cerca de 80 a 89 min (marco, seção 8.1). **Nova decisão em aberto: níveis da janela no DOE (por exemplo, 30, 45, 60 e 90 min).** Texto antigo: **Período dos ciclos:** conciliar os 41 min da Fase 1 com os 80 a 86 min medidos agora no WELL-00014 (camada B, passo 1).
 
 Referências citadas nas notas das fases que ainda **não têm fichamento** em `bibliografia/`: Han, Kamber e Pei (2011); Tariq et al. (2021); Di Meglio et al. (2012); Theyab (2018); Xu et al. (2023); Nair e Sarica (2018).
@@ -202,3 +202,15 @@ Referências citadas nas notas das fases que ainda **não têm fichamento** em `
 - **Teto da validação no split v2: aplicar a regra fixada antes (opção A)**, rodando o bootstrap de 1.000 rodadas; se o resultado for ruim, discute-se no texto. 📚 Hastie et al. (2009), p. 244; Cawley e Talbot (2010), p. 2080. Script `src/bootstrap_desempate.py`.
 - **Sorteio do bootstrap separado por grupo** (poço × classe), mantendo o número de arquivos de cada grupo. 📚 Efron e Tibshirani (1986), p. 62 e 63. Erro-padrão = desvio das rodadas, sem dividir por raiz de B (p. 56).
 - **Camada B: busca aleatória** no espaço do Grinsztajn et al. (2022, suplementar, p. 23), começando pelos valores de fábrica, **ajustada dentro do treino** (sem tocar a validação). 📚 Bergstra e Bengio (2012), p. 1; Cawley e Talbot (2010), p. 2095.
+
+### 🏁 Resultado do desempate 30 × 12 (bootstrap de 1.000 rodadas; leitura aceita pelo Caio em 02/12/2026)
+
+- **Decisão: o XGBoost de 30 features continua o modelo principal NA VALIDAÇÃO.** A regra fixada antes (12 vira principal se ficar a até 1 erro-padrão do melhor) deu NÃO.
+- **Números** (`results/bootstrap_desempate_resumo.csv`): F1 de slugging 1,000 (30) e 0,999 (12, 2 alarmes falsos em 3.476 janelas); erro-padrão 0,0001 (30) e 0,0165 (12); limite da regra 0,9999; intervalo de 95% da diferença F1(30) − F1(12) de 0,000 a 0,047, mediana 0,002; em nenhuma rodada o 12 superou o 30.
+- **Por que o limite ficou tão apertado:** o 30 tirou 1,000 em 997 das 1.000 rodadas; o erro-padrão dele é quase zero, então a faixa de empate quase some.
+- **Achado:** o 12 teve PR-AUC = 1,000 em TODAS as rodadas: separa as classes sempre; quando erra (pior rodada: F1 0,774), é porque as probabilidades se deslocam em relação ao limiar 0,5.
+- **Como entra no texto (Caio, 02/12): resultado e limitação.** A regra foi aplicada como pré-registrada; o desenho de validação do 3W (o slugging da validação é do mesmo poço do treino) não tem poder para discriminar as versões; a diferença entre elas aparece fora dela, nos testes de poço novo (testes 1, 4 e 6), em que o 12 foi melhor.
+- **Onde vai na monografia:** o método da regra e do bootstrap na Metodologia (3.8); o resultado em Resultados (4.5), como primeiro resultado do modelo; os métodos com nome (bootstrap, regra do um erro-padrão) explicados na Revisão (2.6).
+- 📚 Hastie et al. (2009), p. 244 (regra do um erro-padrão) e p. 249 (bootstrap); Efron e Tibshirani (1986), p. 56 (erro-padrão, eq. 2.4), p. 62 e 63 (sorteio por grupo), p. 72 (1.000 rodadas); Saito e Rehmsmeier (2015), p. 1 e 7 (PR-AUC).
+- 🖼️ Figuras: `metodo_bootstrap_por_grupo.png` (como o sorteio funciona), `desempate_regra_um_erro_padrao.png` (a decisão), `desempate_separacao_perfeita_limiar.png` (o achado do limiar), `desempate_bootstrap_1000_rodadas.png` (saída direta do script). Scripts: `src/bootstrap_desempate.py` e `src/figura_desempate.py`.
+

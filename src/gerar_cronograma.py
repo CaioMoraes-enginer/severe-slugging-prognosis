@@ -87,6 +87,7 @@ PHASES = [
             ("Plano pós-tira-teima: janela com método, desenho da camada B e poços extras (docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md)", "done"),
             ("Poços normais extras no pipeline oficial: split v2 por poço inteiro (src/split_v2_pocos_extras.py); dummy e XGBoost refeitos: validação AINDA no teto (1,000 × 0,999)", "done"),
             ("Tira-teima do período: 41 min era harmônica; WELL-00014 ≈ 80 a 89 min (src/analise_periodo_ciclos.py)", "done"),
+            ("Desempate 30 × 12 por bootstrap de 1.000 rodadas, sorteio por grupo: a regra deu NÃO, o de 30 continua principal na validação; entra como resultado e limitação (src/bootstrap_desempate.py, src/figura_desempate.py; guia 2, Parte 9)", "done"),
             ("Camada B, passo 1: montar o alvo (minutos até o próximo pico) com a detecção de picos validada pela autocorrelação", "todo"),
             ("Camada B, passo 2: XGBoost × regra simples (um período depois do último pico), por arquivo", "todo"),
             ("Primeira hora Desconhecida retirada e TODOS os experimentos refeitos, antes × depois (src/filtrar_primeira_hora.py, src/comparar_primeira_hora.py)", "done"),
@@ -148,7 +149,7 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 EM ANDAMENTO, depois do 🚩 MARCO de 30/11: o 3W só permite reconhecer o slugging em andamento (classe 3 sem o antes), então o TCC passa a ter duas camadas: A (detecção precoce com 30 min × 5 h dos especialistas) e B (prognóstico: minutos até o próximo pico). Próximo: camada B com o XGBoost. Testes de generalização 1 a 6 feitos (o modelo de 12 features é o mais equilibrado)."
-META_IMEDIATA = "Decidir com o Caio o que fazer com o teto que continua no split v2 (o slugging da validação é sempre o WELL-00014); ler o suplementar do Grinsztajn (hiperparâmetros da regressão); depois, camada B passos 1 e 2 (B1 e B2)."
+META_IMEDIATA = "Camada B, passo 1: montar o alvo (minutos até o próximo pico da P-TPT) nos dados sem a primeira hora e no split v2, com a detecção de picos conferida pela autocorrelação; depois, passo 2 (B1 e B2 contra a regra periódica simples)."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -156,7 +157,8 @@ ONDE_ESTAMOS = {
     "Fase atual": [
         "Fase 4 em andamento. 🚩 MARCO (30/11): duas camadas, A (detecção precoce) + B (prognóstico do próximo pico); nota completa em docs/dossie-metodologico/fase-4-marco-mudanca-de-rota.md, figura results/reports/figs/marco_mudanca_de_rota.png, guia 2 Parte 6.",
         "Testes de generalização 1 a 6 (testes/): poço novo recall 0,43 (30 features) × 0,89 (12); alarme falso em normal novo 0,36 × 0,12; futuro do mesmo poço 0,998 × 0,972; simulado não substitui o real; tirar toda a temperatura não ajuda.",
-        "Achado do marco: em todos os 32 arquivos reais de slugging, a primeira hora não tem rótulo, e o pipeline a tratou como slugging (pendência).",
+        "Desempate 30 × 12 resolvido (02/12, guia 2 Parte 9): bootstrap de 1.000 rodadas; erro-padrão 0,0001 (30) e 0,0165 (12); a regra mantém o de 30 como principal NA VALIDAÇÃO; IC 95% da diferença 0,000 a 0,047. O 12 separa sempre (PR-AUC = 1) e erra só pelo limiar. No texto: resultado e limitação (a validação não discrimina; a diferença aparece nos testes de poço novo).",
+        "Primeira hora Desconhecida: retirada em 30/11 (tabelas *_sem1h) e tudo refeito; nenhuma conclusão se inverteu.",
         "Passo 1 feito (30/11): 30 features por janela em data/processed/features_L1800_s60_30feat (src/features_janela.py + notebook 04). Zero faltantes; desvio da P-TPT na validação: mediana 15 kPa (normal) × 505 kPa (slugging).",
         "Bibliografia: 27 referências em bibliografia/ (BibTeX + fichamento com página; PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
         "Atalho de nível medido (30/11, guia 2, Parte 5): na validação e no teste classe = poço; o nível da temperatura separa ali com AUC = 1,000 (0,55 no treino), enquanto desvio e amplitude da P-TPT separam nos três conjuntos e dentro do mesmo poço (AUC ≈ 0,97). Temperatura do WELL-00001 conferida: não está travada.",
@@ -181,12 +183,13 @@ ONDE_ESTAMOS = {
         "LSTM (Caio, 30/11): duas versões lado a lado, com o sinal original e com a média de cada janela subtraída (mesma ideia da ablação 30 × 12).",
         "Outra base de dados (Caio, 30/11): não entra; fica em trabalhos futuros.",
         "🚩 MARCO (Caio, 30/11): A + B, com B agora; prever minutos até o próximo pico, sempre contra a regra simples; título mantido. Base: Vargas et al. (2019), p. 3, 4, 5 e 6.",
+        "Desempate (Caio, 02/12): a regra fixada antes foi aplicada e deu NÃO; o XGBoost de 30 features é o principal na validação, e o de 12 é discutido pelos testes de generalização. Métodos com nome (bootstrap, regra do um erro-padrão) explicados na Revisão.",
         "Hiperparâmetros do XGBoost (Caio, 30/11): padrões ótimos para AUC de Probst et al. (2019, Tabela 3, p. 15).",
         "Caso de uso (Caio, 30/11): poços novos e monitoramento dos mesmos poços.",
         "SHAP mantido na Fase 7 para explicar cada alerta (Lundberg e Lee 2017: Kernel SHAP serve para o XGBoost e Deep SHAP para a LSTM).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Camada B com o XGBoost: fichar a física do ciclo (Docling) e obter a referência de erro de previsão; detectar os ciclos e montar o alvo; XGBoost × regra simples, por arquivo.",
+        "1. Camada B com o XGBoost: passo 1, detectar os picos e montar o alvo; passo 2, regressão com busca aleatória no treino (B1 e B2) contra a regra periódica simples, MAE e MAE relativo por arquivo.",
         "2. DOE, incluindo a janela 5/10/15/30 min (camada A: com quantos minutos o modelo reconhece o slugging, frente às 5 h dos especialistas).",
         "3. LSTM (Fase 5) nas duas camadas (instalar TensorFlow com GPU; no Windows, via WSL2).",
         "4. SHAP (Fase 7) nas duas camadas.",
@@ -196,15 +199,15 @@ ONDE_ESTAMOS = {
         "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
         "Baixar o PDF do Lujan-Moreno et al. (2018) (Elsevier, pede CAPTCHA no download).",
         "Quatro parâmetros ainda sem referência (congelamento 60 s, interpolação 30 s, passo 60 s, split 70/15/15): serão justificados pelo DOE.",
-        "Bootstrap dos arquivos do treino, 1.000 rodadas (Caio, 30/11): 1.000 conferido em Efron e Tibshirani (1986, p. 72); falta decidir se o sorteio mantém as proporções (base: Efron e Tibshirani, 1986, p. 62 e 63, sorteio separado por grupo).",
+        "Bootstrap de 1.000 rodadas: FEITO (02/12), sorteio por grupo (Efron e Tibshirani, 1986, p. 62 e 63).",
         "Qual forma de F1 é a principal: decidir na Fase 6 (avaliação).",
         "TensorFlow ainda não instalado no venv.",
         "Limitação de validade externa: praticamente um único poço real com slugging.",
         "🚩 Resolvido pelo marco: não há início de slugging nos arquivos; o prognóstico passa a ser o próximo pico (camada B).",
         "Daqui para frente, os experimentos usam as tabelas *_sem1h (primeira hora Desconhecida retirada; decisão do Caio, 30/11).",
-        "Decididos em 01/12: janela 10, 30, 45 e 90 min; poços extras por poço inteiro; hiperparâmetros da regressão com referência (Grinsztajn, suplementar); camada B com B1 e B2. Em aberto: o teto da validação, que continua no split v2.",
+        "Decididos em 01/12: janela 10, 30, 45 e 90 min; poços extras por poço inteiro; hiperparâmetros da regressão com referência (Grinsztajn, suplementar); camada B com B1 e B2. O teto da validação no split v2 foi tratado pela regra de desempate (Parte 9).",
         "Poços normais extras ENTRAM no pipeline oficial (decisão do Caio, 30/11): plano em docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md.",
-        "Calibração do limiar (ainda não feita; opcional, depois); onde aplicar o bootstrap; métricas por arquivo. Versão com 6 features descartada (Caio, 30/11).",
+        "Calibração do limiar (ainda não feita; opcional; o achado da Parte 9 mostra que os erros do 12 são de limiar); métricas por arquivo. Versão com 6 features descartada (Caio, 30/11).",
 
     ],
     "Trabalho paralelo (fora do núcleo)": [
@@ -212,7 +215,7 @@ ONDE_ESTAMOS = {
         "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2): https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8",
     ],
     "Onde ficam as coisas": [
-        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 7) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
+        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 9) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
         "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado). Por que de cada decisão: 00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md · referências com página: bibliografia/ · índice: docs/README.md · detalhe por fase: docs/dossie-metodologico · explicações didáticas: docs/explicacoes · memória espelhada: docs/estado-do-projeto",
         "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",

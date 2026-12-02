@@ -373,3 +373,61 @@ def parte8_html():  # Parte 8: planejamento depois do tira-teima (30/11/2026)
   <p>Recomendação: dividir <b>por poço inteiro</b>, para que validação e teste tenham poço normal nunca visto (Saeb et al., 2017, p. 2; Roberts et al., 2017, p. 916). Isso também deve resolver o teto da validação (F1 = 1,000), que motivou o marco.</p>
 </div>
 """
+
+
+def parte9_html():  # Parte 9: o desempate 30 × 12 pelo bootstrap de 1.000 rodadas (01 e 02/12/2026)
+    import base64  # para embutir as figuras
+    from pathlib import Path  # caminhos
+    raiz = Path(__file__).resolve().parents[1]  # raiz do repositório
+
+    def _img(rel):  # figura em base64
+        f = raiz / rel  # caminho
+        if not f.exists():  # ainda não gerada
+            return f"<p><i>figura não encontrada: {rel}</i></p>"  # aviso
+        return f'<img src="data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}" style="width:100%;border-radius:8px">'  # imagem
+
+    return f"""
+<div class="card" style="background:linear-gradient(135deg,#e76f51,#2a9d8f);color:#fff">
+  <h2 style="color:#fff;border-left-color:#fff">🏁 PARTE 9: O desempate 30 × 12: bootstrap de 1.000 rodadas · 01 e 02/12/2026</h2>
+  <p style="opacity:.95;margin:0">Primeiro resultado do modelo com uma regra fixada antes de ver os números. Acrescentada sem alterar as Partes 1 a 8. Scripts: <code>src/bootstrap_desempate.py</code> e <code>src/figura_desempate.py</code>.</p>
+</div>
+
+<div class="card">
+  <h2>P9.1: A regra e como o erro-padrão foi medido</h2>
+  <ul>
+    <li><b>Regra (Caio, 30/11, antes de ver os resultados):</b> o modelo de 12 features (só oscilação) vira o principal se o F1 dele ficar a até 1 erro-padrão do F1 do melhor (regra do um erro-padrão, Hastie et al., 2009, p. 244).</li>
+    <li><b>Decisão de 01/12:</b> aplicar a regra como combinada, mesmo com a validação do split v2 no teto, e discutir o resultado se ele fosse ruim.</li>
+    <li><b>Erro-padrão pelo bootstrap:</b> 1.000 rodadas (Efron e Tibshirani, 1986, p. 72). Em cada uma, os arquivos do treino são sorteados com reposição <b>dentro de cada grupo</b> (poço × classe), mantendo o tamanho do grupo (p. 62 e 63). Depois treinam-se as duas versões e mede-se o F1 na validação. O erro-padrão é o desvio dos 1.000 F1, sem dividir por raiz de 1.000 (eq. 2.4, p. 56).</li>
+  </ul>
+  {_img("results/reports/figs/metodo_bootstrap_por_grupo.png")}
+  {_kids("É como sortear de novo, mil vezes, quais gravações o modelo estuda. Se a nota muda muito de um sorteio para outro, a nota não é muito confiável. O sorteio é feito dentro de cada poço, para nenhum poço sumir do estudo.")}
+</div>
+
+<div class="card">
+  <h2>P9.2: O resultado: a regra deu NÃO, e o modelo de 30 continua o principal na validação</h2>
+  <table class="tbl"><tr><th></th><th>30 features</th><th>12 features</th></tr>
+  <tr><td>F1 com o treino completo</td><td>1,000</td><td>0,999 (2 alarmes falsos em 3.476 janelas)</td></tr>
+  <tr><td>Erro-padrão (1.000 rodadas)</td><td>0,0001</td><td>0,0165</td></tr>
+  <tr><td>Pior rodada</td><td>0,998</td><td>0,775</td></tr></table>
+  <ul>
+    <li><b>Limite da regra:</b> 1,000 − 0,0001 = 0,9999. O 12 ficou 0,0009 abaixo.</li>
+    <li>O 30 tirou 1,000 em 997 das 1.000 rodadas, então o erro-padrão dele é quase zero e a faixa de empate quase some.</li>
+    <li><b>Diferença F1(30) − F1(12):</b> intervalo de 95% de 0,000 a 0,047, mediana de 0,002. Em nenhuma rodada o 12 superou o 30.</li>
+  </ul>
+  {_img("results/reports/figs/desempate_regra_um_erro_padrao.png")}
+  {_conc("Resultado e limitação (leitura aceita pelo Caio em 02/12): a regra foi aplicada como pré-registrada e escolheu o modelo de 30. Mas o slugging da validação vem do mesmo poço do treino (WELL-00014), e nela os dois modelos ficam no teto. A validação do 3W não tem poder para separar as versões. A diferença entre elas aparece nos testes de poço novo (Parte 6), em que o 12 foi melhor.")}
+  {_ref("Hastie et al. (2009), p. 244 e 249; Efron e Tibshirani (1986), p. 56, 62, 63 e 72; Cawley e Talbot (2010), p. 2080; results/bootstrap_desempate_resumo.csv.")}
+</div>
+
+<div class="card">
+  <h2>P9.3: O achado: o modelo de 12 sempre separa; o erro é do limiar</h2>
+  <ul>
+    <li>A PR-AUC mede se o modelo põe as janelas de slugging acima das normais, sem depender de limiar (Saito e Rehmsmeier, 2015, p. 1). Ela deu <b>1,000 em todas as 1.000 rodadas</b> para as duas versões.</li>
+    <li>Então os erros do 12 não são de reconhecer o slugging. Na pior rodada, as probabilidades das janelas normais sobem e passam de 0,5, mas todas continuam abaixo das de slugging. Um limiar de 0,98 acertaria tudo.</li>
+    <li>Isso liga com a <b>calibração do limiar</b>, que continua opcional (decisão em aberto 7 do guia 4).</li>
+  </ul>
+  {_img("results/reports/figs/desempate_separacao_perfeita_limiar.png")}
+  {_kids("O modelo sempre coloca os alunos na fila certa, do mais baixo ao mais alto. O erro está só na régua da porta: em alguns sorteios ela ficou na altura errada, e uns alunos baixos passaram como altos.")}
+  {_ref("Saito e Rehmsmeier (2015), p. 1 e 7; results/bootstrap_desempate_rodadas.csv.")}
+</div>
+"""
