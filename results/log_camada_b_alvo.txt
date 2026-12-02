@@ -1,0 +1,120 @@
+SIMULATED_00001.parquet: autocorr 41.8 min | D1 20 picos | D2 20 | pares 20
+SIMULATED_00002.parquet: autocorr 127.3 min | D1 5 picos | D2 6 | pares 5
+SIMULATED_00003.parquet: autocorr 111.7 min | D1 4 picos | D2 3 | pares 3
+SIMULATED_00004.parquet: autocorr 94.5 min | D1 7 picos | D2 10 | pares 7
+SIMULATED_00005.parquet: autocorr 134.5 min | D1 7 picos | D2 7 | pares 7
+SIMULATED_00006.parquet: autocorr 103.0 min | D1 8 picos | D2 8 | pares 8
+SIMULATED_00007.parquet: autocorr 167.0 min | D1 4 picos | D2 5 | pares 3
+SIMULATED_00008.parquet: autocorr 148.5 min | D1 6 picos | D2 13 | pares 6
+SIMULATED_00009.parquet: autocorr 97.9 min | D1 10 picos | D2 10 | pares 10
+SIMULATED_00010.parquet: autocorr 144.9 min | D1 6 picos | D2 6 | pares 5
+SIMULATED_00011.parquet: autocorr 159.5 min | D1 9 picos | D2 7 | pares 7
+SIMULATED_00012.parquet: autocorr 138.0 min | D1 4 picos | D2 7 | pares 4
+SIMULATED_00013.parquet: autocorr 74.1 min | D1 11 picos | D2 11 | pares 11
+SIMULATED_00014.parquet: autocorr 132.3 min | D1 5 picos | D2 5 | pares 4
+SIMULATED_00015.parquet: autocorr 161.0 min | D1 4 picos | D2 3 | pares 3
+SIMULATED_00016.parquet: autocorr 122.9 min | D1 4 picos | D2 5 | pares 4
+SIMULATED_00017.parquet: autocorr 84.2 min | D1 12 picos | D2 12 | pares 12
+SIMULATED_00018.parquet: autocorr 97.2 min | D1 10 picos | D2 10 | pares 10
+SIMULATED_00019.parquet: autocorr 127.7 min | D1 2 picos | D2 3 | pares 2
+SIMULATED_00020.parquet: autocorr 108.3 min | D1 5 picos | D2 5 | pares 5
+SIMULATED_00021.parquet: autocorr 91.9 min | D1 8 picos | D2 9 | pares 8
+SIMULATED_00022.parquet: autocorr 92.1 min | D1 11 picos | D2 10 | pares 10
+SIMULATED_00023.parquet: autocorr 66.6 min | D1 16 picos | D2 15 | pares 15
+SIMULATED_00024.parquet: autocorr 91.2 min | D1 4 picos | D2 5 | pares 4
+SIMULATED_00025.parquet: autocorr 100.8 min | D1 8 picos | D2 23 | pares 8
+SIMULATED_00026.parquet: autocorr 52.7 min | D1 19 picos | D2 19 | pares 19
+SIMULATED_00027.parquet: autocorr 44.1 min | D1 23 picos | D2 22 | pares 22
+SIMULATED_00028.parquet: autocorr 76.6 min | D1 12 picos | D2 11 | pares 11
+SIMULATED_00029.parquet: autocorr 38.0 min | D1 26 picos | D2 26 | pares 26
+SIMULATED_00030.parquet: autocorr 83.6 min | D1 5 picos | D2 4 | pares 4
+SIMULATED_00031.parquet: autocorr 51.5 min | D1 20 picos | D2 19 | pares 19
+SIMULATED_00032.parquet: autocorr 17.0 min | D1 60 picos | D2 60 | pares 60
+SIMULATED_00033.parquet: autocorr 61.2 min | D1 19 picos | D2 14 | pares 14
+SIMULATED_00034.parquet: autocorr 77.4 min | D1 12 picos | D2 12 | pares 12
+SIMULATED_00035.parquet: autocorr 53.5 min | D1 19 picos | D2 18 | pares 18
+SIMULATED_00036.parquet: autocorr 36.0 min | D1 16 picos | D2 16 | pares 16
+SIMULATED_00037.parquet: autocorr 134.4 min | D1 7 picos | D2 6 | pares 6
+SIMULATED_00038.parquet: autocorr 18.1 min | D1 32 picos | D2 32 | pares 32
+SIMULATED_00039.parquet: autocorr 80.2 min | D1 12 picos | D2 12 | pares 12
+SIMULATED_00040.parquet: autocorr 41.3 min | D1 25 picos | D2 24 | pares 24
+SIMULATED_00041.parquet: autocorr 29.3 min | D1 38 picos | D2 12 | pares 12
+SIMULATED_00042.parquet: autocorr 37.8 min | D1 27 picos | D2 27 | pares 27
+SIMULATED_00043.parquet: autocorr 34.0 min | D1 30 picos | D2 30 | pares 30
+SIMULATED_00044.parquet: autocorr 33.0 min | D1 30 picos | D2 30 | pares 30
+SIMULATED_00045.parquet: autocorr 84.2 min | D1 2 picos | D2 2 | pares 2
+SIMULATED_00046.parquet: autocorr 86.7 min | D1 4 picos | D2 4 | pares 4
+SIMULATED_00047.parquet: autocorr 23.1 min | D1 44 picos | D2 44 | pares 44
+SIMULATED_00048.parquet: autocorr 17.8 min | D1 58 picos | D2 57 | pares 57
+SIMULATED_00049.parquet: autocorr 43.0 min | D1 23 picos | D2 23 | pares 23
+SIMULATED_00050.parquet: autocorr 28.1 min | D1 37 picos | D2 35 | pares 35
+SIMULATED_00051.parquet: autocorr 19.5 min | D1 53 picos | D2 52 | pares 52
+SIMULATED_00052.parquet: autocorr 19.7 min | D1 51 picos | D2 51 | pares 51
+SIMULATED_00053.parquet: autocorr 30.6 min | D1 33 picos | D2 33 | pares 33
+SIMULATED_00054.parquet: autocorr 71.0 min | D1 13 picos | D2 13 | pares 13
+SIMULATED_00055.parquet: autocorr 35.4 min | D1 29 picos | D2 28 | pares 28
+SIMULATED_00056.parquet: autocorr 117.9 min | D1 9 picos | D2 7 | pares 7
+SIMULATED_00057.parquet: autocorr 15.9 min | D1 65 picos | D2 64 | pares 64
+SIMULATED_00058.parquet: autocorr 26.7 min | D1 38 picos | D2 38 | pares 38
+SIMULATED_00059.parquet: autocorr 72.5 min | D1 13 picos | D2 28 | pares 13
+SIMULATED_00060.parquet: autocorr 16.2 min | D1 64 picos | D2 62 | pares 62
+SIMULATED_00061.parquet: autocorr 35.4 min | D1 29 picos | D2 28 | pares 28
+SIMULATED_00062.parquet: autocorr 20.9 min | D1 49 picos | D2 48 | pares 48
+SIMULATED_00063.parquet: autocorr 21.7 min | D1 47 picos | D2 47 | pares 47
+SIMULATED_00064.parquet: autocorr 15.9 min | D1 65 picos | D2 64 | pares 64
+SIMULATED_00065.parquet: autocorr 32.2 min | D1 31 picos | D2 31 | pares 31
+SIMULATED_00066.parquet: autocorr 16.4 min | D1 62 picos | D2 62 | pares 62
+SIMULATED_00067.parquet: autocorr 34.6 min | D1 29 picos | D2 29 | pares 29
+SIMULATED_00068.parquet: autocorr 13.1 min | D1 72 picos | D2 72 | pares 72
+SIMULATED_00069.parquet: autocorr 31.9 min | D1 32 picos | D2 31 | pares 31
+SIMULATED_00070.parquet: autocorr 16.8 min | D1 61 picos | D2 61 | pares 61
+SIMULATED_00071.parquet: autocorr 16.2 min | D1 63 picos | D2 63 | pares 63
+SIMULATED_00072.parquet: autocorr 60.0 min | D1 2 picos | D2 1 | pares 1
+SIMULATED_00073.parquet: autocorr 55.4 min | D1 18 picos | D2 18 | pares 18
+SIMULATED_00074.parquet: autocorr 24.9 min | D1 41 picos | D2 40 | pares 40
+WELL-00001_20170320120025.parquet: autocorr 55.6 min | D1 6 picos | D2 5 | pares 5
+WELL-00014_20170917140000.parquet: autocorr 49.4 min | D1 5 picos | D2 5 | pares 5
+WELL-00014_20170917190000.parquet: autocorr 61.2 min | D1 3 picos | D2 5 | pares 3
+WELL-00014_20170918010114.parquet: autocorr 102.5 min | D1 3 picos | D2 3 | pares 3
+WELL-00014_20170918060135.parquet: autocorr 97.2 min | D1 3 picos | D2 3 | pares 3
+WELL-00014_20170918110103.parquet: autocorr 93.5 min | D1 3 picos | D2 3 | pares 3
+WELL-00014_20170919200016.parquet: autocorr 86.6 min | D1 3 picos | D2 3 | pares 3
+WELL-00014_20170920000042.parquet: autocorr 81.0 min | D1 4 picos | D2 3 | pares 3
+WELL-00014_20170920050228.parquet: autocorr 80.7 min | D1 3 picos | D2 3 | pares 3
+WELL-00014_20170920100053.parquet: autocorr 83.6 min | D1 4 picos | D2 4 | pares 4
+WELL-00014_20170920180207.parquet: autocorr 73.2 min | D1 3 picos | D2 4 | pares 2
+WELL-00014_20170920230053.parquet: autocorr 83.0 min | D1 4 picos | D2 3 | pares 3
+WELL-00014_20170921040404.parquet: autocorr 79.7 min | D1 4 picos | D2 4 | pares 4
+WELL-00014_20170921090155.parquet: autocorr 80.1 min | D1 4 picos | D2 3 | pares 3
+WELL-00014_20170921140042.parquet: autocorr 81.9 min | D1 4 picos | D2 3 | pares 3
+WELL-00014_20170921190114.parquet: autocorr 81.3 min | D1 4 picos | D2 4 | pares 4
+WELL-00014_20170922000042.parquet: autocorr 81.7 min | D1 4 picos | D2 3 | pares 3
+WELL-00014_20170922050124.parquet: autocorr 81.9 min | D1 3 picos | D2 3 | pares 3
+WELL-00014_20170922100042.parquet: autocorr 81.1 min | D1 4 picos | D2 4 | pares 4
+WELL-00014_20170922150249.parquet: autocorr 73.6 min | D1 4 picos | D2 5 | pares 4
+WELL-00014_20170925000031.parquet: autocorr 75.9 min | D1 3 picos | D2 4 | pares 3
+WELL-00014_20170925050042.parquet: autocorr 85.1 min | D1 4 picos | D2 4 | pares 4
+WELL-00014_20170925100124.parquet: autocorr 76.4 min | D1 3 picos | D2 3 | pares 3
+WELL-00014_20170925150218.parquet: autocorr 75.7 min | D1 4 picos | D2 4 | pares 4
+WELL-00014_20170925200042.parquet: autocorr 71.8 min | D1 5 picos | D2 4 | pares 4
+WELL-00014_20170926010340.parquet: autocorr 71.7 min | D1 5 picos | D2 4 | pares 4
+WELL-00014_20170926060042.parquet: autocorr 69.3 min | D1 5 picos | D2 4 | pares 4
+WELL-00014_20170926110103.parquet: autocorr 62.5 min | D1 5 picos | D2 5 | pares 5
+WELL-00014_20170926160228.parquet: autocorr 54.4 min | D1 6 picos | D2 5 | pares 5
+WELL-00014_20171028070000.parquet: autocorr 50.7 min | D1 6 picos | D2 6 | pares 6
+WELL-00014_20171028120000.parquet: autocorr 52.1 min | D1 6 picos | D2 6 | pares 6
+WELL-00014_20171028170038.parquet: autocorr 51.8 min | D1 7 picos | D2 6 | pares 6
+janelas: 74950 | com alvo: 67580 | com regra simples: 64647
+sensibilidade: suavização 30 s pronta
+sensibilidade: suavização 60 s pronta
+sensibilidade: suavização 120 s pronta
+            periodo_autocorr_min  periodo_D1_min  periodo_D2_min  n_D1  concordancia  cv_periodo_D1  erro_rel_D1  atraso_confirmacao_min
+poco                                                                                                                                    
+SIMULADO                  54.400          54.188           53.25  18.5         0.991          0.012        0.003                  10.075
+WELL-00001                55.583          49.683           56.75   6.0         0.909          0.158        0.106                  10.133
+WELL-00014                79.667          80.633           78.50   4.0         1.000          0.042        0.019                  13.042
+arquivos com D1 e autocorrelação a mais de 15%: 9
+            count  mean   std  min   25%   50%   75%    max
+origem                                                     
+REAL       6465.0  34.5  22.4  0.0  15.4  32.3  50.9   98.6
+SIMULADO  61115.0  33.8  44.5  0.0   9.0  19.1  42.1  525.5
