@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A trilha de Théo</title>
+<style>
+  :root{
+    --bg:#0f2a3a; --bg2:#123447; --card:#fdf8ee; --ink:#1f2a30; --muted:#5d6a72; --trail:#e9c46a;
+    --teal:#2a9d8f; --orange:#e76f51; --red:#c1121f; --gold:#e9c46a; --purple:#6a4c93; --sky:#a8dadc; --head:#fdf8ee;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){ --bg:#dcecf2; --bg2:#cfe3ec; --card:#ffffff; --head:#0f2a3a; --trail:#c99a1e; }
+  }
+  :root[data-theme="light"]{ --bg:#dcecf2; --bg2:#cfe3ec; --card:#ffffff; --head:#0f2a3a; --trail:#c99a1e; }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 16px 80px}
+  header{color:var(--head);text-align:center;margin-bottom:28px}
+  header h1{font-size:1.9rem;margin:0 0 6px}
+  header p{margin:0 auto;max-width:720px;opacity:.9}
+  .elenco{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:22px 0 34px}
+  .ator{background:var(--card);border-radius:12px;padding:10px 12px;font-size:.88rem}
+  .ator b{display:block;font-size:.95rem}
+  .ator span{color:var(--muted)}
+  .legenda{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:26px}
+  .leg{background:var(--card);border-radius:99px;padding:4px 12px;font-size:.82rem}
+  .trilha{position:relative;padding:10px 0}
+  .trilha::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:0;border-left:4px dashed var(--trail);transform:translateX(-50%)}
+  .parada{position:relative;width:calc(50% - 34px);margin:0 0 26px}
+  .parada.esq{margin-right:auto}
+  .parada.dir{margin-left:auto}
+  .marca{position:absolute;top:14px;width:42px;height:42px;border-radius:50%;background:var(--trail);display:grid;place-items:center;font-size:1.3rem;box-shadow:0 0 0 5px rgba(0,0,0,.15)}
+  .esq .marca{right:-55px}
+  .dir .marca{left:-55px}
+  .card{background:var(--card);border-radius:14px;padding:14px 16px;border-top:6px solid var(--teal);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .card h2{margin:0 0 2px;font-size:1.08rem}
+  .cap{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .card p{margin:6px 0}
+  .real{background:rgba(42,157,143,.10);border-radius:8px;padding:8px 10px;font-size:.86rem;margin-top:8px}
+  .real b{color:var(--teal)}
+  .item{font-size:.88rem;margin:6px 0 0;padding-left:4px}
+  .t-tesouro{border-top-color:var(--teal)}
+  .t-armadilha{border-top-color:var(--orange)}
+  .t-marco{border-top-color:var(--red)}
+  .t-erro{border-top-color:var(--purple)}
+  .t-encruz{border-top-color:var(--gold)}
+  .t-futuro{border-top-color:#8d99ae;opacity:.88;border-style:dashed}
+  .placar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .lado{border-radius:8px;padding:8px;font-size:.84rem;text-align:center}
+  .l12{background:rgba(42,157,143,.15)}
+  .l30{background:rgba(231,111,81,.15)}
+  .big{font-size:1.25rem;font-weight:800;display:block}
+  .moral{margin:36px auto 0;max-width:760px;background:var(--card);border-radius:14px;padding:16px 18px;border-left:6px solid var(--gold)}
+  .moral h2{margin:0 0 8px}
+  @media (max-width:720px){
+    .trilha::before{left:22px}
+    .parada,.parada.esq,.parada.dir{width:auto;margin-left:58px;margin-right:0}
+    .esq .marca,.dir .marca{left:-55px;right:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌊 A trilha de Théo, o Vigia do Abismo</h1>
+    <p>O caminho do TCC até 01/12/2026, contado como jornada: cada parada tem a <b>história</b> e o que aconteceu <b>na vida real</b>. Inclui os tesouros, as armadilhas, os tropeços do narrador e as encruzilhadas que ainda faltam.</p>
+  </header>
+
+  <div class="elenco">
+    <div class="ator"><b>🧭 Théo, o Vigia</b><span>o nosso modelo (XGBoost, depois a LSTM)</span></div>
+    <div class="ator"><b>🐉 Golfão, o Leviatã</b><span>o severe slugging, que respira em ciclos</span></div>
+    <div class="ator"><b>📜 O Grande Arquivo</b><span>o dataset 3W da Petrobras</span></div>
+    <div class="ator"><b>🏚️ O Covil</b><span>o WELL-00014, onde mora quase todo o slugging real</span></div>
+    <div class="ator"><b>🏡 A Vila-Controle</b><span>o WELL-00001, normal, que viu a Fera uma única vez</span></div>
+    <div class="ator"><b>🪞 Os Simulacros</b><span>os dados simulados (OLGA)</span></div>
+    <div class="ator"><b>🏘️ As Vilas Vizinhas</b><span>os poços normais WELL-00004 a 00007</span></div>
+    <div class="ator"><b>🖋️ O Narrador</b><span>eu, que às vezes tropeço</span></div>
+  </div>
+
+  <div class="legenda">
+    <span class="leg">💎 tesouro (achado)</span><span class="leg">🕳️ armadilha</span><span class="leg">🚩 marco</span>
+    <span class="leg">🖋️ tropeço do narrador</span><span class="leg">🔀 encruzilhada (decisão)</span><span class="leg">🌫️ ainda no futuro</span>
+  </div>
+
+  <div class="trilha">
+
+    <div class="parada esq"><div class="marca">🎒</div><div class="card t-tesouro">
+      <div class="cap">Capítulo 0 ✅</div><h2>O Chamado</h2>
+      <p>Théo arruma a mochila, entra no Grande Arquivo e separa só dois tipos de pergaminho: os de Calmaria e os de Fúria.</p>
+      <div class="real"><b>Na vida real:</b> ambiente Python, repositório no GitHub, 3W baixado, classes 0 (normal) e 3 (severe slugging).</div>
+    </div></div>
+
+    <div class="parada dir"><div class="marca">👂</div><div class="card t-tesouro">
+      <div class="cap">Capítulo 1 ✅</div><h2>Aprendendo a ouvir a Fera</h2>
+      <p>💎 O que denuncia a Fera não é o tamanho dela, é o <b>tremor</b>. 🕳️ O "Olho do Fundo" mente: quase sempre cego, só abre perto da Fera.</p>
+      <div class="real"><b>Na vida real:</b> a oscilação (desvio-padrão) separa as classes, não o nível; o P-PDG é morto no normal (vazamento) e saiu. O "batimento de ~41 min" medido aqui seria corrigido no capítulo 4F.</div>
+    </div></div>
+
+    <div class="parada esq"><div class="marca">🧽</div><div class="card t-tesouro">
+      <div class="cap">Capítulo 2 ✅</div><h2>Limpando os pergaminhos</h2>
+      <p>Tinta apagada e páginas congeladas: Théo marca o que não dá para ler e só remenda buracos pequenos.</p>
+      <div class="real"><b>Na vida real:</b> sensor congelado (60 s ou mais) vira ausente; só lacunas de até 30 s são interpoladas; um bug da interpolação foi achado e corrigido.</div>
+    </div></div>
+
+    <div class="parada dir"><div class="marca">✂️</div><div class="card t-armadilha">
+      <div class="cap">Capítulo 3 ✅</div><h2>Cortando o tempo em pedaços</h2>
+      <p>Théo corta os pergaminhos em trechos de 30 minutos. 🕳️ Surpresa: a maior parte dos trechos de Fúria são Simulacros, ilusões de treino.</p>
+      <div class="real"><b>Na vida real:</b> janelas de 30 min, passo de 60 s; 93,6% do treino é slugging, quase tudo simulado; validação e teste só com dado real.</div>
+    </div></div>
+
+    <div class="parada esq"><div class="marca">🔥</div><div class="card t-armadilha">
+      <div class="cap">Capítulo 4A</div><h2>As 30 runas e a pista do calor</h2>
+      <p>Théo aprende 30 runas para ler cada trecho. 🕳️ Mas algumas runas só dizem <b>de onde</b> o pergaminho veio: o Covil é mais frio que a Vila-Controle. Quem lê só o calor reconhece o lugar, não a Fera.</p>
+      <div class="real"><b>Na vida real:</b> 30 features (10 estatísticas × 3 sensores); o "atalho de nível": a temperatura separa a validação com AUC 1,000, mas não o treino.</div>
+    </div></div>
+
+    <div class="parada dir"><div class="marca">🥇</div><div class="card t-armadilha">
+      <div class="cap">Capítulo 4B</div><h2>A prova fácil demais</h2>
+      <p>No primeiro duelo, os dois Théos (o de 30 runas e o de 12, que só olha o tremor) tiram nota 10. Desconfiado, o mestre percebe: a prova só tinha Vila-Controle × Covil. Dava para passar sem saber nada da Fera.</p>
+      <div class="real"><b>Na vida real:</b> dummy com F1 de 0,70; XGBoost com F1 = 1,000 nas duas versões; a validação satura porque classe = poço.</div>
+    </div></div>
+
+    <div class="parada esq"><div class="marca">⚔️</div><div class="card t-tesouro">
+      <div class="cap">Capítulo 4C</div><h2>As seis provas de verdade</h2>
+      <p>O mestre cria provas difíceis: a Fera aparecendo na Vila-Controle (um lugar novo para ela), Vilas Vizinhas nunca vistas, o futuro do Covil...</p>
+      <div class="placar">
+        <div class="lado l12">Théo das 12 runas<br><span class="big">89%</span>da Fera no lugar novo</div>
+        <div class="lado l30">Théo das 30 runas<br><span class="big">43%</span>decorou o calor</div>
+      </div>
+      <div class="real"><b>Na vida real:</b> testes 1 a 6. 💎 O modelo de oscilação generaliza; o simulado não substitui o real (os Simulacros põem o tremor no lugar errado); faltam Vilas Vizinhas no treino (alarme falso de 45% → 12% quando elas entram).</div>
+    </div></div>
+
+    <div class="parada dir"><div class="marca">🚩</div><div class="card t-marco">
+      <div class="cap">Capítulo 4D · O MARCO</div><h2>O Arquivo nunca registrou o "antes" da Fera</h2>
+      <p>Théo procura nos pergaminhos o momento em que o mar estava calmo e a Fera <b>ia</b> acordar. Não acha nenhum: todo pergaminho de Fúria começa com a Fera já acordada. Ninguém pode aprender a prever o primeiro bote sem nunca tê-lo visto.</p>
+      <p>🔀 Nova missão, em duas partes: <b>(A)</b> reconhecer a Fera depressa, muito antes das 5 h que os sábios levam para confirmar; <b>(B)</b> com a Fera acordada, prever <b>quando vem a próxima respiração</b>.</p>
+      <div class="real"><b>Na vida real:</b> 0 de 32 instâncias reais de slugging com período normal ou transitório antes do evento (as outras classes têm); decisão pelas camadas A + B; título mantido.</div>
+    </div></div>
+
+    <div class="parada esq"><div class="marca">⏱️</div><div class="card t-erro">
+      <div class="cap">Capítulo 4E · tropeço do narrador</div><h2>O relógio quebrado</h2>
+      <p>🖋️ O Narrador jurava que a Fera respirava a cada 41 minutos e chegou a chamar de "alarme falso" quem dizia o contrário. Mas o relógio dele só contava até 60. Medindo com quatro relógios diferentes, a verdade apareceu: a Fera respira a cada <b>~85 minutos</b>, e o 41 era o eco da respiração.</p>
+      <div class="real"><b>Na vida real:</b> a FFT da Fase 1 tinha teto de 60 min e pegava a harmônica; autocorrelação, FFT larga e picos dão cerca de 80 a 89 min no WELL-00014. Erro nº 17 revertido no nº 18. A janela de 30 min agora cobre ~1/3 do ciclo, então o tamanho dela vai para o DOE.</div>
+    </div></div>
+
+    <div class="parada dir"><div class="marca">🌫️</div><div class="card t-tesouro">
+      <div class="cap">Capítulo 4F</div><h2>A hora nebulosa</h2>
+      <p>A primeira hora de todo pergaminho real está coberta de névoa: nem os sábios sabem o que acontecia ali. Os "erros" do Théo das 12 runas estavam todos dentro dela; na Vila-Controle, a névoa escondia a Fera ainda acordando.</p>
+      <div class="placar">
+        <div class="lado l12">Théo das 12 runas, sem névoa<br><span class="big">100%</span>da Fera no lugar novo</div>
+        <div class="lado l30">Théo das 30 runas, sem névoa<br><span class="big">71%</span>ainda preso ao calor</div>
+      </div>
+      <div class="real"><b>Na vida real:</b> a primeira hora é a classe "Desconhecido" do 3W (Vargas et al., 2026, p. 5); foi retirada, e tudo foi refeito com o antes e o depois lado a lado. Nenhuma conclusão se inverteu.</div>
+    </div></div>
+
+    <div class="parada esq"><div class="marca">📚</div><div class="card t-tesouro">
+      <div class="cap">Capítulo 4G</div><h2>A biblioteca dos sábios do mar</h2>
+      <p>Théo lê os tratados sobre a Fera: a respiração tem 4 tempos, dois lentos e dois rápidos (enche devagar, despeja de uma vez). Por isso o tremor tem forma de dente de serra, e o eco engana os relógios.</p>
+      <div class="real"><b>Na vida real:</b> 40 referências, todas lidas pelo Docling; o ciclo tem 4 etapas (Pedersen et al., 2017; Banjara et al., 2025); o pico de pressão é um marco físico (Alameedy et al., 2025); medidas de erro de previsão (Hyndman e Koehler, 2006).</div>
+    </div></div>
+
+    <div class="parada dir"><div class="marca">🔀</div><div class="card t-encruz">
+      <div class="cap">Você está aqui · 01/12/2026</div><h2>As quatro encruzilhadas</h2>
+      <p class="item">1. Quanto tempo Théo deve olhar o mar? (janelas de 10, 30, 45 e 90 min)</p>
+      <p class="item">2. Como dividir as Vilas Vizinhas entre treino, prova e prova final? (por vila inteira)</p>
+      <p class="item">3. Que regras de treino usar para prever a próxima respiração? (hiperparâmetros da regressão)</p>
+      <p class="item">4. Théo prevê olhando só o tremor, ou também lembrando quando foi a última respiração? (B1 e B2)</p>
+      <div class="real"><b>Na vida real:</b> as 4 decisões do plano pós-tira-teima (guia 4, itens 10 a 13).</div>
+    </div></div>
+
+    <div class="parada esq"><div class="marca">🌌</div><div class="card t-futuro">
+      <div class="cap">Ainda nas brumas</div><h2>O que vem depois</h2>
+      <p class="item">🏘️ As Vilas Vizinhas entram no treino para valer.</p>
+      <p class="item">⏱️ Prever a próxima respiração (camada B), sempre contra a regra simples "um ciclo depois da última".</p>
+      <p class="item">🔍 Descobrir quanto tempo de mar basta para reconhecer a Fera (camada A, DOE).</p>
+      <p class="item">🧠 O segundo vigia, que lê o mar inteiro sem runas (LSTM).</p>
+      <p class="item">🗣️ Théo explica por que deu cada alarme (SHAP).</p>
+      <p class="item">🏁 A prova final, aberta uma única vez (teste oficial).</p>
+    </div></div>
+
+  </div>
+
+  <div class="moral">
+    <h2>📌 A moral até aqui</h2>
+    <p>Um vigia que tira 10 numa prova fácil não prova nada. Quando as provas ficaram difíceis, apareceu quem aprendeu a Fera (o tremor da pressão) e quem só decorou o lugar (o calor do Covil). E quando o próprio Arquivo mostrou que nunca registrou o "antes" da Fera, a missão mudou para o que é possível: reconhecer cedo e prever a próxima respiração.</p>
+    <p>Os tropeços (o relógio quebrado, a hora nebulosa) foram tirados a limpo com prova, e nenhum derrubou as conclusões: deixaram tudo mais nítido.</p>
+  </div>
+</div>
+</body>
+</html>

@@ -7,6 +7,8 @@ tags: [tcc, saga, overview, ludico]
 
 > **O que é isto:** um jeito rápido, criativo e **mastigado** de dar um "overview" do TCC inteiro. Cada fase do projeto vira um **capítulo** de um livro. A parte de história é pra grudar na memória; a linha **🔍 Na vida real** traduz cada capítulo pro que a gente de fato fez. Este arquivo é **incremental**: a cada trabalho nosso, a skill [saga-do-tcc](skills-pt/saga-do-tcc/SKILL.md) escreve o próximo pedaço — nunca apaga o anterior.
 
+> 🗺️ **Fluxograma lúdico da trilha inteira:** [`explicacoes/trajeto-ludico-do-tcc.html`](explicacoes/trajeto-ludico-do-tcc.html)
+
 > 📖 **Onde Théo está agora:** Capítulos **0, 1, 2 e 3 escritos** ✅ · entrando no **Capítulo 4** ✍️ · faltam os Capítulos 5 → 9 (ainda nas brumas do futuro).
 
 ---
@@ -16,7 +18,7 @@ tags: [tcc, saga, overview, ludico]
 | Na história | Na vida real |
 |---|---|
 | **Théo, o Vigia** — herói que tem o dom de **prever** (não de lutar) | O algoritmo de **prognóstico** que estamos construindo |
-| **Golfão, o Leviatã** — a Fera que **respira a cada ~41 min**; quando desperta em fúria, sacode os canos | O **severe slugging** (golfada severa) e seu período de ~41 min |
+| **Golfão, o Leviatã** — a Fera que **respira a cada ~85 min** (no Covil); quando desperta em fúria, sacode os canos | O **severe slugging** (golfada severa); período real de ~80 a 89 min no WELL-00014 (os "41 min" antigos eram o eco, corrigido em 30/11/2026) |
 | **O Abismo Azul** | O poço de petróleo **offshore** |
 | **A Plataforma** — quem Théo protege, precisa do aviso a tempo | A operação real que sofre com a golfada |
 | **O Grande Arquivo** — biblioteca de ~700 pergaminhos | O **dataset 3W** da Petrobras |
@@ -31,7 +33,7 @@ tags: [tcc, saga, overview, ludico]
 
 ## 📜 Prólogo — O Abismo e a Fera
 
-Lá no fundo do **Abismo Azul**, vive **Golfão**, um Leviatã que ninguém vê, mas todos sentem. De tempos em tempos — mais ou menos **a cada 41 minutos** — ele **respira**, e sua respiração vira uma onda que sobe pelos canos e faz a **Plataforma** tremer. Quando ele desperta de vez, é a **fúria**: a golfada severa.
+Lá no fundo do **Abismo Azul**, vive **Golfão**, um Leviatã que ninguém vê, mas todos sentem. De tempos em tempos — mais ou menos **a cada 85 minutos** (por muito tempo se achou que eram 41: era o eco da respiração) — ele **respira**, e sua respiração vira uma onda que sobe pelos canos e faz a **Plataforma** tremer. Quando ele desperta de vez, é a **fúria**: a golfada severa.
 
 Ninguém consegue matá-lo (ainda). Mas há uma esperança: se alguém aprendesse a **sentir o Leviatã antes do bote**, daria tempo de avisar a Plataforma. Esse alguém é **Théo** — um jovem Vigia cujo dom não é a espada, e sim os **olhos que enxergam o que ainda não veio**.
 
@@ -50,11 +52,11 @@ Théo arruma a mochila: forja um **diário** (o caderno onde tudo será anotado)
 ## 📖 Capítulo 1 — Aprendendo a Ouvir a Fera ✅
 
 Théo passa noites ouvindo o Abismo. Aos poucos, três verdades aparecem:
-1. O Leviatã tem **batimento**: respira num compasso de **~41 minutos**.
+1. O Leviatã tem **batimento**: respira num compasso que, na época, Théo mediu como **~41 minutos** (mais tarde, no Capítulo 4, descobriu que o relógio dele só contava até 60: o compasso real é de **~85 minutos**).
 2. O que denuncia a Fera **não é o tamanho** dela — é o **tremor**. Na Calmaria tudo é liso; na Fúria, tudo **treme**.
 3. Um dos instrumentos, o **Olho do Fundo**, é **mentiroso**: quase sempre está cego e só "acorda" quando a Fera aparece. Se Théo confiar nele, vai achar que aprendeu a Fera — quando na verdade só decorou *quando o olho abre*.
 
-> 🔍 **Na vida real:** a exploração (EDA) achou o **período de ~41 min** (FFT), mostrou que a **variabilidade (desvio-padrão)**, e não o nível, separa slugging de normal, e expôs a armadilha do **P-PDG** (vivo no slugging, morto no normal → risco de vazamento). Fase 1 concluída.
+> 🔍 **Na vida real:** a exploração (EDA) achou o **período de ~41 min** (FFT com teto de 60 min; corrigido em 30/11/2026 para ~80 a 89 min no WELL-00014, ver o tira-teima), mostrou que a **variabilidade (desvio-padrão)**, e não o nível, separa slugging de normal, e expôs a armadilha do **P-PDG** (vivo no slugging, morto no normal → risco de vazamento). Fase 1 concluída.
 
 ---
 
