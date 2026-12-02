@@ -64,7 +64,7 @@ dados = pd.concat([pd.read_parquet(PASTA_FEAT / f"features_{n}.parquet") for n i
                   ignore_index=True)  # junta numa tabela só
 slug = dados[dados["y"] == 1].reset_index(drop=True)  # só janelas de slugging
 slug["simulado"] = (slug["origem"] == "SIMULADO").astype(int)  # alvo: 1 = simulado, 0 = real
-print(f"janelas: {len(slug)} ({slug.simulado.sum()} simuladas em {slug[slug.simulado == 1].arquivo.nunique()} arquivos; "
+print(f"janelas: {len(slug)} ({slug.simulado.sum()} simuladas em {slug[slug.simulado == 1].arquivo.nunique()} arquivos; "  # mostra quantas janelas e arquivos há de cada origem
       f"{(slug.simulado == 0).sum()} reais em {slug[slug.simulado == 0].arquivo.nunique()} arquivos)")  # tamanho
 
 todas = list(dados.columns[:30])  # as 30 features

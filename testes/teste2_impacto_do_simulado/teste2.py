@@ -72,7 +72,7 @@ normais_teste = valid_orig[valid_orig["y"] == 0]  # normais do WELL-00001 reserv
 slug_real = dados[(dados["y"] == 1) & (dados["origem"] == "REAL")]  # slugging real (WELL-00014 e WELL-00001)
 slug_sim = dados[(dados["y"] == 1) & (dados["origem"] == "SIMULADO")]  # slugging simulado (OLGA)
 arquivos_reais = sorted(slug_real["arquivo"].unique())  # uma rodada por arquivo real de slugging
-print(f"rodadas: {len(arquivos_reais)} | normais treino: {len(normais_treino)} | normais teste: {len(normais_teste)} | "
+print(f"rodadas: {len(arquivos_reais)} | normais treino: {len(normais_treino)} | normais teste: {len(normais_teste)} | "  # mostra o tamanho de cada bloco de dados
       f"slug real: {len(slug_real)} | slug simulado: {len(slug_sim)}")  # tamanhos
 
 todas = list(dados.columns[:30])  # as 30 features

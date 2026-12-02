@@ -106,7 +106,7 @@ resumo["arquivos"] = tab.groupby("grupo").size()  # quantos arquivos
 print(resumo.to_string())  # mostra
 concord = (abs(tab["fft_1a180min"] - tab["picos"]) / tab["picos"] < 0.15)  # FFT larga e picos concordam (até 15%)
 print(f"FFT larga e picos concordam (±15%) em {concord.mean():.0%} dos arquivos")  # conferência
-print(f"FFT da Fase 1 abaixo de 60 min por construção; arquivos com período por picos > 60 min: "
+print(f"FFT da Fase 1 abaixo de 60 min por construção; arquivos com período por picos > 60 min: "  # mostra quantos ciclos passam de 60 min (o teto da FFT da Fase 1)
       f"{(tab['picos'] > 60).groupby(tab['grupo']).mean().round(2).to_dict()}")  # quantos ciclos são longos
 
 

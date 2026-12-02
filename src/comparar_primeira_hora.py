@@ -50,9 +50,9 @@ def add(teste, metrica, versao, valores, melhor="maior"):  # acrescenta uma linh
 # BLOCO 3 — Coletar
 # -----------------------------------------------------------------------------
 for v in (V30, V12):  # validação original (passo 2)
-    add("validação original (passo 2)", "F1 slugging", v,
+    add("validação original (passo 2)", "F1 slugging", v,  # validação original: antes e depois, para cada versão
         par(R / "xgboost_passo2.csv", "modelo", v, "f1_slugging", "xgboost_passo2_sem_primeira_hora.csv"))  # F1
-add("validação original (passo 2)", "F1 slugging", "dummy",
+add("validação original (passo 2)", "F1 slugging", "dummy",  # piso do dummy, antes e depois
     par(R / "baseline_dummy.csv", "estrategia", "most_frequent", "f1_slugging", "baseline_dummy_sem_primeira_hora.csv"))  # piso
 for v in (V30, V12):  # teste 1
     add("teste 1: poço novo", "recall", v, par(T / "teste1_poco_novo_well00001" / "resultados.csv", "modelo", v, "recall"))  # recall
@@ -61,7 +61,7 @@ for v in (V30, V12):  # teste 5
     add("teste 5: futuro do mesmo poço", "F1 slugging", v, par(T / "teste5_temporal_mesmo_poco" / "resultados.csv", "modelo", v, "f1_slugging"))  # F1
 for v in (V30, V12):  # teste 3 (média das 5 partes)
     a = pd.read_csv(T / "teste3_adivinhar_a_origem" / "resultados.csv"); d = pd.read_csv(T / "teste3_adivinhar_a_origem" / SUB / "resultados.csv")  # as duas tabelas
-    add("teste 3: adivinhar a origem", "acurácia balanceada", v,
+    add("teste 3: adivinhar a origem", "acurácia balanceada", v,  # acurácia balanceada média das 5 partes, antes e depois
         (a[a.modelo == v].acuracia_balanceada.mean(), d[d.modelo == v].acuracia_balanceada.mean()), "menor = origem menos reconhecível")  # média
 for v in (V30, V12):  # teste 2: rodada do WELL-00001, pipelines P1 e P4
     a = pd.read_csv(T / "teste2_impacto_do_simulado" / "resultados_por_rodada.csv"); d = pd.read_csv(T / "teste2_impacto_do_simulado" / SUB / "resultados_por_rodada.csv")  # tabelas

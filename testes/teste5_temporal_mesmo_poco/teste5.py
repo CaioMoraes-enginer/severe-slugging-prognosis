@@ -83,7 +83,7 @@ simulado = dados[dados["origem"] == "SIMULADO"]  # simulado: sempre treino
 treino = pd.concat([reais[reais["arquivo"].map(destino) == "treino"], simulado], ignore_index=True)  # treino temporal
 teste = reais[reais["arquivo"].map(destino) == "teste"].reset_index(drop=True)  # teste: o futuro dos mesmos poços
 assert set(treino["arquivo"]).isdisjoint(set(teste["arquivo"]))  # nenhum arquivo dos dois lados
-print(f"treino: {len(treino)} janelas | teste: {len(teste)} janelas "
+print(f"treino: {len(treino)} janelas | teste: {len(teste)} janelas "  # mostra o tamanho do treino (passado) e do teste (futuro)
       f"({(teste.y == 0).sum()} normais, {(teste.y == 1).sum()} slugging)")  # tamanhos
 
 
