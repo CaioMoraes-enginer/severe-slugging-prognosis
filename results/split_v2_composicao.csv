@@ -1,0 +1,13 @@
+conjunto,poco,origem,classe,janelas
+train,SIMULATED,SIMULADO,slugging,66684
+train,WELL-00001,REAL,normal,4089
+train,WELL-00001,REAL,slugging,270
+train,WELL-00005,REAL,normal,9087
+train,WELL-00006,REAL,normal,6444
+train,WELL-00014,REAL,slugging,5660
+val,WELL-00001,REAL,normal,1114
+val,WELL-00004,REAL,normal,1071
+val,WELL-00014,REAL,slugging,1291
+test,WELL-00001,REAL,normal,1354
+test,WELL-00007,REAL,normal,180
+test,WELL-00014,REAL,slugging,1045

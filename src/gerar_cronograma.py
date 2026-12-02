@@ -85,7 +85,7 @@ PHASES = [
             ("Camada B, passo 0a: referência de erro de previsão (Hyndman e Koehler, 2006) lida e fichada", "done"),
             ("Camada B, passo 0b: física do ciclo fichada pelo Docling (Pedersen 2017; Banjara 2025; Alameedy 2025; De Maman 2024; Casolo 2022; Xu 2023; Chen 2025): 40 referências", "done"),
             ("Plano pós-tira-teima: janela com método, desenho da camada B e poços extras (docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md)", "done"),
-            ("Poços normais extras no pipeline oficial: novo split (decisão do Caio sobre a divisão) e refazer dummy e XGBoost", "todo"),
+            ("Poços normais extras no pipeline oficial: split v2 por poço inteiro (src/split_v2_pocos_extras.py); dummy e XGBoost refeitos: validação AINDA no teto (1,000 × 0,999)", "done"),
             ("Tira-teima do período: 41 min era harmônica; WELL-00014 ≈ 80 a 89 min (src/analise_periodo_ciclos.py)", "done"),
             ("Camada B, passo 1: montar o alvo (minutos até o próximo pico) com a detecção de picos validada pela autocorrelação", "todo"),
             ("Camada B, passo 2: XGBoost × regra simples (um período depois do último pico), por arquivo", "todo"),
@@ -148,7 +148,7 @@ PHASES = [
 ]
 
 FOCO_ATUAL = "Fase 4 EM ANDAMENTO, depois do 🚩 MARCO de 30/11: o 3W só permite reconhecer o slugging em andamento (classe 3 sem o antes), então o TCC passa a ter duas camadas: A (detecção precoce com 30 min × 5 h dos especialistas) e B (prognóstico: minutos até o próximo pico). Próximo: camada B com o XGBoost. Testes de generalização 1 a 6 feitos (o modelo de 12 features é o mais equilibrado)."
-META_IMEDIATA = "Decisões do Caio no plano pós-tira-teima (níveis da janela; divisão dos poços extras; hiperparâmetros e variantes da camada B). Depois: novo split com os poços normais extras e camada B passos 1 e 2 (alvo; XGBoost × regra periódica simples, MAE e MAE relativo)."
+META_IMEDIATA = "Decidir com o Caio o que fazer com o teto que continua no split v2 (o slugging da validação é sempre o WELL-00014); ler o suplementar do Grinsztajn (hiperparâmetros da regressão); depois, camada B passos 1 e 2 (B1 e B2)."
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -202,7 +202,7 @@ ONDE_ESTAMOS = {
         "Limitação de validade externa: praticamente um único poço real com slugging.",
         "🚩 Resolvido pelo marco: não há início de slugging nos arquivos; o prognóstico passa a ser o próximo pico (camada B).",
         "Daqui para frente, os experimentos usam as tabelas *_sem1h (primeira hora Desconhecida retirada; decisão do Caio, 30/11).",
-        "Decisões do Caio (plano pós-tira-teima): níveis da janela (recomendação 10, 30, 45 e 90 min); divisão dos poços extras (recomendação por poço inteiro); hiperparâmetros da regressão na camada B; variantes B1 e B2.",
+        "Decididos em 01/12: janela 10, 30, 45 e 90 min; poços extras por poço inteiro; hiperparâmetros da regressão com referência (Grinsztajn, suplementar); camada B com B1 e B2. Em aberto: o teto da validação, que continua no split v2.",
         "Poços normais extras ENTRAM no pipeline oficial (decisão do Caio, 30/11): plano em docs/dossie-metodologico/fase-4-plano-pos-tira-teima.md.",
         "Calibração do limiar (ainda não feita; opcional, depois); onde aplicar o bootstrap; métricas por arquivo. Versão com 6 features descartada (Caio, 30/11).",
 

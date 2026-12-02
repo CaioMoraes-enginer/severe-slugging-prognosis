@@ -41,6 +41,13 @@ if SEM1H:  # usa as tabelas filtradas por src/filtrar_primeira_hora.py
     PASTA_FEAT = PASTA_FEAT.with_name(PASTA_FEAT.name + "_sem1h")  # features sem as janelas da primeira hora
     SAIDA_CSV = SAIDA_CSV.with_name("xgboost_passo2_sem_primeira_hora.csv")  # resultado com outro nome
 
+# --- Variante "split v2": poços normais extras por poço inteiro, sem a 1ª hora (decisão de 01/12/2026) ---
+SPLITV2 = "--split-v2" in sys.argv  # True quando rodado com --split-v2
+if SPLITV2:  # usa as tabelas de src/split_v2_pocos_extras.py
+    PASTA_FEAT = PASTA_FEAT.with_name("features_L1800_s60_30feat_v2")  # treino, validação e teste com os poços extras
+    SAIDA_CSV = SAIDA_CSV.with_name("xgboost_passo2_split_v2.csv")  # resultado com outro nome
+
+
 
 # -----------------------------------------------------------------------------
 # BLOCO 2 — Carregar treino e validação

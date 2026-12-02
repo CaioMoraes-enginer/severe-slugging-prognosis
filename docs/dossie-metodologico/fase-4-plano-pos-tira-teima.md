@@ -112,3 +112,28 @@ Os poços com os 3 sensores: **WELL-00004, 00005, 00006 e 00007**, com 16.782 ja
 2. **Divisão dos poços normais extras:** recomendação por poço inteiro (opção a), e qual poço vai para cada conjunto.
 3. **Camada B, hiperparâmetros da regressão:** valores de fábrica declarados, ou buscar uma referência.
 4. **Camada B, variantes:** rodar B1 e B2 (recomendação) ou só uma.
+
+---
+
+## 6. Decisões do Caio (01/12/2026) e primeiro resultado
+
+| Decisão | Escolha |
+|---|---|
+| 1. Níveis da janela | **10, 30, 45 e 90 min** |
+| 2. Poços extras | **Por poço inteiro**: treino WELL-00005 e 00006, validação WELL-00004, teste WELL-00007 |
+| 3. Hiperparâmetros da regressão | **Buscar referência**: suplementar do Grinsztajn et al. (2022), baixado da NeurIPS |
+| 4. Variantes da camada B | **B1 e B2** |
+
+**Novo split** (`src/split_v2_pocos_extras.py`, composição em `results/split_v2_composicao.csv`):
+
+| Conjunto | Normais | Slugging |
+|---|---|---|
+| Treino | WELL-00001 4.089 + WELL-00005 9.087 + WELL-00006 6.444 | 66.684 simuladas + 5.660 do WELL-00014 + 270 do WELL-00001 |
+| Validação | WELL-00001 1.114 + **WELL-00004 1.071** | 1.291 do WELL-00014 |
+| Teste (reservado) | WELL-00001 1.354 + WELL-00007 180 | 1.045 do WELL-00014 |
+
+**Resultado na nova validação** (`results/xgboost_passo2_split_v2.csv`, `results/baseline_dummy_split_v2.csv`):
+- O dummy tira F1 de slugging 0,542, e o piso da PR-AUC é 0,371.
+- O XGBoost de 30 features tira F1 **1,000**, e o de 12 tira **0,999** (2 alarmes falsos).
+- **O teto continua**, ao contrário do que o plano esperava. O lado de slugging da validação ainda é o WELL-00014, o mesmo poço do treino. O WELL-00004 é um normal fácil (no teste 4, nenhum modelo deu alarme falso nele).
+- Conclusão: o teto vem do slugging de um poço só. O único slugging real de outro poço é o arquivo do WELL-00001, e é o teste 1 que mede esse caso.
