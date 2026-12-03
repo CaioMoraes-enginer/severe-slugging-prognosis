@@ -169,3 +169,44 @@ Os poços com os 3 sensores: **WELL-00004, 00005, 00006 e 00007**, com 16.782 ja
 - `desempate_separacao_perfeita_limiar.png`.
 
 **Próximo:** camada B, passo 1 (o alvo: minutos até o próximo pico).
+
+## 8. Camada B, passo 1: o alvo (02/12/2026)
+
+**Como foi feito** (`src/camada_b_alvo.py`; figuras por `src/figura_camada_b_alvo.py`):
+1. P-TPT a 1 Hz dos 106 arquivos de slugging limpos, com os buracos curtos interpolados.
+2. Período de cada arquivo pela autocorrelação calculada pela FFT. Nos 6 simulados sem pico na autocorrelação, entra o período do AMPD.
+3. **D1** (`find_peaks`, Virtanen et al., 2020): média móvel de 60 s, distância mínima de 50% do período e proeminência de 30% da amplitude (percentis 5 a 95).
+4. **D2** (AMPD, Scholkmann et al., 2012): sem parâmetros, rodando num sinal resumido a 1 ponto a cada 30 s.
+5. **Conferência:**
+   - período pelos picos × autocorrelação (± 15%);
+   - concordância D1 × D2 (picos a menos de 15% do período um do outro);
+   - grade de 45 combinações: suavização de 30, 60 e 120 s; distância de 30%, 50% e 70%; proeminência de 10% a 50%.
+6. **Alvo:** minutos do fim da janela até o próximo pico do D1 (tabelas sem a 1ª hora).
+7. **Confirmação sem futuro:** um pico só vale depois que a pressão cai 30% da amplitude abaixo dele. A regra simples e a variante B2 só usam picos confirmados.
+
+**Resultados:**
+
+| Grupo (mediana por arquivo) | Autocorrelação | Picos D1 | Concordância D1 × D2 | CV do período | Atraso até confirmar |
+|---|---|---|---|---|---|
+| WELL-00014 (31) | 79,7 min | 80,6 min | 1,00 | 4% | 13 min |
+| WELL-00001 (1) | 55,6 min | 49,7 min | 0,91 | 16% | 10 min |
+| Simulado (74) | 54,4 min | 54,2 min | 0,99 | 1% | 10 min |
+
+- **Parâmetros:** a fração de arquivos com concordância ≥ 0,9 fica entre 68% e 73% em quase toda a grade. Os parâmetros quase não importam.
+- **Alvo:** 67.580 janelas com alvo. No real, mediana de 32 min (máximo de 99); no simulado, mediana de 19 min, com cauda até 526.
+- **Regra simples:** erra cerca de 14 min quando o período muda de um ciclo para o outro.
+- **Detecção duvidosa:** 15 arquivos.
+  - 12 simulados com "corcova": quebram o limite do AMPD de a maior frequência não passar de 4 vezes a menor (Scholkmann et al., 2012, p. 590).
+  - 3 do WELL-00014, com poucos picos.
+  - Nenhum está no teste.
+
+**Decisões em aberto** (guia 4, itens 14 e 15):
+- Parâmetros do D1. Recomendação: manter.
+- Arquivos duvidosos. Recomendação: consenso por pico (d), com todos os arquivos (a) rodado à parte como checagem.
+- Base: Frénay e Verleysen (2014), p. 849 a 856 e 862, usados por analogia, porque o artigo é de classificação.
+
+**Figuras:**
+- `camada_b_picos_sobre_sinal.png`;
+- `camada_b_alvo_dente_de_serra.png`;
+- `camada_b_conferencia_detectores.png`;
+- `camada_b_distribuicao_alvo.png`.

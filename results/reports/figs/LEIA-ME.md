@@ -1,11 +1,15 @@
 # Figuras do TCC
 
-Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `rotulo_` (rótulos do 3W), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `atalho_` (pista errada: nível × oscilação), `marco_` (marco da mudança de rota), `desempate_` (regra de desempate 30 × 12), `ilustracao_` (desenhos), `logo_`.
+Nomes por tema: `dados_` (amostra), `qualidade_` (faltantes e travamentos), `assinatura_` (oscilação), `ritmo_` (período), `rotulo_` (rótulos do 3W), `origem_` (real x simulado), `sensores_` (relação entre sensores), `metodo_` (esquemas do método), `atalho_` (pista errada: nível × oscilação), `marco_` (marco da mudança de rota), `desempate_` (regra de desempate 30 × 12), `camada_b_` (camada B: picos e alvo), `ilustracao_` (desenhos), `logo_`.
 
 Renomeadas em 30/11/2026. Regra das figuras (Caio, 02/12/2026): nome com o prefixo do tema e o conteúdo; cada figura mostra UMA ideia e, quando apoia uma decisão, o título já diz a decisão. O roteiro do texto (`00_GUIAS_DO_TCC/3_roteiro_do_texto.html`) indica onde cada uma entra.
 
 | Arquivo | O que mostra | Nome antigo |
 |---|---|---|
+| `camada_b_picos_sobre_sinal.png` | Camada B, passo 1: picos da P-TPT pelo D1 (find_peaks) e pelo D2 (AMPD) em 4 arquivos típicos (WELL-00014 regular, WELL-00001, simulado regular, simulado irregular com 'corcova'). Gerada por `src/figura_camada_b_alvo.py` (02/12/2026) | `(nova)` |
+| `camada_b_alvo_dente_de_serra.png` | O alvo (minutos até o próximo pico) ao longo de um arquivo do WELL-00014 e a regra periódica simples, que só usa picos confirmados. Gerada por `src/figura_camada_b_alvo.py` (02/12/2026) | `(nova)` |
+| `camada_b_conferencia_detectores.png` | Conferência dos picos: (a) período pelos picos × autocorrelação; (b) concordância D1 × D2; (c) grade de sensibilidade do D1 (a proposta do plano marcada). Gerada por `src/figura_camada_b_alvo.py` (02/12/2026) | `(nova)` |
+| `camada_b_distribuicao_alvo.png` | O alvo no real e no simulado, e a regularidade de cada arquivo, com os 15 arquivos de detecção duvidosa em cinza (decisão 15 em aberto). Gerada por `src/figura_camada_b_alvo.py` (02/12/2026) | `(nova)` |
 | `desempate_regra_um_erro_padrao.png` | 🏁 Decisão de 02/12: (a) F1 ± 1 erro-padrão e a faixa de empate da regra (Hastie et al., 2009, p. 244), o 12 fica fora; (b) as 1.000 rodadas; (c) a diferença e o IC de 95%. Gerada por `src/figura_desempate.py` (02/12/2026) | `(nova)` |
 | `desempate_separacao_perfeita_limiar.png` | Achado: o modelo de 12 separa as classes sempre (PR-AUC = 1); os erros vêm do limiar 0,5 (ajuste completo × pior rodada). Gerada por `src/figura_desempate.py` (02/12/2026) | `(nova)` |
 | `desempate_bootstrap_1000_rodadas.png` | Saída direta do bootstrap: F1 por rodada e diferença 30 − 12. Gerada por `src/bootstrap_desempate.py` (02/12/2026) | `bootstrap_desempate.png` |

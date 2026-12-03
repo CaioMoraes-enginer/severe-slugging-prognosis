@@ -431,3 +431,109 @@ def parte9_html():  # Parte 9: o desempate 30 × 12 pelo bootstrap de 1.000 roda
   {_ref("Saito e Rehmsmeier (2015), p. 1 e 7; results/bootstrap_desempate_rodadas.csv.")}
 </div>
 """
+
+
+def parte10_html():  # Parte 10: camada B, passo 1, o alvo (minutos até o próximo pico) (02/12/2026)
+    import base64  # para embutir as figuras
+    from pathlib import Path  # caminhos
+    raiz = Path(__file__).resolve().parents[1]  # raiz do repositório
+
+    def _img(rel):  # figura em base64
+        f = raiz / rel  # caminho
+        if not f.exists():  # ainda não gerada
+            return f"<p><i>figura não encontrada: {rel}</i></p>"  # aviso
+        return f'<img src="data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}" style="width:100%;border-radius:8px">'  # imagem
+
+    return f"""
+<div class="card" style="background:linear-gradient(135deg,#264653,#457b9d);color:#fff">
+  <h2 style="color:#fff;border-left-color:#fff">📍 PARTE 10: Camada B, passo 1: os picos da P-TPT e o alvo · 02/12/2026</h2>
+  <p style="opacity:.95;margin:0">Como o alvo da camada B foi montado, como foi conferido, o que a bibliografia diz e as duas decisões em aberto. Acrescentada sem alterar as Partes 1 a 9. Scripts: <code>src/camada_b_alvo.py</code> e <code>src/figura_camada_b_alvo.py</code>.</p>
+</div>
+
+<div class="card">
+  <h2>P10.1: O que é o alvo e por que o pico</h2>
+  <ul>
+    <li><b>Alvo:</b> para cada janela de 30 min de slugging, os <b>minutos entre o fim da janela e o próximo pico de pressão da P-TPT</b>.</li>
+    <li><b>Por que o pico:</b> ele marca o fim do acúmulo de líquido no riser, logo antes do blowout (Pedersen et al., 2017, p. 271 e 272; Alameedy et al., 2025, p. 82). Na formação da golfada, a pressão do gás chega ao máximo quando o líquido enche o riser (Casolo, 2022, p. 2). Prever o pico é prever a golfada.</li>
+    <li><b>Dados:</b> os 106 arquivos de slugging limpos da Fase 2 (32 reais e 74 simulados). As janelas usadas são as das tabelas sem a primeira hora Desconhecida (Vargas et al., 2026, p. 5).</li>
+  </ul>
+  {_kids("É como prever quando a panela de pressão vai apitar. O apito é o pico. Olhando só os últimos 30 minutos do barulho, quantos minutos faltam para o próximo apito?")}
+</div>
+
+<div class="card">
+  <h2>P10.2: Como foi rodado (metodologia, passo a passo)</h2>
+  <ol>
+    <li><b>Preparar o sinal:</b> P-TPT a 1 Hz, com os buracos curtos preenchidos por interpolação.</li>
+    <li><b>Período de cada arquivo:</b> pela autocorrelação, calculada pela FFT (o mesmo método do tira-teima da Parte 7). Em 6 simulados a autocorrelação não teve pico claro, e nesses casos foi usado o período do D2.</li>
+    <li><b>Detector D1</b> (<code>find_peaks</code> do SciPy, Virtanen et al., 2020, p. 263): média móvel de 60 s; distância mínima entre picos de 50% do período do arquivo; proeminência mínima de 30% da amplitude (percentil 95 menos percentil 5).</li>
+    <li><b>Detector D2</b> (AMPD, Scholkmann et al., 2012, p. 589 e 590): não tem parâmetro nenhum. Tira a tendência linear, procura máximos em todas as escalas e fica com os pontos que são máximo em todas elas. Aqui ele roda num sinal resumido a um ponto a cada 30 s, porque a matriz dele cresce com o quadrado do tamanho do sinal.</li>
+    <li><b>Conferência:</b> período pelos picos × período pela autocorrelação (tolerância de 15%), e concordância D1 × D2: dois picos são o mesmo quando ficam a menos de 15% do período um do outro.</li>
+    <li><b>Grade de sensibilidade do D1:</b> suavização de 30, 60 e 120 s × distância de 30%, 50% e 70% × proeminência de 10% a 50%. São 45 combinações, todas medidas nos 106 arquivos.</li>
+    <li><b>Alvo:</b> próximo pico do D1 depois do fim da janela, menos o fim da janela, em minutos. Janelas sem pico depois delas no mesmo arquivo ficam sem alvo.</li>
+    <li><b>Sem olhar o futuro:</b> um pico só é <b>confirmado</b> quando a pressão já caiu 30% da amplitude abaixo dele. A regra simples e a variante B2 só usam picos confirmados até o fim da janela.</li>
+    <li><b>Regra periódica simples (o piso):</b> último pico confirmado mais o último período confirmado, somando períodos até passar do fim da janela. É o ingênuo sazonal de Hyndman e Koehler (2006, p. 684).</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>P10.3: Os picos se conferem por três caminhos</h2>
+  <table class="tbl"><tr><th>Grupo (mediana por arquivo)</th><th>Período, autocorrelação</th><th>Período, picos D1</th><th>Concordância D1 × D2</th><th>Variação do período (CV)</th><th>Atraso até confirmar</th></tr>
+  <tr><td>WELL-00014 (31 arquivos)</td><td>79,7 min</td><td>80,6 min</td><td>1,00</td><td>4%</td><td>13 min</td></tr>
+  <tr><td>WELL-00001 (1 arquivo)</td><td>55,6 min</td><td>49,7 min</td><td>0,91</td><td>16%</td><td>10 min</td></tr>
+  <tr><td>Simulado (74 arquivos)</td><td>54,4 min</td><td>54,2 min</td><td>0,99</td><td>1%</td><td>10 min</td></tr></table>
+  {_img("results/reports/figs/camada_b_picos_sobre_sinal.png")}
+  {_img("results/reports/figs/camada_b_conferencia_detectores.png")}
+  <ul>
+    <li><b>A grade mostra que os parâmetros quase não importam:</b> a fração de arquivos com concordância de pelo menos 0,9 fica entre 68% e 73% em quase toda a grade. O que causa discordância é o arquivo, não o ajuste.</li>
+    <li>9 dos 106 arquivos ficam com o período fora de ± 15% da autocorrelação; só 1 deles é real.</li>
+  </ul>
+  {_ref("Scholkmann et al. (2012), p. 589 e 590; Virtanen et al. (2020), p. 263; results/camada_b_picos_por_arquivo.csv; results/camada_b_sensibilidade.csv.")}
+</div>
+
+<div class="card">
+  <h2>P10.4: O alvo em dente de serra</h2>
+  {_img("results/reports/figs/camada_b_alvo_dente_de_serra.png")}
+  <ul>
+    <li>São 74.950 janelas de slugging, e <b>67.580 delas têm alvo</b> (61.115 simuladas e 6.465 reais).</li>
+    <li>No real, a mediana do alvo é de 32 min e o máximo, de 99 min. No simulado, a mediana é de 19 min, com cauda até 526 min.</li>
+    <li><b>A regra simples erra cerca de 14 min quando o período muda</b> de um ciclo para o outro. Antes do segundo pico confirmado, ela nem tem período para usar.</li>
+  </ul>
+  {_kids("O alvo é um relógio de contagem regressiva: desce até zero no apito e recomeça. O desafio é adivinhar onde o relógio está olhando só o barulho recente.")}
+</div>
+
+<div class="card">
+  <h2>P10.5: Os arquivos irregulares e o que a bibliografia diz</h2>
+  {_img("results/reports/figs/camada_b_distribuicao_alvo.png")}
+  <ul>
+    <li><b>15 arquivos têm detecção duvidosa</b> (concordância abaixo de 0,8 ou período fora de ± 15%).
+      <ul>
+        <li>12 são simulados com uma "corcova" entre os ciclos grandes: o AMPD conta a corcova como pico, e o D1 não. Scholkmann et al. (2012, p. 590) avisam que o AMPD só funciona bem se a maior frequência não passar de 4 vezes a menor, e a corcova quebra essa condição.</li>
+        <li>3 são do WELL-00014, com só 3 ou 4 picos cada (efeito de borda).</li>
+        <li>Nenhum é do teste.</li>
+      </ul></li>
+    <li><b>Pico errado gera alvo errado, que é ruído no rótulo.</b> Frénay e Verleysen (2014) tratam de classificação, então aqui a leitura é por analogia:
+      <ul>
+        <li>boosting de árvores é sensível a rótulo errado (p. 849 e 851 a 853);</li>
+        <li>rótulo errado na avaliação engana o erro medido (p. 850 e 862);</li>
+        <li>filtrar pela concordância de vários métodos, com voto por consenso, é conservador (p. 854 e 855);</li>
+        <li>tirar os suspeitos funciona melhor que corrigir, mas limpar demais também piora (p. 856).</li>
+      </ul></li>
+    <li><b>O parâmetro do D1 não tem artigo próprio:</b> o artigo do SciPy não define a proeminência nem a distância mínima. A justificativa é a grade de sensibilidade mais a concordância com o AMPD, que não tem parâmetros. Scholkmann et al. (2012, p. 589) apontam justamente a escolha de parâmetros como o ponto fraco dos detectores gerais.</li>
+  </ul>
+  <table class="tbl"><tr><th>Janelas com alvo</th><th>(a) e (c) todas</th><th>(b) sem os 15 arquivos</th><th>(d) consenso por pico</th></tr>
+  <tr><td>Simulado, treino</td><td>61.115</td><td>51.694</td><td>58.897</td></tr>
+  <tr><td>Real, treino</td><td>4.685</td><td>4.255</td><td>4.359</td></tr>
+  <tr><td>Real, validação</td><td>1.052</td><td>876</td><td>899</td></tr>
+  <tr><td>Real, teste</td><td>728</td><td>728</td><td>728</td></tr></table>
+  {_ref("Scholkmann et al. (2012), p. 589, 590, 597 a 599; Frénay e Verleysen (2014), p. 845, 848 a 856, 862 e 863; Virtanen et al. (2020), p. 263.")}
+</div>
+
+<div class="card">
+  <h2>P10.6: Decisões em aberto (do Caio)</h2>
+  <ol>
+    <li><b>Parâmetros do D1.</b> Recomendação: manter a proposta do plano (60 s, 50% e 30%), justificando pela grade e pela concordância com o AMPD.</li>
+    <li><b>Arquivos irregulares.</b> As opções são: (a) manter tudo; (b) tirar os 15 arquivos; (c) manter tudo e reportar as métricas separadas; (d) tirar só as janelas cujo próximo pico os dois detectores não confirmam. Recomendação: <b>(d)</b> no treino e na avaliação, mais a (a) rodada à parte como checagem de sensibilidade.</li>
+  </ol>
+  {_conc("O alvo existe, se confere por três caminhos e está pronto para a regressão. O WELL-00014 tem ciclo muito regular (4%), então a regra simples deve ser difícil de bater: isso também será resultado.")}
+</div>
+"""

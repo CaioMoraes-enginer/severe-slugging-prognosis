@@ -124,6 +124,14 @@ ROTEIRO = [
       ("escrito", "SHAP: contribuição de cada variável para cada previsão.", ["Lundberg2017"], "Lundberg2017, p. 1."),
       ("escrever", "Kernel SHAP (qualquer modelo) e Deep SHAP (redes neurais): o que permite explicar o XGBoost e a LSTM.", ["Lundberg2017"], "Lundberg2017, p. 5."),
     ]},
+    {"sec": "2.9 Detecção de picos e ruído no alvo (camada B)", "pars": [
+      ("escrever", "O pico de pressão como marco físico do ciclo: fim do acúmulo de líquido, logo antes do blowout; por que prever o próximo pico é prever a golfada.",
+       ["Pedersen2017SlugReview", "Alameedy2025SlugReview", "Casolo2022Topological"], "Pedersen2017SlugReview, p. 271 e 272 (4 etapas); Alameedy2025SlugReview, p. 82; Casolo2022Topological, p. 2 (pressão máxima quando o líquido enche o riser)."),
+      ("escrever", "Detectores de picos: os gerais dependem de parâmetros escolhidos pelo usuário (janela, limiar, proeminência); o AMPD não tem parâmetros e foi feito para sinais periódicos e quase periódicos com ruído, com o limite de a maior frequência não passar de 4 vezes a menor.",
+       ["Scholkmann2012AMPD", "Virtanen2020SciPy"], "Scholkmann2012AMPD, p. 589 (o problema dos parâmetros), p. 589 e 590 (algoritmo e limite de 4 vezes), p. 597 e 598 (pico pequeno perdido), p. 599 (comparar com outros detectores como trabalho futuro). Virtanen2020SciPy, p. 263, só como citação do software (find_peaks). Método com nome usado no TCC: explicar aqui."),
+      ("escrever", "Ruído no rótulo: o que acontece quando o alvo de treino está errado (pior que ruído nas variáveis; boosting de árvores é sensível); os três caminhos (modelos robustos, filtragem, modelos tolerantes); filtro por consenso de vários métodos; o erro medido fica enviesado se a avaliação também tem alvo errado.",
+       ["Frenay2014LabelNoise"], "Frenay2014LabelNoise, p. 845, 848, 849, 850, 851 a 856, 862 e 863. Declarar que o artigo é de classificação e que o uso no TCC é por analogia (alvo numérico)."),
+    ]},
   ]},
   {"cap": "3. Metodologia", "secoes": [
     {"sec": "3.1 Ambiente e base de dados", "pars": [
@@ -175,6 +183,16 @@ ROTEIRO = [
       ("escrever", "Opções descartadas e por quê: prever o início do slugging a partir de outros eventos (hidrato ou instabilidade), porque o 3W não rotula essa passagem; trocar a palavra do título, porque a camada B mantém o prognóstico.",
        ["Vargas2019Dataset", "Marins2021RF"], "Vargas2019Dataset, p. 4 (instabilidade pode evoluir para severe slugging); Marins2021RF, p. 8 (hidrato confundido com slugging)."),
     ]},
+    {"sec": "3.10 Camada B: o alvo (minutos até o próximo pico)", "pars": [
+      ("escrever", "Sinal e período: P-TPT a 1 Hz dos 106 arquivos de slugging limpos (32 reais, 74 simulados); período de cada arquivo pela autocorrelação calculada pela FFT (o do AMPD quando a autocorrelação não tem pico, em 6 simulados).",
+       ["Virtanen2020SciPy", "Vargas2026Dataset2"], "src/camada_b_alvo.py, blocos 2 e 3; janelas sem a primeira hora Desconhecida (Vargas2026Dataset2, p. 5)."),
+      ("escrever", "Dois detectores independentes: D1 (find_peaks; média móvel de 60 s, distância mínima de 50% do período, proeminência de 30% da amplitude entre os percentis 5 e 95) e D2 (AMPD, sem parâmetros, em sinal resumido a 1 ponto a cada 30 s). Conferência: período pelos picos × autocorrelação (± 15%) e concordância D1 × D2 (picos a menos de 15% do período); grade de 45 combinações dos parâmetros do D1.",
+       ["Scholkmann2012AMPD", "Virtanen2020SciPy"], "Os valores do D1 não têm artigo próprio: justificar pela grade (results/camada_b_sensibilidade.csv) e pela concordância com o AMPD. Decisão em aberto 14 do guia 4."),
+      ("escrever", "O alvo e a causalidade: alvo = minutos do fim da janela até o próximo pico do D1; um pico só é confirmado quando a pressão cai 30% da amplitude abaixo dele (de 10 a 13 min depois), e a regra simples e a variante B2 só usam picos confirmados até o fim da janela.",
+       ["Hyndman2006Forecast", "Kapoor2023Leakage"], "Regra periódica simples = último pico confirmado + último período (ingênuo sazonal, Hyndman2006Forecast, p. 684); sem futuro nas entradas (Kapoor2023Leakage)."),
+      ("aguarda", "Tratamento dos arquivos com detecção duvidosa (15 arquivos: 12 simulados com 'corcova' e 3 do WELL-00014 com poucos picos): opção escolhida pelo Caio entre (a) manter, (b) tirar os arquivos, (c) reportar separado e (d) consenso por pico.",
+       ["Frenay2014LabelNoise", "Scholkmann2012AMPD"], "Decisão em aberto 15 do guia 4; recomendação (d) + (a) como checagem; Frenay2014LabelNoise, p. 849 a 856 e 862."),
+    ]},
   ]},
   {"cap": "4. Resultados e discussão", "secoes": [
     {"sec": "4.1 Caracterização", "pars": [
@@ -220,6 +238,8 @@ ROTEIRO = [
        ["Vargas2019Dataset", "MontgomeryRunger2021", "LujanMoreno2018DOE", "Xu2023SignalSelection", "Casolo2022Topological", "Turan2021Classification"], "Níveis propostos 10, 30, 45 e 90 min (frações e múltiplos do período): Xu2023SignalSelection, p. 8 e 15; Casolo2022Topological, p. 6; Turan2021Classification, p. 4; Vargas2019Dataset, Tabela 1, p. 4. Plano: dossiê fase-4-plano-pos-tira-teima.md, seção 1."),
     ]},
     {"sec": "4.9 Camada B: prognóstico do próximo pico", "pars": [
+      ("escrever", "Passo 1, o alvo: os picos se conferem (WELL-00014: período 80,6 min pelos picos × 79,7 pela autocorrelação, concordância D1 × D2 de 1,00, ciclo com variação de 4%); os parâmetros do D1 quase não importam (68% a 73% dos arquivos com concordância ≥ 0,9 em quase toda a grade); 67.580 janelas com alvo (mediana de 32 min no real, máximo de 99); a regra simples erra cerca de 14 min quando o período muda; 15 arquivos com detecção duvidosa, nenhum no teste.",
+       ["Scholkmann2012AMPD", "Frenay2014LabelNoise", "Hyndman2006Forecast"], "Relatório de discussões, Parte 10; results/camada_b_picos_por_arquivo.csv; results/camada_b_sensibilidade.csv."),
       ("aguarda", "Minutos até o próximo pico: XGBoost contra a regra simples (um período depois do último pico), por arquivo, real e simulado.",
        ["Pedersen2017SlugReview", "Banjara2025SevereSlug", "Alameedy2025SlugReview", "Hyndman2006Forecast", "Vargas2019Dataset"], "Desenho: dossiê fase-4-plano-pos-tira-teima.md, seção 2 (alvo, regra periódica simples, B1 e B2, MAE e MAE relativo: Hyndman2006Forecast, p. 684 e 687)."),
     ]},
@@ -252,6 +272,12 @@ FIGURAS = {
     "A assinatura (desvio-padrão": ["assinatura_desvio_ptpt_pmonckp_cic.png", "ritmo_periodo_dominante_cic.png", "ritmo_espectro_frequencia.png", "ritmo_autocorrelacao.png", "origem_periodo_real_vs_simulado.png (opcional: real x simulado)"],
     "Disponibilidade das variáveis": ["qualidade_buracos_nan_29_variaveis.png", "qualidade_congelados_29_variaveis.png", "qualidade_selecao_variaveis_benchmark.png"],
     "Atalho de nível: na validação": ["atalho_auc_nivel_vs_oscilacao.png"],
+    "O pico de pressão como marco": ["camada_b_picos_sobre_sinal.png (painel do WELL-00014)"],
+    "Detectores de picos: os gerais": ["camada_b_picos_sobre_sinal.png (último painel: onde o AMPD e o find_peaks discordam)"],
+    "Dois detectores independentes": ["camada_b_conferencia_detectores.png"],
+    "O alvo e a causalidade": ["camada_b_alvo_dente_de_serra.png"],
+    "Tratamento dos arquivos com detecção": ["camada_b_distribuicao_alvo.png"],
+    "Passo 1, o alvo": ["camada_b_picos_sobre_sinal.png", "camada_b_conferencia_detectores.png", "camada_b_alvo_dente_de_serra.png", "camada_b_distribuicao_alvo.png"],
     "Bootstrap: sortear de novo": ["metodo_bootstrap_por_grupo.png (esquema com uma rodada real)"],
     "Regra de desempate fixada antes": ["metodo_bootstrap_por_grupo.png"],
     "Desempate 30 × 12": ["desempate_regra_um_erro_padrao.png (a decisão)", "desempate_separacao_perfeita_limiar.png (o achado do limiar)", "results/bootstrap_desempate_resumo.csv (tabela)"],

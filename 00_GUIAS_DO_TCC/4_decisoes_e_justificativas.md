@@ -214,3 +214,44 @@ Referências citadas nas notas das fases que ainda **não têm fichamento** em `
 - 📚 Hastie et al. (2009), p. 244 (regra do um erro-padrão) e p. 249 (bootstrap); Efron e Tibshirani (1986), p. 56 (erro-padrão, eq. 2.4), p. 62 e 63 (sorteio por grupo), p. 72 (1.000 rodadas); Saito e Rehmsmeier (2015), p. 1 e 7 (PR-AUC).
 - 🖼️ Figuras: `metodo_bootstrap_por_grupo.png` (como o sorteio funciona), `desempate_regra_um_erro_padrao.png` (a decisão), `desempate_separacao_perfeita_limiar.png` (o achado do limiar), `desempate_bootstrap_1000_rodadas.png` (saída direta do script). Scripts: `src/bootstrap_desempate.py` e `src/figura_desempate.py`.
 
+
+### 📍 Camada B, passo 1: o alvo (02/12/2026)
+
+**Como foi feito** (`src/camada_b_alvo.py`; figuras por `src/figura_camada_b_alvo.py`; guia 2, Parte 10):
+- **Sinal:** P-TPT dos 106 arquivos de slugging limpos (32 reais, 74 simulados).
+- **Período de cada arquivo:** pela autocorrelação calculada pela FFT. Em 6 simulados sem pico na autocorrelação, usa-se o período do AMPD.
+- **D1** (`find_peaks`, 📚 Virtanen et al., 2020, p. 263): média móvel de 60 s, distância mínima de 50% do período e proeminência de 30% da amplitude.
+- **D2** (AMPD, 📚 Scholkmann et al., 2012, p. 589 e 590): sem nenhum parâmetro.
+- **Conferência:** período pelos picos × autocorrelação, concordância D1 × D2 e uma grade de 45 combinações de parâmetros do D1.
+- **Alvo:** minutos do fim da janela até o próximo pico do D1.
+- **Sem olhar o futuro:** um pico só vale depois de confirmado, quando a pressão já caiu 30% da amplitude abaixo dele (de 10 a 13 min depois).
+- **Regra periódica simples:** último pico confirmado + último período (📚 Hyndman e Koehler, 2006, p. 684).
+
+**Resultados:**
+- **WELL-00014:** período de 80,6 min pelos picos e 79,7 min pela autocorrelação; concordância de 1,00; o ciclo varia só 4%.
+- **Parâmetros:** quase não importam; de 68% a 73% dos arquivos ficam com concordância ≥ 0,9 em quase toda a grade.
+- **Alvo:** 67.580 janelas com alvo; mediana de 32 min no real (máximo de 99) e de 19 min no simulado (cauda até 526).
+- **Regra simples:** erra cerca de 14 min quando o período muda de um ciclo para o outro.
+- **Detecção duvidosa:** 15 arquivos (12 simulados com "corcova", 3 do WELL-00014 com poucos picos), nenhum no teste.
+
+📚 **Bibliografia lida pelo Docling** (02/12): Scholkmann et al. (2012); Virtanen et al. (2020); Frénay e Verleysen (2014). Fichamentos em `bibliografia/fichamentos/`.
+
+### 🟡 Abertas em 02/12/2026 (camada B, passo 1)
+
+14. **Parâmetros do D1.**
+    - Recomendação: manter 60 s, 50% e 30%.
+    - O artigo do SciPy não define esses valores. A justificativa é a grade de sensibilidade (`results/camada_b_sensibilidade.csv`) mais a concordância com o AMPD, que não tem parâmetros.
+    - 📚 Scholkmann et al. (2012), p. 589: a escolha de parâmetros é o ponto fraco dos detectores gerais.
+15. **Arquivos com detecção duvidosa.**
+    - Opções: (a) manter tudo; (b) tirar os 15 arquivos; (c) manter e reportar separado; (d) tirar só as janelas cujo próximo pico os dois detectores não confirmam (consenso por pico).
+    - Recomendação: **(d)** no treino e na avaliação, mais a (a) rodada à parte como checagem.
+    - Janelas com alvo:
+
+      | | (a) e (c) | (b) | (d) |
+      |---|---|---|---|
+      | Simulado, treino | 61.115 | 51.694 | 58.897 |
+      | Real, treino | 4.685 | 4.255 | 4.359 |
+      | Real, validação | 1.052 | 876 | 899 |
+      | Real, teste | 728 | 728 | 728 |
+
+    - 📚 Frénay e Verleysen (2014), p. 849 e 851 (boosting é sensível a rótulo errado), p. 850 e 862 (rótulo errado na avaliação engana o erro), p. 854 a 856 (consenso é conservador; tirar é melhor que corrigir, mas sem exagero). Ressalva: o artigo é de classificação, e o uso aqui é por analogia.

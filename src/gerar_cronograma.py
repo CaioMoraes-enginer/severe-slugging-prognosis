@@ -88,7 +88,7 @@ PHASES = [
             ("Poços normais extras no pipeline oficial: split v2 por poço inteiro (src/split_v2_pocos_extras.py); dummy e XGBoost refeitos: validação AINDA no teto (1,000 × 0,999)", "done"),
             ("Tira-teima do período: 41 min era harmônica; WELL-00014 ≈ 80 a 89 min (src/analise_periodo_ciclos.py)", "done"),
             ("Desempate 30 × 12 por bootstrap de 1.000 rodadas, sorteio por grupo: a regra deu NÃO, o de 30 continua principal na validação; entra como resultado e limitação (src/bootstrap_desempate.py, src/figura_desempate.py; guia 2, Parte 9)", "done"),
-            ("Camada B, passo 1: montar o alvo (minutos até o próximo pico) com a detecção de picos validada pela autocorrelação", "todo"),
+            ("Camada B, passo 1: alvo montado (picos por D1 find_peaks e D2 AMPD, conferidos pela autocorrelação); faltam as decisões 14 e 15 do Caio", "doing"),
             ("Camada B, passo 2: XGBoost × regra simples (um período depois do último pico), por arquivo", "todo"),
             ("Primeira hora Desconhecida retirada e TODOS os experimentos refeitos, antes × depois (src/filtrar_primeira_hora.py, src/comparar_primeira_hora.py)", "done"),
             ("Exploração: z-score + PCA e distribuições das features (fora do texto principal)", "todo"),
@@ -148,8 +148,82 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 4 EM ANDAMENTO, depois do 🚩 MARCO de 30/11: o 3W só permite reconhecer o slugging em andamento (classe 3 sem o antes), então o TCC passa a ter duas camadas: A (detecção precoce com 30 min × 5 h dos especialistas) e B (prognóstico: minutos até o próximo pico). Próximo: camada B com o XGBoost. Testes de generalização 1 a 6 feitos (o modelo de 12 features é o mais equilibrado)."
-META_IMEDIATA = "Camada B, passo 1: montar o alvo (minutos até o próximo pico da P-TPT) nos dados sem a primeira hora e no split v2, com a detecção de picos conferida pela autocorrelação; depois, passo 2 (B1 e B2 contra a regra periódica simples)."
+FOCO_ATUAL = "Fase 4, camada B, passo 1 (o alvo): os picos da P-TPT foram achados por dois detectores independentes e conferidos pela autocorrelação; 67.580 janelas têm alvo (minutos até o próximo pico). Falta o Caio decidir os parâmetros do detector (decisão 14) e o que fazer com os 15 arquivos de detecção duvidosa (decisão 15). Detalhes no guia 2, Parte 10."
+META_IMEDIATA = "Decisões 14 e 15 → aplicar o filtro escolhido e salvar o alvo final → camada B, passo 2: regressão XGBoost (B1 e B2) com busca aleatória dentro do treino, contra a regra periódica simples, com MAE em minutos e MAE relativo por arquivo."
+
+# --------------------------------------------------------------------------- #
+# FASE ATUAL EM TÓPICOS (pedido do Caio, 02/12/2026): o que foi feito, o que
+# está em andamento e o que vem, em blocos, com ✓ / ▶ / ○ em cada passo.
+# --------------------------------------------------------------------------- #
+FASE_ATUAL_TITULO = "Fase 4 (Modelos baseline e camadas A e B), passo a passo"  # título do painel
+FASE_ATUAL_DETALHE = [  # lista de blocos: (título do bloco, [(passo, status), ...])
+    ("1. Baseline e o teto da validação (28 a 30/11)", [  # bloco 1
+        ("30 features por janela: 9 estatísticas de Marins et al. (2021) + amplitude, nos 3 sensores", "done"),  # passo
+        ("Dummy como piso (F1 de slugging 0,70; PR-AUC 0,538)", "done"),  # passo
+        ("XGBoost com os padrões de Probst et al. (2019): F1 = 1,000 na validação (teto)", "done"),  # passo
+        ("Ablação com 12 features (só oscilação): também no teto", "done"),  # passo
+        ("Diagnóstico do atalho de nível: a temperatura identifica o poço (guia 2, Parte 5)", "done"),  # passo
+    ]),  # fim do bloco 1
+    ("2. Testes de generalização (30/11, pasta testes/)", [  # bloco 2
+        ("Teste 1, poço novo: recall 0,43 (30) × 0,89 (12)", "done"),  # passo
+        ("Teste 2, impacto do simulado (benchmark do 3W)", "done"),  # passo
+        ("Teste 3, adivinhar a origem: real e simulado distinguíveis", "done"),  # passo
+        ("Teste 4, normais de poço novo: alarme falso 45% → 12% com outros poços", "done"),  # passo
+        ("Teste 5, futuro do mesmo poço: F1 0,998 (30) × 0,972 (12)", "done"),  # passo
+        ("Teste 6, só pressões: o atalho é o nível da temperatura", "done"),  # passo
+    ]),  # fim do bloco 2
+    ("3. 🚩 Marco e tira-teima (30/11)", [  # bloco 3
+        ("Rótulos do 3W conferidos: a classe 3 não tem o período antes do evento (0 de 32)", "done"),  # passo
+        ("Decisão do Caio: duas camadas, A (detecção precoce) e B (próximo pico)", "done"),  # passo
+        ("Período corrigido: 41 min era harmônica; WELL-00014 com cerca de 85 min", "done"),  # passo
+        ("Primeira hora Desconhecida retirada e todos os experimentos refeitos", "done"),  # passo
+        ("Física do ciclo fichada pelo Docling (7 referências)", "done"),  # passo
+    ]),  # fim do bloco 3
+    ("4. Planejamento e split v2 (01/12)", [  # bloco 4
+        ("Níveis da janela para o DOE: 10, 30, 45 e 90 min", "done"),  # passo
+        ("Poços normais extras por poço inteiro (split v2): a validação continua no teto", "done"),  # passo
+        ("Hiperparâmetros da regressão: espaço do Grinsztajn et al. (2022), busca dentro do treino", "done"),  # passo
+        ("Camada B com duas variantes, B1 e B2", "done"),  # passo
+    ]),  # fim do bloco 4
+    ("5. Desempate 30 × 12 (01 e 02/12, guia 2 Parte 9)", [  # bloco 5
+        ("Bootstrap de 1.000 rodadas com sorteio por grupo", "done"),  # passo
+        ("Regra do um erro-padrão: NÃO; o 30 continua principal na validação", "done"),  # passo
+        ("Achado: o 12 separa sempre (PR-AUC = 1); os erros dele são do limiar", "done"),  # passo
+        ("Figuras e registro em todos os guias", "done"),  # passo
+    ]),  # fim do bloco 5
+    ("6. Camada B, passo 1: o alvo (02/12, guia 2 Parte 10)", [  # bloco 6 (o atual)
+        ("Detector D1 (find_peaks) com os parâmetros do plano", "done"),  # passo
+        ("Detector D2 (AMPD, sem parâmetros) para conferir", "done"),  # passo
+        ("Conferência com a autocorrelação: 9 de 106 arquivos fora de ± 15%", "done"),  # passo
+        ("Grade de sensibilidade (45 combinações): os parâmetros quase não importam", "done"),  # passo
+        ("Alvo de 67.580 janelas + confirmação do pico sem olhar o futuro + regra simples", "done"),  # passo
+        ("Bibliografia lida pelo Docling: Scholkmann 2012, Virtanen 2020, Frénay 2014", "done"),  # passo
+        ("Figuras e registro em todos os guias", "done"),  # passo
+        ("Decisão 14 do Caio: parâmetros do D1", "doing"),  # passo
+        ("Decisão 15 do Caio: o que fazer com os 15 arquivos de detecção duvidosa", "doing"),  # passo
+        ("Aplicar o filtro escolhido e salvar o alvo final", "todo"),  # passo
+    ]),  # fim do bloco 6
+    ("7. Camada B, passo 2: a regressão", [  # bloco 7
+        ("Regra periódica simples como piso (MAE em minutos por arquivo)", "todo"),  # passo
+        ("B1: XGBoost só com a janela, busca aleatória dentro do treino", "todo"),  # passo
+        ("B2: B1 + minutos desde o último pico confirmado + último período", "todo"),  # passo
+        ("MAE e MAE relativo, por arquivo, real e simulado separados (Hyndman e Koehler, 2006)", "todo"),  # passo
+        ("Checagem com todos os arquivos (opção a), se a decisão 15 for d", "todo"),  # passo
+        ("Figuras, discussão e registro (guia 2, Parte 11)", "todo"),  # passo
+    ]),  # fim do bloco 7
+    ("8. Camada A: DOE da janela", [  # bloco 8
+        ("Gerar as features para as janelas de 10, 45 e 90 min", "todo"),  # passo
+        ("Escolher o desenho do DOE (opção 1, 2 ou 3) e montar a matriz de testes", "todo"),  # passo
+        ("Rodar a triagem com o XGBoost e a ANOVA dos efeitos", "todo"),  # passo
+        ("Com quantos minutos o modelo reconhece o slugging, frente às 5 h dos especialistas", "todo"),  # passo
+    ]),  # fim do bloco 8
+    ("9. Fechamento da Fase 4", [  # bloco 9
+        ("Métricas por arquivo nas duas camadas", "todo"),  # passo
+        ("Calibração do limiar (opcional)", "todo"),  # passo
+        ("Conferir os volumes de Banjara (2025) e Chen (2025)", "todo"),  # passo
+        ("Depois: LSTM (Fase 5), SHAP (Fase 7) e o teste oficial, uma vez só", "todo"),  # passo
+    ]),  # fim do bloco 9
+]  # fim da fase atual em tópicos
 
 # Painel "Onde estamos": tem que estar SEMPRE completo (é a base do Caio para retomar o TCC).
 # Atualizar a cada sessão: fase atual, feito, decisões, próximos passos, pendências, paralelo, caminhos.
@@ -159,8 +233,9 @@ ONDE_ESTAMOS = {
         "Testes de generalização 1 a 6 (testes/): poço novo recall 0,43 (30 features) × 0,89 (12); alarme falso em normal novo 0,36 × 0,12; futuro do mesmo poço 0,998 × 0,972; simulado não substitui o real; tirar toda a temperatura não ajuda.",
         "Desempate 30 × 12 resolvido (02/12, guia 2 Parte 9): bootstrap de 1.000 rodadas; erro-padrão 0,0001 (30) e 0,0165 (12); a regra mantém o de 30 como principal NA VALIDAÇÃO; IC 95% da diferença 0,000 a 0,047. O 12 separa sempre (PR-AUC = 1) e erra só pelo limiar. No texto: resultado e limitação (a validação não discrimina; a diferença aparece nos testes de poço novo).",
         "Primeira hora Desconhecida: retirada em 30/11 (tabelas *_sem1h) e tudo refeito; nenhuma conclusão se inverteu.",
+        "Camada B, passo 1 (02/12, guia 2 Parte 10): picos da P-TPT por D1 (find_peaks) e D2 (AMPD, sem parâmetros); no WELL-00014 período 80,6 min pelos picos × 79,7 pela autocorrelação, concordância 1,00, ciclo varia 4%; parâmetros quase não importam (grade de 45 combinações); 67.580 janelas com alvo; 15 arquivos de detecção duvidosa (nenhum no teste).",
         "Passo 1 feito (30/11): 30 features por janela em data/processed/features_L1800_s60_30feat (src/features_janela.py + notebook 04). Zero faltantes; desvio da P-TPT na validação: mediana 15 kPa (normal) × 505 kPa (slugging).",
-        "Bibliografia: 27 referências em bibliografia/ (BibTeX + fichamento com página; PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
+        "Bibliografia: 43 referências em bibliografia/ (todas lidas pelo Docling; as 3 mais novas em 02/12: Scholkmann 2012, Virtanen 2020, Frénay 2014). Antes: 27 referências em bibliografia/ (BibTeX + fichamento com página; PDFs em PRH bolsa/Bibliografias). Plano da Fase 4 com cada decisão referenciada em docs/dossie-metodologico/fase-4-baseline-plano.md.",
         "Atalho de nível medido (30/11, guia 2, Parte 5): na validação e no teste classe = poço; o nível da temperatura separa ali com AUC = 1,000 (0,55 no treino), enquanto desvio e amplitude da P-TPT separam nos três conjuntos e dentro do mesmo poço (AUC ≈ 0,97). Temperatura do WELL-00001 conferida: não está travada.",
         "DOE: bibliografia pronta (Montgomery e Runger 2021, cap. 14 lido nas p. 283 a 287; Lujan-Moreno et al. 2018) e chutes iniciais em docs/dossie-metodologico/plano-doe-opcoes.md; escolha do desenho ainda em aberto.",
     ],
@@ -189,13 +264,15 @@ ONDE_ESTAMOS = {
         "SHAP mantido na Fase 7 para explicar cada alerta (Lundberg e Lee 2017: Kernel SHAP serve para o XGBoost e Deep SHAP para a LSTM).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Camada B com o XGBoost: passo 1, detectar os picos e montar o alvo; passo 2, regressão com busca aleatória no treino (B1 e B2) contra a regra periódica simples, MAE e MAE relativo por arquivo.",
+        "1. Camada B: decisões 14 e 15 do Caio; aplicar o filtro; passo 2, regressão XGBoost (B1 e B2) com busca aleatória dentro do treino contra a regra periódica simples (MAE e MAE relativo por arquivo, real e simulado separados).",
         "2. DOE, incluindo a janela 5/10/15/30 min (camada A: com quantos minutos o modelo reconhece o slugging, frente às 5 h dos especialistas).",
         "3. LSTM (Fase 5) nas duas camadas (instalar TensorFlow com GPU; no Windows, via WSL2).",
         "4. SHAP (Fase 7) nas duas camadas.",
         "5. Teste oficial, uma vez só, e escrita.",
     ],
     "Pendências e pontos em aberto": [
+        "🟡 Decisão 14 (camada B): parâmetros do D1 (recomendação: manter 60 s, 50% e 30%, justificando pela grade e pelo AMPD).",
+        "🟡 Decisão 15 (camada B): 15 arquivos de detecção duvidosa: (a) manter, (b) tirar, (c) reportar separado, (d) consenso por pico (recomendação: d + a como checagem).",
         "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
         "Baixar o PDF do Lujan-Moreno et al. (2018) (Elsevier, pede CAPTCHA no download).",
         "Quatro parâmetros ainda sem referência (congelamento 60 s, interpolação 30 s, passo 60 s, split 70/15/15): serão justificados pelo DOE.",
@@ -215,7 +292,7 @@ ONDE_ESTAMOS = {
         "Texto do TCC no Overleaf do Latex UNESP (projeto TCC_Texto_Overleaf, classe abntex2): https://latex.unesp.br/project/6a8e35c1820a3bcf4ba460b8",
     ],
     "Onde ficam as coisas": [
-        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 9) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
+        "Os 4 guias: este painel (00_GUIAS_DO_TCC/1_onde_estamos_progresso.html) · discussões, decisões e resultados com referência (00_GUIAS_DO_TCC/2_discussoes_e_resultados.html, Partes 1 a 10) · roteiro do texto, parágrafo por parágrafo com o que citar (00_GUIAS_DO_TCC/3_roteiro_do_texto.html) · o porquê de cada decisão com referência (00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md)",
         "Código: Projeto/algoritmo/src · Notebooks: Projeto/algoritmo/notebooks · Janelas: data/processed/janelas_L1800_s60_3feat",
         "Tudo no repositório (fonte única desde 28/11/2026; Obsidian aposentado). Por que de cada decisão: 00_GUIAS_DO_TCC/4_decisoes_e_justificativas.md · referências com página: bibliografia/ · índice: docs/README.md · detalhe por fase: docs/dossie-metodologico · explicações didáticas: docs/explicacoes · memória espelhada: docs/estado-do-projeto",
         "Repositório: github.com/CaioMoraes-enginer/severe-slugging-prognosis (público, branch master)",
@@ -284,6 +361,17 @@ def build_html():
         </div>""")
     cards_html = "\n".join(cards)
 
+    # painel da fase atual em tópicos (blocos com ✓ / ▶ / ○)
+    blocos = []  # um <div> por bloco
+    for titulo_bloco, passos in FASE_ATUAL_DETALHE:  # cada bloco da fase atual
+        feitos = sum(1 for _, st_ in passos if st_ == "done")  # quantos passos prontos no bloco
+        itens = "".join(  # um <li> por passo, com a marca e a cor do status
+            f'<li class="s-{st_}"><span class="mk" style="color:{ST[st_][1]}">{ST[st_][0]}</span> {txt}</li>'  # passo
+            for txt, st_ in passos)  # percorre os passos
+        blocos.append(f'<div class="bloco"><h4>{titulo_bloco} <span class="bcont">{feitos}/{len(passos)}</span></h4>'  # título e contagem
+                      f'<ul class="passos">{itens}</ul></div>')  # lista de passos
+    fase_atual_html = "".join(blocos)  # junta os blocos
+
     # painel "Onde estamos" completo
     estamos = "".join(
         f'<div class="est"><h3>{titulo}</h3><ul>' + "".join(f"<li>{i}</li>" for i in itens) + "</ul></div>"
@@ -322,6 +410,11 @@ def build_html():
     li.s-done{color:#7a8590;text-decoration:line-through}
     .legend{font-size:.82rem;color:#666;margin-top:6px}
     .legend b{margin:0 4px}
+    .bloco{border-left:4px solid #e9a72c;background:#fffdf8;border-radius:8px;padding:8px 14px;margin:10px 0}
+    .bloco h4{margin:0 0 4px;font-size:.95rem;color:#1d3557} .bloco .bcont{font-size:.78rem;color:#888;font-weight:400;margin-left:6px}
+    ul.passos{list-style:none;padding:0;margin:0} ul.passos li{font-size:.88rem;padding:2px 0}
+    ul.passos li .mk{font-weight:800;margin-right:6px}
+    ul.passos li.s-done{text-decoration:none;color:#55616c} ul.passos li.s-doing{font-weight:600;color:#9a6200}
     .estamos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
     .est{background:#f8fafc;border:1px solid #e6ebf1;border-radius:10px;padding:10px 14px}
     .est h3{margin:0 0 6px;font-size:.95rem;color:#1d3557}
@@ -352,6 +445,11 @@ def build_html():
     </div>
     <div class="foco">🎯 <b>Onde estamos (foco atual):</b> {FOCO_ATUAL}</div>
     <div class="meta">🏁 <b>Onde devemos chegar (meta imediata):</b> {META_IMEDIATA}</div>
+  </div>
+
+  <div class="panel">
+    <b>🧭 {FASE_ATUAL_TITULO}</b> <span class="legend">(✓ feito · ▶ em andamento · ○ a fazer)</span>
+    {fase_atual_html}
   </div>
 
   <div class="panel">

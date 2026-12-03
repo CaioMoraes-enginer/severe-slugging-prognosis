@@ -15,3 +15,5 @@ The generator now has an `ONDE_ESTAMOS` dict rendered as a full panel: Fase atua
 **Why:** he resumes the TCC after long gaps (weeks/months between sessions) and relies on this page, not on chat history. An outdated or partial panel made him lose track of where Phase 4 stopped.
 
 **How to apply:** at the end of EVERY TCC session (and whenever a step, decision, pending item or path changes), update `ONDE_ESTAMOS` + the phase subetapas + FOCO/META, regenerate with the venv python, check it renders, commit as Caio (no Claude trailer, see feedback-commits-caio-enginer) and push. Keep [tcc-progress-log](tcc-progress-log.md) in sync. Related: [feedback-log-phase-progress](feedback-log-phase-progress.md).
+
+**Reforço (Caio, 02/12/2026):** o painel tem que ter a fase atual em TÓPICOS, bloco a bloco, com ✓ (feito), ▶ (em andamento) e ○ (a fazer): o que já fizemos, o que estamos fazendo e o que vem. Fica em `FASE_ATUAL_DETALHE` de `src/gerar_cronograma.py`; atualizar a cada passo.
