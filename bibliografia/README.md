@@ -54,6 +54,9 @@ Os PDFs ficam **fora do repositório**, em `C:\Users\caiol\OneDrive\Desktop\PRH 
 | Avaliação deixando uma fonte de fora | [leinonen2024](fichamentos/leinonen2024.md) | Aberto (CC BY); lido na versão dos autores do arXiv (2403.15012v2), páginas desta versão | ✅ |
 | Bootstrap: número de rodadas para erro-padrão e intervalo de confiança | [efron1986](fichamentos/efron1986.md) | Aberto (Project Euclid; versão escaneada do JSTOR); PDF obtido pelo Caio | ✅ |
 | Mudança de distribuição entre treino e validação (dataset shift) | [morenotorres2012](fichamentos/morenotorres2012.md) | Elsevier (login UNESP); PDF obtido pelo Caio | ✅ |
+| Camada B: detector de picos sem parâmetros (AMPD), conferência do detector principal | [scholkmann2012](fichamentos/scholkmann2012.md) | Aberto (MDPI, CC BY 3.0); PDF obtido pelo Caio | ✅ |
+| Software: SciPy (find_peaks, detector D1 da camada B) | [virtanen2020](fichamentos/virtanen2020.md) | Aberto (Nature Methods); PDF obtido pelo Caio | ✅ |
+| Camada B: ruído no rótulo (alvo errado por detecção duvidosa) e filtragem | [frenay2014](fichamentos/frenay2014.md) | IEEE (login UNESP); PDF obtido pelo Caio | ✅ |
 
 ## PDFs que ainda faltam baixar
 - montgomery_runger2021: (e-book na Minha Biblioteca, não baixável)
