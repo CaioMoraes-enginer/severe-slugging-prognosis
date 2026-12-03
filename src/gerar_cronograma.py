@@ -88,7 +88,7 @@ PHASES = [
             ("Poços normais extras no pipeline oficial: split v2 por poço inteiro (src/split_v2_pocos_extras.py); dummy e XGBoost refeitos: validação AINDA no teto (1,000 × 0,999)", "done"),
             ("Tira-teima do período: 41 min era harmônica; WELL-00014 ≈ 80 a 89 min (src/analise_periodo_ciclos.py)", "done"),
             ("Desempate 30 × 12 por bootstrap de 1.000 rodadas, sorteio por grupo: a regra deu NÃO, o de 30 continua principal na validação; entra como resultado e limitação (src/bootstrap_desempate.py, src/figura_desempate.py; guia 2, Parte 9)", "done"),
-            ("Camada B, passo 1: alvo montado (picos por D1 find_peaks e D2 AMPD, conferidos pela autocorrelação); faltam as decisões 14 e 15 do Caio", "doing"),
+            ("Camada B, passo 1: alvo montado e filtrado por consenso dos dois detectores (decisões 14 e 15 do Caio, 02/12)", "done"),
             ("Camada B, passo 2: XGBoost × regra simples (um período depois do último pico), por arquivo", "todo"),
             ("Primeira hora Desconhecida retirada e TODOS os experimentos refeitos, antes × depois (src/filtrar_primeira_hora.py, src/comparar_primeira_hora.py)", "done"),
             ("Exploração: z-score + PCA e distribuições das features (fora do texto principal)", "todo"),
@@ -148,8 +148,8 @@ PHASES = [
     },
 ]
 
-FOCO_ATUAL = "Fase 4, camada B, passo 1 (o alvo): os picos da P-TPT foram achados por dois detectores independentes e conferidos pela autocorrelação; 67.580 janelas têm alvo (minutos até o próximo pico). Falta o Caio decidir os parâmetros do detector (decisão 14) e o que fazer com os 15 arquivos de detecção duvidosa (decisão 15). Detalhes no guia 2, Parte 10."
-META_IMEDIATA = "Decisões 14 e 15 → aplicar o filtro escolhido e salvar o alvo final → camada B, passo 2: regressão XGBoost (B1 e B2) com busca aleatória dentro do treino, contra a regra periódica simples, com MAE em minutos e MAE relativo por arquivo."
+FOCO_ATUAL = "Fase 4, camada B: o passo 1 (o alvo) está fechado. Os picos da P-TPT foram achados por dois detectores e conferidos pela autocorrelação; as decisões 14 (parâmetros mantidos) e 15 (consenso por pico, com todas as janelas como checagem) foram tomadas pelo Caio em 02/12. Próximo: o passo 2, a regressão."
+META_IMEDIATA = "Camada B, passo 2: regra periódica simples como piso → XGBoost B1 (só a janela) e B2 (janela + minutos desde o último pico confirmado + último período), com busca aleatória dentro do treino → MAE em minutos e MAE relativo, por arquivo, real e simulado separados → checagem com todas as janelas."
 
 # --------------------------------------------------------------------------- #
 # FASE ATUAL EM TÓPICOS (pedido do Caio, 02/12/2026): o que foi feito, o que
@@ -199,16 +199,16 @@ FASE_ATUAL_DETALHE = [  # lista de blocos: (título do bloco, [(passo, status), 
         ("Alvo de 67.580 janelas + confirmação do pico sem olhar o futuro + regra simples", "done"),  # passo
         ("Bibliografia lida pelo Docling: Scholkmann 2012, Virtanen 2020, Frénay 2014", "done"),  # passo
         ("Figuras e registro em todos os guias", "done"),  # passo
-        ("Decisão 14 do Caio: parâmetros do D1", "doing"),  # passo
-        ("Decisão 15 do Caio: o que fazer com os 15 arquivos de detecção duvidosa", "doing"),  # passo
-        ("Aplicar o filtro escolhido e salvar o alvo final", "todo"),  # passo
+        ("Decisão 14 do Caio: parâmetros do D1 mantidos (60 s, 50% e 30%)", "done"),  # passo
+        ("Decisão 15 do Caio: consenso por pico (opção d) + todas as janelas como checagem (opção a)", "done"),  # passo
+        ("Filtro aplicado: coluna proximo_pico_consenso no alvo (58.897 + 4.359 janelas no treino, 899 na validação, 728 no teste)", "done"),  # passo
     ]),  # fim do bloco 6
     ("7. Camada B, passo 2: a regressão", [  # bloco 7
         ("Regra periódica simples como piso (MAE em minutos por arquivo)", "todo"),  # passo
         ("B1: XGBoost só com a janela, busca aleatória dentro do treino", "todo"),  # passo
         ("B2: B1 + minutos desde o último pico confirmado + último período", "todo"),  # passo
         ("MAE e MAE relativo, por arquivo, real e simulado separados (Hyndman e Koehler, 2006)", "todo"),  # passo
-        ("Checagem com todos os arquivos (opção a), se a decisão 15 for d", "todo"),  # passo
+        ("Checagem com todas as janelas (opção a), à parte", "todo"),  # passo
         ("Figuras, discussão e registro (guia 2, Parte 11)", "todo"),  # passo
     ]),  # fim do bloco 7
     ("8. Camada A: DOE da janela", [  # bloco 8
@@ -264,15 +264,15 @@ ONDE_ESTAMOS = {
         "SHAP mantido na Fase 7 para explicar cada alerta (Lundberg e Lee 2017: Kernel SHAP serve para o XGBoost e Deep SHAP para a LSTM).",
     ],
     "Próximos passos (em ordem)": [
-        "1. Camada B: decisões 14 e 15 do Caio; aplicar o filtro; passo 2, regressão XGBoost (B1 e B2) com busca aleatória dentro do treino contra a regra periódica simples (MAE e MAE relativo por arquivo, real e simulado separados).",
+        "1. Camada B, passo 2: regressão XGBoost (B1 e B2) com busca aleatória dentro do treino contra a regra periódica simples (MAE e MAE relativo por arquivo, real e simulado separados), nas janelas com consenso e, à parte, em todas.",
         "2. DOE, incluindo a janela 5/10/15/30 min (camada A: com quantos minutos o modelo reconhece o slugging, frente às 5 h dos especialistas).",
         "3. LSTM (Fase 5) nas duas camadas (instalar TensorFlow com GPU; no Windows, via WSL2).",
         "4. SHAP (Fase 7) nas duas camadas.",
         "5. Teste oficial, uma vez só, e escrita.",
     ],
     "Pendências e pontos em aberto": [
-        "🟡 Decisão 14 (camada B): parâmetros do D1 (recomendação: manter 60 s, 50% e 30%, justificando pela grade e pelo AMPD).",
-        "🟡 Decisão 15 (camada B): 15 arquivos de detecção duvidosa: (a) manter, (b) tirar, (c) reportar separado, (d) consenso por pico (recomendação: d + a como checagem).",
+        "✅ Decisão 14 (Caio, 02/12): parâmetros do D1 mantidos (60 s, 50% e 30%).",
+        "✅ Decisão 15 (Caio, 02/12): consenso por pico na análise principal; todas as janelas à parte como checagem.",
         "Escolher o desenho do DOE (opção 1, 2 ou 3), os fatores e os níveis; ler antes as seções 14.5, 14.6, 14.8, 14.10 e 14.11 de Montgomery e Runger (2021).",
         "Baixar o PDF do Lujan-Moreno et al. (2018) (Elsevier, pede CAPTCHA no download).",
         "Quatro parâmetros ainda sem referência (congelamento 60 s, interpolação 30 s, passo 60 s, split 70/15/15): serão justificados pelo DOE.",

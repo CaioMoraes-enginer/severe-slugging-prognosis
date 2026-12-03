@@ -104,6 +104,8 @@ WELL-00014_20170926160228.parquet: autocorr 54.4 min | D1 6 picos | D2 5 | pares
 WELL-00014_20171028070000.parquet: autocorr 50.7 min | D1 6 picos | D2 6 | pares 6
 WELL-00014_20171028120000.parquet: autocorr 52.1 min | D1 6 picos | D2 6 | pares 6
 WELL-00014_20171028170038.parquet: autocorr 51.8 min | D1 7 picos | D2 6 | pares 6
+janelas com alvo, todas (opção a): {('REAL', 'test'): 728, ('REAL', 'train'): 4685, ('REAL', 'val'): 1052, ('SIMULADO', 'train'): 61115}
+janelas com alvo e consenso (opção d): {('REAL', 'test'): 728, ('REAL', 'train'): 4359, ('REAL', 'val'): 899, ('SIMULADO', 'train'): 58897}
 janelas: 74950 | com alvo: 67580 | com regra simples: 64647
 sensibilidade: suavização 30 s pronta
 sensibilidade: suavização 60 s pronta

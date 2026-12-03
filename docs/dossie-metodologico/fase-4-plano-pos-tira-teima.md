@@ -210,3 +210,9 @@ Os poços com os 3 sensores: **WELL-00004, 00005, 00006 e 00007**, com 16.782 ja
 - `camada_b_alvo_dente_de_serra.png`;
 - `camada_b_conferencia_detectores.png`;
 - `camada_b_distribuicao_alvo.png`.
+
+**Decisões do Caio (02/12/2026):**
+- **14: parâmetros do D1 mantidos** (60 s, 50% e 30%).
+- **15: consenso por pico (opção d)** na análise principal, com todas as janelas (opção a) à parte como checagem.
+- Aplicação: coluna `proximo_pico_consenso` em `data/processed/camada_b_alvo_sem1h.parquet`.
+- Ficam no treino 58.897 janelas simuladas e 4.359 reais; na validação, 899; no teste, 728.

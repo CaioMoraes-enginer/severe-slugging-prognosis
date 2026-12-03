@@ -21,6 +21,11 @@
 #      podem usar SEM olhar o futuro: o último pico JÁ CONFIRMADO no fim da
 #      janela (um pico só é confirmado quando a pressão já caiu o bastante
 #      depois dele) e o último período entre picos confirmados.
+#   4b. Marca, em cada janela, se o próximo pico é confirmado pelos DOIS
+#      detectores (coluna proximo_pico_consenso). Decisão 15 do Caio (02/12/2026):
+#      a análise principal usa só essas janelas (consenso por pico, opção d) e a
+#      opção a (todas as janelas) roda à parte como checagem (Frénay e
+#      Verleysen, 2014, p. 849 a 856 e 862). Decisão 14: parâmetros do D1 mantidos.
 #   5. Mede a sensibilidade de D1 aos parâmetros (suavização, distância,
 #      proeminência), para o Caio decidir olhando as figuras.
 #
@@ -152,7 +157,9 @@ for f in sorted(LIMPO.glob("*.parquet")):  # cada arquivo de slugging
     pk1, xs = d1_picos(x, per_ac)  # D1
     prom = FRAC_PROM * amplitude(xs)  # proeminência usada (para confirmar os picos)
     conf = confirmacao(pk1, xs, prom)  # instante de confirmação de cada pico de D1
-    sinais[f.name] = (x, xs, pk1, pk2, conf)  # guarda para o alvo
+    tol_amostras = TOL * per_ac * 60  # tolerância de pareamento em amostras (15% do período)
+    consenso = np.array([len(pk2) > 0 and np.min(np.abs(pk2 - p)) <= tol_amostras for p in pk1], dtype=bool)  # True = o D2 também acha este pico (consenso, decisão 15 do Caio)
+    sinais[f.name] = (x, xs, pk1, pk2, conf, consenso)  # guarda para o alvo
     pares = concordancia(pk1, pk2, TOL * per_ac * 60)  # picos em comum
     conf_arq.append({"arquivo": f.name, "poco": f.name.split("_")[0],  # identificação
                      "origem": bruto["origem"].iloc[0], "conjunto": conj_arq.get(f.name, "fora"),  # origem e conjunto
@@ -165,8 +172,9 @@ for f in sorted(LIMPO.glob("*.parquet")):  # cada arquivo de slugging
                      "concordancia": 2 * pares / (len(pk1) + len(pk2)) if len(pk1) + len(pk2) else np.nan,  # 1 = mesmos picos
                      "cv_periodo_D1": np.std(np.diff(pk1)) / np.mean(np.diff(pk1)) if len(pk1) > 2 else np.nan,  # regularidade do ciclo
                      "atraso_confirmacao_min": np.median(conf - pk1) / 60 if len(pk1) else np.nan})  # quanto tempo depois do pico ele fica confirmado
-    for p, c in zip(pk1, conf):  # registra cada pico
-        picos.append({"arquivo": f.name, "indice": int(p), "minuto": p / 60, "confirmado_em": int(c), "pressao": xs[p]})  # um pico
+    for p, c, ok in zip(pk1, conf, consenso):  # registra cada pico
+        picos.append({"arquivo": f.name, "indice": int(p), "minuto": p / 60, "confirmado_em": int(c), "pressao": xs[p],  # um pico
+                      "consenso_D1_D2": bool(ok)})  # se o D2 confirma este pico
     print(f"{f.name}: autocorr {per_ac:.1f} min | D1 {len(pk1)} picos | D2 {len(pk2)} | pares {pares}", flush=True)  # andamento
 
 conf_arq = pd.DataFrame(conf_arq)  # tabela de conferência
@@ -179,10 +187,11 @@ pd.DataFrame(picos).round(3).to_csv(RAIZ / "results" / "camada_b_picos.csv", ind
 # -----------------------------------------------------------------------------
 linhas = []  # uma linha por janela
 for arq, g in janelas.groupby("arquivo"):  # cada arquivo
-    x, xs, pk, pk2, conf = sinais[arq]  # picos e confirmações do arquivo
+    x, xs, pk, pk2, conf, consenso = sinais[arq]  # picos, confirmações e consenso do arquivo
     fim = g["start_idx"].to_numpy() + L  # amostra logo depois do fim de cada janela
     prox = np.searchsorted(pk, fim)  # posição do primeiro pico em ou depois do fim
     alvo = np.where(prox < len(pk), (pk[np.minimum(prox, len(pk) - 1)] - fim) / 60, np.nan)  # minutos até o próximo pico (NaN se o arquivo acaba antes)
+    alvo_consenso = np.where(prox < len(pk), consenso[np.minimum(prox, len(pk) - 1)], False)  # o próximo pico é confirmado pelos dois detectores?
     ult, per, desde = [], [], []  # último pico confirmado, último período e minutos desde ele
     for e in fim:  # cada janela
         ok = pk[conf <= e]  # picos já confirmados no fim da janela (sem futuro)
@@ -195,10 +204,14 @@ for arq, g in janelas.groupby("arquivo"):  # cada arquivo
                                 "alvo_min_ate_proximo_pico": alvo,  # o ALVO
                                 "min_desde_ultimo_pico_confirmado": desde,  # entrada da B2
                                 "ultimo_periodo_confirmado_min": per,  # entrada da B2
-                                "regra_simples_min": resto}))  # previsão da regra periódica simples (ingênuo sazonal)
+                                "regra_simples_min": resto,  # previsão da regra periódica simples (ingênuo sazonal)
+                                "proximo_pico_consenso": alvo_consenso}))  # filtro da decisão 15 (opção d): True = janela entra na análise principal
 alvo = pd.concat(linhas, ignore_index=True)  # junta
 alvo = alvo.merge(janelas.drop(columns=["y", "classe"]), on=["arquivo", "start_idx"])  # junta com as features e o conjunto
 alvo.to_parquet(RAIZ / "data" / "processed" / "camada_b_alvo_sem1h.parquet", index=False)  # salva
+com = alvo["alvo_min_ate_proximo_pico"].notna()  # janelas com alvo
+print("janelas com alvo, todas (opção a):", alvo[com].groupby(["origem", "conjunto"]).size().to_dict())  # checagem
+print("janelas com alvo e consenso (opção d):", alvo[com & alvo["proximo_pico_consenso"]].groupby(["origem", "conjunto"]).size().to_dict())  # análise principal
 print(f"janelas: {len(alvo)} | com alvo: {alvo['alvo_min_ate_proximo_pico'].notna().sum()} | "  # resumo do alvo
       f"com regra simples: {alvo['regra_simples_min'].notna().sum()}")  # quantas têm o que a regra precisa
 
@@ -211,7 +224,7 @@ for seg in [30, 60, 120]:  # suavização (s)
     for fd in [0.3, 0.5, 0.7]:  # distância mínima (fração do período)
         for fp in [0.1, 0.2, 0.3, 0.4, 0.5]:  # proeminência (fração da amplitude)
             for _, r in conf_arq.iterrows():  # cada arquivo
-                x, _, pk_ref, pk2, _ = sinais[r["arquivo"]]  # sinal, picos de referência (proposta) e do AMPD
+                x, _, pk_ref, pk2, _, _ = sinais[r["arquivo"]]  # sinal, picos de referência (proposta) e do AMPD
                 pk, _ = d1_picos(x, r["periodo_autocorr_min"], seg, fd, fp)  # D1 com estes parâmetros
                 tol = TOL * r["periodo_autocorr_min"] * 60  # tolerância de pareamento
                 grade.append({"suave_s": seg, "frac_dist": fd, "frac_prom": fp, "arquivo": r["arquivo"], "origem": r["origem"],  # identificação

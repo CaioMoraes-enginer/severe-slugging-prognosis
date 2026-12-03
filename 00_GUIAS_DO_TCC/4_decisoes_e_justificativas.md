@@ -238,11 +238,11 @@ Referências citadas nas notas das fases que ainda **não têm fichamento** em `
 
 ### 🟡 Abertas em 02/12/2026 (camada B, passo 1)
 
-14. **Parâmetros do D1.**
+14. ✅ **Fechada (Caio, 02/12): parâmetros do D1 mantidos (60 s, 50% e 30%).** Justificativa no texto: a grade de sensibilidade e a concordância com o AMPD. Texto original: **Parâmetros do D1.**
     - Recomendação: manter 60 s, 50% e 30%.
     - O artigo do SciPy não define esses valores. A justificativa é a grade de sensibilidade (`results/camada_b_sensibilidade.csv`) mais a concordância com o AMPD, que não tem parâmetros.
     - 📚 Scholkmann et al. (2012), p. 589: a escolha de parâmetros é o ponto fraco dos detectores gerais.
-15. **Arquivos com detecção duvidosa.**
+15. ✅ **Fechada (Caio, 02/12): opção (d), consenso por pico, na análise principal (treino e avaliação), com a opção (a), todas as janelas, rodada à parte como checagem.** Aplicada em `src/camada_b_alvo.py` (coluna `proximo_pico_consenso` em `data/processed/camada_b_alvo_sem1h.parquet`; coluna `consenso_D1_D2` em `results/camada_b_picos.csv`). Ficam 58.897 janelas simuladas e 4.359 reais no treino, 899 na validação e 728 no teste. Texto original: **Arquivos com detecção duvidosa.**
     - Opções: (a) manter tudo; (b) tirar os 15 arquivos; (c) manter e reportar separado; (d) tirar só as janelas cujo próximo pico os dois detectores não confirmam (consenso por pico).
     - Recomendação: **(d)** no treino e na avaliação, mais a (a) rodada à parte como checagem.
     - Janelas com alvo:
